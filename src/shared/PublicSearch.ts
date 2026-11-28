@@ -17,7 +17,7 @@ export interface PublicSearchHighlightSegment {
 }
 
 export const PUBLIC_SEARCH_PREVIEW_WARNING =
-  "Live search is unavailable in preview. Showing preview results instead.";
+  "プレビューではライブ検索を利用できません。プレビュー結果を表示しています。";
 
 interface PublicSearchOptions {
   previewResults?: PublicSearchResult[];
@@ -26,17 +26,17 @@ interface PublicSearchOptions {
 const PUBLIC_SEARCH_TEMPLATE = `<dialog id="microfeed-search-dialog" class="mf-public-search" data-microfeed-search-dialog data-search-endpoint="/search.json">
   <form action="/search/" method="get" class="mf-public-search__panel">
     <div class="mf-public-search__header">
-      <label for="microfeed-search-dialog-input">Search this site</label>
-      <button type="button" class="mf-public-search__close" aria-label="Close search" data-microfeed-search-close>
+      <label for="microfeed-search-dialog-input">このサイトを検索</label>
+      <button type="button" class="mf-public-search__close" aria-label="検索を閉じる" data-microfeed-search-close>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       </button>
     </div>
     {{PREVIEW_NOTICE}}
     <div class="mf-public-search__input-row">
-      <input id="microfeed-search-dialog-input" name="q" type="search" placeholder="Search items, pages, and tags" autocomplete="off" data-microfeed-search-input data-microfeed-search-preview-initial />
+      <input id="microfeed-search-dialog-input" name="q" type="search" placeholder="記事・ページ・タグを検索" autocomplete="off" data-microfeed-search-input data-microfeed-search-preview-initial />
       <button type="submit">
         <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-        <span>Search</span>
+        <span>検索</span>
       </button>
     </div>
     <div class="mf-public-search__results" aria-live="polite" data-microfeed-search-results data-microfeed-search-results-context="popup"></div>
@@ -382,7 +382,7 @@ const PUBLIC_SEARCH_TEMPLATE = `<dialog id="microfeed-search-dialog" class="mf-p
   function showResults(container, items) {
     container.replaceChildren();
     if (items.length === 0) {
-      message(container, "No results found.");
+      message(container, "結果が見つかりませんでした。");
       return;
     }
     for (const item of items) {
@@ -393,10 +393,11 @@ const PUBLIC_SEARCH_TEMPLATE = `<dialog id="microfeed-search-dialog" class="mf-p
       link.setAttribute("data-microfeed-search-result-type", resultType);
       const title = document.createElement("strong");
       title.className = "mf-public-search-result__title";
-      title.textContent = item.title || "Untitled";
+      title.textContent = item.title || "無題";
       const type = document.createElement("span");
       type.className = "mf-public-search-result__type";
-      type.textContent = resultType;
+      const resultTypeLabels = {tag: "タグ", page: "ページ", item: "記事"};
+      type.textContent = resultTypeLabels[resultType];
       link.appendChild(title);
       link.appendChild(type);
       const hostname = resultHostname(item.url);
@@ -420,7 +421,7 @@ const PUBLIC_SEARCH_TEMPLATE = `<dialog id="microfeed-search-dialog" class="mf-p
     const query = input.value.trim();
     if (previewResults !== null) {
       if (Array.from(query).length === 1) {
-        message(container, "Type one more character to search.");
+        message(container, "検索するにはもう1文字入力してください。");
         return;
       }
       const normalized = query.toLocaleLowerCase();
@@ -437,12 +438,12 @@ const PUBLIC_SEARCH_TEMPLATE = `<dialog id="microfeed-search-dialog" class="mf-p
     controller?.abort();
     controller = undefined;
     if (Array.from(query).length < 2) {
-      message(container, query ? "Type one more character to search." : "Start typing to search.");
+      message(container, query ? "検索するにはもう1文字入力してください。" : "入力すると検索が始まります。");
       return;
     }
     controller = new AbortController();
     const currentController = controller;
-    message(container, "Searching…");
+    message(container, "検索中…");
     try {
       const url = new URL(endpoint, window.location.origin);
       url.searchParams.set("q", query);
@@ -457,7 +458,7 @@ const PUBLIC_SEARCH_TEMPLATE = `<dialog id="microfeed-search-dialog" class="mf-p
     } catch (error) {
       if (controller !== currentController || currentController.signal.aborted) return;
       if (!(error instanceof Error) || error.name !== "AbortError") {
-        message(container, "Search is temporarily unavailable.");
+        message(container, "検索を一時的に利用できません。");
       }
     }
   }

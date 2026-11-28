@@ -41,7 +41,7 @@ export async function resolveMetadata({feed, item, origin, headHtml, archive}: M
   const localUrl = archive?.url ?? item?._microfeed?.web_url ?? new URL("/", origin).href;
   const configuredCanonical = item ? canonicalItemLink(item.url, localUrl) : undefined;
   let canonical = configuredCanonical || localUrl;
-  const title = archive?.title ?? (seo.title || item?.title || feed.title || "Untitled");
+  const title = archive?.title ?? (seo.title || item?.title || feed.title || "無題");
   const description = archive?.description ?? (seo.description || defaultSeoDescription(item
     ? item.content_text ?? htmlToPlainText(item.content_html ?? "")
     : feed._microfeed?.description_text ?? htmlToPlainText(feed.description ?? "")));

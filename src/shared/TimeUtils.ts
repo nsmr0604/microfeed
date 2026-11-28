@@ -1,12 +1,15 @@
 export function humanizeMs(ms: any, timezone: any = null) {
   const date = new Date(ms);
-  let newDate;
   try {
-    newDate = new Date(date.toLocaleDateString('en-US', {timeZone: timezone}));
+    return new Intl.DateTimeFormat('ja-JP', {
+      timeZone: timezone || undefined,
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }).format(date);
   } catch (e) {
-    newDate = date;
+    return date.toDateString();
   }
-  return newDate.toDateString();
 }
 
 export function toHHMMSS(seconds: any) {

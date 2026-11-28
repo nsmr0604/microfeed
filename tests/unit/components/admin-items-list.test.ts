@@ -121,12 +121,12 @@ describe("admin items list", () => {
   it("shows dates with accessible full timestamp tooltips", () => {
     const output = renderItemsList();
 
-    expect(output).toContain("Aug 4, 2026");
+    expect(output).toContain("2026年8月4日");
     expect(output).not.toContain("Aug 4, 2026 at 5:00 PM");
     expect(output).toContain('dateTime="2026-08-04T17:00:00.000Z"');
     expect(output).toContain('data-slot="tooltip-trigger"');
     expect(output).toMatch(
-      /aria-label="Aug 4, 2026(?:,| at) 5:00:00 PM [^"]+"/u,
+      /aria-label="2026\/08\/04 17:00:00 [^"]+"/u,
     );
   });
 

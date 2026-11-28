@@ -360,7 +360,7 @@ describe("@microfeed/theme-kit package loading", () => {
     expect(html).toContain("mf-public-search-result__domain");
     expect(html).toContain("data-microfeed-search-result-type");
     expect(html).toContain(
-      "Live search is unavailable in preview. Showing preview results instead.",
+      "プレビューではライブ検索を利用できません。プレビュー結果を表示しています。",
     );
     expect(html).toContain('"title":"Searchable preview item"');
     expect(html).toContain('"date_published":"2026-08-13T10:00:00.000Z"');

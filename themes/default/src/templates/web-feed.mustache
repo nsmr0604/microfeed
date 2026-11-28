@@ -1,10 +1,10 @@
 <main>
   {{#_microfeed.tag}}
   <header class="mf-tag-header">
-    <section class="mf-back-link"><a href="/"><div class="icon-arrow-left">{{site_title}}{{^site_title}}Back to feed{{/site_title}}</div></a></section>
+    <section class="mf-back-link"><a href="/"><div class="icon-arrow-left">{{site_title}}{{^site_title}}フィードに戻る{{/site_title}}</div></a></section>
     <h1>{{name}}</h1>
     {{#_microfeed.subscribe_methods.length}}
-    <nav class="mf-tag-subscriptions" aria-label="Tag feeds">
+    <nav class="mf-tag-subscriptions" aria-label="タグのフィード">
       {{#_microfeed.subscribe_methods}}<a href="{{url}}">{{name}}</a>{{/_microfeed.subscribe_methods}}
     </nav>
     {{/_microfeed.subscribe_methods.length}}
@@ -31,7 +31,7 @@
         <div>
           {{#_microfeed.subscribe_methods.length}}
           <div class="text-sm mt-4 mb-2">
-            Subscribe:
+            購読:
           </div>
           {{/_microfeed.subscribe_methods.length}}
           <div class="flex flex-wrap">
@@ -53,7 +53,7 @@
 
   {{#description}}
   <section>
-    <h2 class="border-b">About</h2>
+    <h2 class="border-b">概要</h2>
     <div class="mf-rich-content">{{{description}}}</div>
   </section>
   {{/description}}
@@ -61,12 +61,12 @@
   {{/_microfeed.tag}}
   <section>
     <h2 class="border-b">
-      Latest
+      最新の記事
     </h2>
 
     <div>
       {{^items.length}}
-      No items.
+      記事はまだありません。
       {{/items.length}}
 
       {{#items}}
@@ -92,13 +92,13 @@
       {{#_microfeed.prev_url}}
       <div class="px-2">
         <a href="{{_microfeed.prev_url}}"><span
-          class="icon-arrow-left"> Prev</span></a>
+          class="icon-arrow-left"> 前へ</span></a>
       </div>
       {{/_microfeed.prev_url}}
 
       {{#_microfeed.next_url}}
       <div class="px-2">
-        <a href="{{_microfeed.next_url}}">Next <span
+        <a href="{{_microfeed.next_url}}">次へ <span
           class="icon-arrow-right"></span></a>
       </div>
       {{/_microfeed.next_url}}

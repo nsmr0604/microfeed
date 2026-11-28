@@ -45,11 +45,11 @@ if (adminRequest) {
   >
     <section class="rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs" aria-labelledby="not-found-title">
       <h1 class="mb-4 text-lg font-semibold tracking-tight" id="not-found-title">Admin page not found</h1>
-      <p>The requested admin page does not exist.</p>
+      <p>指定された管理画面は存在しません。</p>
     </section>
   </AdminShell>
 ) : publicPage?.kind !== "page" ? (
-  <h1>Not Found</h1>
+  <h1>見つかりませんでした</h1>
 ) : (
   <PublicLayout {...publicPage.layout} />
 )}

@@ -35,7 +35,7 @@ describe("public search modal", () => {
     expect(source).toContain('<form action="/search/" method="get"');
     expect(source).toContain('name="q"');
     expect(source).toContain('<button type="submit">');
-    expect(source).toContain("<span>Search</span>");
+    expect(source).toContain("<span>検索</span>");
     expect(source).toContain('event.key !== "Enter" || event.isComposing');
     expect(source).toContain(
       "event.currentTarget.form?.requestSubmit()",
@@ -47,7 +47,7 @@ describe("public search modal", () => {
     const source = publicSearchHtml();
 
     expect(source).toContain('type="button" class="mf-public-search__close"');
-    expect(source).toContain('aria-label="Close search"');
+    expect(source).toContain('aria-label="検索を閉じる"');
     expect(source).toContain('class="mf-public-search__close"');
     expect(source).toContain('aria-hidden="true"');
     expect(source).toContain('[data-microfeed-search-close]');
@@ -111,7 +111,7 @@ describe("public search modal", () => {
   it("uses a polished attached search control", () => {
     const source = publicSearchHtml();
 
-    expect(source).toContain('placeholder="Search items, pages, and tags"');
+    expect(source).toContain('placeholder="記事・ページ・タグを検索"');
     expect(source).toMatch(/\.mf-public-search__input-row\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) auto;[\s\S]*?overflow: hidden;/u);
     expect(source).toMatch(/\.mf-public-search__input-row button\[type="submit"\]\s*\{[\s\S]*?background: var\(--mf-accent, #0969da\);/u);
     expect(source).toMatch(/\.mf-public-search__results\s*\{[\s\S]*?margin-top: 1rem;/u);

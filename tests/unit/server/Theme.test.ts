@@ -87,7 +87,7 @@ describe("production theme selection", () => {
     const tags = tagDirectoryContext([], "https://example.test/tags/");
     const theme = new Theme(feed, settings, null, stored(), "", {tags});
     expect(theme.getWebTag().html).toBe("installed Feed title test.installed");
-    expect(theme.getWebTags().html).toContain("No tags yet.");
+    expect(theme.getWebTags().html).toContain("タグはまだありません。");
     expect(theme.getWebTags().html).not.toContain("installed Feed title");
   });
 
@@ -98,7 +98,7 @@ describe("production theme selection", () => {
     });
     const theme = new Theme({...feed, _microfeed: {tag: {name: "World"}}}, settings, null, custom, "", {tags: tagDirectoryContext([], "/tags/")});
     expect(theme.getWebTag().html).toBe("tag World");
-    expect(theme.getWebTags().html).toBe("directory Tags");
+    expect(theme.getWebTags().html).toBe("directory タグ");
     expect(theme.getWebBodyStart().html).toBe("installed-start");
     expect(new Theme(feed, settings, null, {...custom, bundle: {...custom.bundle, webTag: "", webTags: ""}}).getWebTag().html).toBe("");
     expect(new Theme(feed, settings, null, {...custom, bundle: {...custom.bundle, webTag: "", webTags: ""}}).getWebTags().html).toBe("");

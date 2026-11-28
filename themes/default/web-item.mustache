@@ -8,8 +8,8 @@
   <section>
     <h1>{{items.0.title}}</h1>
     {{#items.0.authors.length}}
-    <div class="mb-4 text-sm" aria-label="Authors">
-      By {{#items.0.authors}}<span class="mr-2">{{#url}}<a href="{{url}}" rel="author">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}</span>{{/items.0.authors}}
+    <div class="mb-4 text-sm" aria-label="著者">
+      著者: {{#items.0.authors}}<span class="mr-2">{{#url}}<a href="{{url}}" rel="author">{{name}}</a>{{/url}}{{^url}}{{name}}{{/url}}</span>{{/items.0.authors}}
     </div>
     {{/items.0.authors.length}}
     <div class="mb-4 text-sm">
@@ -23,37 +23,37 @@
     <div>
       {{#items.0._microfeed.is_audio}}
       <div class="text-sm mb-4">
-        Listen:
+        音声を再生:
       </div>
       {{#items.0.attachments}}
       <audio controls preload="metadata" class="w-full">
         <source src="{{url}}" type="{{mime_type}}"/>
-        Your browser does not support the audio element.
+        お使いのブラウザは音声再生に対応していません。
       </audio>
       {{/items.0.attachments}}
       {{/items.0._microfeed.is_audio}}
 
       {{#items.0._microfeed.is_video}}
       <div class="text-sm mb-4">
-        Watch:
+        動画を再生:
       </div>
       {{#items.0.attachments}}
       <video controls preload="metadata" class="w-full">
         <source src="{{url}}" type="{{mime_type}}"/>
-        Your browser does not support the video element.
+        お使いのブラウザは動画再生に対応していません。
       </video>
       {{/items.0.attachments}}
       {{/items.0._microfeed.is_video}}
 
       {{#items.0._microfeed.is_document}}
       {{#items.0.attachments}}
-      <a href="{{url}}" target="_blank" rel="noopener nofollow" class="font-bold text-lg">Download file &#8594;</a>
+      <a href="{{url}}" target="_blank" rel="noopener nofollow" class="font-bold text-lg">ファイルをダウンロード &#8594;</a>
       {{/items.0.attachments}}
       {{/items.0._microfeed.is_document}}
 
       {{#items.0._microfeed.is_external_url}}
       {{#items.0.attachments}}
-      <a href="{{url}}" target="_blank" rel="noopener nofollow" class="font-bold text-lg">View url &#8594;</a>
+      <a href="{{url}}" target="_blank" rel="noopener nofollow" class="font-bold text-lg">URL を開く &#8594;</a>
       {{/items.0.attachments}}
       {{/items.0._microfeed.is_external_url}}
 
@@ -68,7 +68,7 @@
     <div>
       {{#_microfeed.subscribe_methods.length}}
       <div class="text-sm mt-4 mb-2">
-        Subscribe:
+        購読:
       </div>
       {{/_microfeed.subscribe_methods.length}}
       <div class="flex flex-wrap">
@@ -84,11 +84,11 @@
         {{/_microfeed.subscribe_methods}}
       </div>
     </div>
-    {{#items.0._microfeed.tags.length}}<ul class="mf-item-tags" aria-label="Tags">{{#items.0._microfeed.tags}}<li><a rel="tag" href="{{url}}">{{name}}</a></li>{{/items.0._microfeed.tags}}</ul>{{/items.0._microfeed.tags.length}}
+    {{#items.0._microfeed.tags.length}}<ul class="mf-item-tags" aria-label="タグ">{{#items.0._microfeed.tags}}<li><a rel="tag" href="{{url}}">{{name}}</a></li>{{/items.0._microfeed.tags}}</ul>{{/items.0._microfeed.tags.length}}
   </section>
 
   <section>
-    <h2 class="border-b">About</h2>
+    <h2 class="border-b">概要</h2>
     <div>
       {{#items.0.image}}
       <div class="mb-4">

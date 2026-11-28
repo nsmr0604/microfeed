@@ -1,8 +1,8 @@
 {{#_microfeed.tag}}{{#tag_navigation.items.length}}
-<section class="mf-tag-discovery" aria-label="Browse tags">
+<section class="mf-tag-discovery" aria-label="タグを探す">
   <div class="mf-tag-discovery-heading">
-    <h2>Browse tags</h2>
-    <a href="{{tag_navigation.url}}">All tags →</a>
+    <h2>タグを探す</h2>
+    <a href="{{tag_navigation.url}}">すべてのタグ &rarr;</a>
   </div>
   <ul class="mf-item-tags">
     {{#tag_navigation.items}}<li><a rel="tag" href="{{url}}">{{name}}</a></li>{{/tag_navigation.items}}
@@ -20,6 +20,6 @@
   </div>
   <div>
     Powered by <a href="https://www.microfeed.org/" class="mf-footer-link">microfeed</a>
-    (a <a class="mf-footer-link" href="https://www.listennotes.com/">Listen Notes</a> project)
+    (<a class="mf-footer-link" href="https://www.listennotes.com/">Listen Notes</a> のプロジェクト)
   </div>
 </footer>

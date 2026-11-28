@@ -7,11 +7,11 @@
   <xsl:output method="html" encoding="UTF-8" indent="yes"/>
 
   <xsl:template match="/">
-    <html class="rss-document" lang="en">
+    <html class="rss-document" lang="ja">
       <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <title><xsl:value-of select="rss/channel/title"/> · RSS feed</title>
+        <title><xsl:value-of select="rss/channel/title"/> · RSS フィード</title>
         <style>
           /* microfeed design tokens
  * For a quick color change in Admin, edit only the values in this block.
@@ -174,17 +174,17 @@
             </section>
 
             <xsl:if test="rss/channel/atom:link[@rel='prev' or @rel='next']">
-              <nav class="pagination" aria-label="Pagination">
+              <nav class="pagination" aria-label="ページ送り">
                 <xsl:if test="rss/channel/atom:link[@rel='prev']">
                   <a>
                     <xsl:attribute name="href"><xsl:value-of select="rss/channel/atom:link[@rel='prev']/@href"/></xsl:attribute>
-                    <span class="icon-arrow-left"></span> Prev
+                    <span class="icon-arrow-left"></span> 前へ
                   </a>
                 </xsl:if>
                 <xsl:if test="rss/channel/atom:link[@rel='next']">
                   <a>
                     <xsl:attribute name="href"><xsl:value-of select="rss/channel/atom:link[@rel='next']/@href"/></xsl:attribute>
-                    Next <span class="icon-arrow-right"></span>
+                    次へ <span class="icon-arrow-right"></span>
                   </a>
                 </xsl:if>
               </nav>
@@ -197,7 +197,7 @@
             </xsl:if>
             <div>
               Powered by <a class="mf-footer-link" href="https://www.microfeed.org/">microfeed</a>
-              (a <a class="mf-footer-link" href="https://www.listennotes.com/">Listen Notes</a> project)
+              (<a class="mf-footer-link" href="https://www.listennotes.com/">Listen Notes</a> のプロジェクト)
             </div>
           </footer>
         </main>

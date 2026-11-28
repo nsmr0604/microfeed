@@ -87,7 +87,7 @@ describe("public search input composition", () => {
     input.emit("input");
     await vi.advanceTimersByTimeAsync(150);
     expect(fetch).not.toHaveBeenCalled();
-    expect(container.children[0]?.textContent).toContain("one more character");
+    expect(container.children[0]?.textContent).toContain("もう1文字入力してください");
     input.value = "𠀀𠀁";
     input.emit("input");
     await vi.advanceTimersByTimeAsync(150);

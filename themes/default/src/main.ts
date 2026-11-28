@@ -45,7 +45,7 @@ function enableColorTheme(): void {
   const updateTheme = (nextPreference: ThemePreference): void => {
     preference = nextPreference;
     applyTheme(preference);
-    trigger.setAttribute("aria-label", `Color theme: ${preference}`);
+    trigger.setAttribute("aria-label", `配色テーマ: ${preference}`);
     for (const option of options) {
       option.setAttribute(
         "aria-checked",
@@ -158,7 +158,7 @@ function enableOverflowNavigation(): void {
       if (mobileNavigation.matches) {
         for (const link of links) menu.append(link);
         overflow.hidden = links.length === 0;
-        summary.setAttribute("aria-label", "Page menu");
+        summary.setAttribute("aria-label", "ページメニュー");
         return;
       }
 
@@ -167,7 +167,7 @@ function enableOverflowNavigation(): void {
       }
       for (const link of links.slice(2)) menu.append(link);
       overflow.hidden = links.length <= 2;
-      summary.setAttribute("aria-label", "More pages");
+      summary.setAttribute("aria-label", "その他のページ");
     };
 
     const updateExpandedState = () => {

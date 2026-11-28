@@ -36,12 +36,14 @@ describe("public theme tag discovery", () => {
       expect(textContent(main), entry.key).toContain(tag.description);
       expect(elements(main).some(node => node.tagName === "script" || node.tagName === "b"), entry.key).toBe(false);
       expect(elements(main).filter(node => node.tagName === "li"), entry.key).toHaveLength(1);
-      expect(textContent(main), entry.key).toContain("0 published items");
+      const publishedCountLabel = entry.directory === "default" ? "0 件の記事" : "0 published items";
+      expect(textContent(main), entry.key).toContain(publishedCountLabel);
       expect(links.find(node => attribute(node, "rel") === "tag")?.childNodes.map(textContent).join(""), entry.key).toBe(tag.name);
       const emptyNodes = elements(parse(standaloneThemePreviewDocument(theme, {...fixture,
         tags: {...fixture.tags, items: [], next_url: undefined}}, "tags")));
       const emptyMain = emptyNodes.find(node => node.tagName === "main")!;
-      expect(textContent(emptyMain), entry.key).toContain("No tags yet.");
+      const emptyTagsLabel = entry.directory === "default" ? "タグはまだありません。" : "No tags yet.";
+      expect(textContent(emptyMain), entry.key).toContain(emptyTagsLabel);
       expect(elements(emptyMain).filter(node => node.tagName === "li" || node.tagName === "nav"), entry.key).toHaveLength(0);
     }
   });
@@ -64,17 +66,19 @@ describe("public theme tag discovery", () => {
       expect(textContent(heading), directory).toBe(tag.name);
       expect(elements(header).filter(node => node.tagName === "a").map(node => attribute(node, "href")), directory).toEqual(["/", tag.rss_url, tag.json_url]);
       const headerElements = elements(header);
-      const subscriptions = headerElements.find(node => attribute(node, "aria-label") === "Tag feeds")!;
+      const tagFeedsLabel = directory === "themes/default" ? "タグのフィード" : "Tag feeds";
+      const subscriptions = headerElements.find(node => attribute(node, "aria-label") === tagFeedsLabel)!;
       const description = headerElements.find(node => hasClass(node, "mf-tag-description"))!;
       expect(headerElements.indexOf(subscriptions), directory).toBeLessThan(headerElements.indexOf(description));
-      expect(nodes.filter(node => attribute(node, "aria-label") === "Tag feeds"), directory).toHaveLength(1);
+      expect(nodes.filter(node => attribute(node, "aria-label") === tagFeedsLabel), directory).toHaveLength(1);
       if (directory === "themes/default") {
         expect(textContent(elements(header).find(node => node.tagName === "a")!), directory).toBe(fixture.title);
       }
       expect(textContent(header), directory).toContain(tag.description);
       expect(elements(header).some(node => node.tagName === "img"), directory).toBe(false);
       expect(textContent(header), directory).not.toContain("Feed author");
-      expect(html, directory).not.toContain('<h2 class="border-b">About</h2>');
+      const aboutHeading = directory === "themes/default" ? '<h2 class="border-b">概要</h2>' : '<h2 class="border-b">About</h2>';
+      expect(html, directory).not.toContain(aboutHeading);
       const withoutDescription = {...fixture, _microfeed: {tag: {...tag, description: ""}}};
       const emptyHeader = elements(parse(standaloneThemePreviewDocument(theme, withoutDescription, "tag")))
         .find(node => hasClass(node, "mf-tag-header"))!;
@@ -111,7 +115,8 @@ describe("public theme tag discovery", () => {
       const feedNodes = elements(parse(standaloneThemePreviewDocument(theme, fixture, "feed")));
       const feedMain = feedNodes.find(node => node.tagName === "main")!;
       expect(elements(feedMain).some(node => hasClass(node, "mf-item-tags")), directory).toBe(false);
-      const siteNavigation = feedNodes.find(node => attribute(node, "aria-label") === "Site navigation")!;
+      const siteNavLabel = directory === "themes/default" ? "サイトナビゲーション" : "Site navigation";
+      const siteNavigation = feedNodes.find(node => attribute(node, "aria-label") === siteNavLabel)!;
       expect(elements(siteNavigation).some(node => node.tagName === "a" && attribute(node, "href") === "/tags/"), directory).toBe(false);
       for (const view of ["feed", "item", "page", "search", "tag", "tags"]) {
         const html = standaloneThemePreviewDocument(theme, fixture, view);

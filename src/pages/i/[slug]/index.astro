@@ -71,7 +71,7 @@ const metadata = await resolveMetadata({feed: loaded.publicFeed, item, origin: A
 {notFoundPage?.kind === "page" ? (
   <PublicLayout {...notFoundPage.layout} />
 ) : unavailable || !item ? (
-  <h1>Not Found</h1>
+  <h1>見つかりませんでした</h1>
 ) : (
   <PublicLayout
     metadataHtml={metadata.headHtml}

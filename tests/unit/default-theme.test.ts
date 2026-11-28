@@ -136,7 +136,7 @@ describe("bundled theme packages", () => {
     expect(search).toContain('class="mf-search-control"');
     expect(search).toContain('name="q"');
     expect(search).toContain('<button type="submit">');
-    expect(search).toContain('<span>Search</span>');
+    expect(search).toContain('<span>検索</span>');
     const searchFormStart = search.indexOf('<form action="/search/"');
     const searchFormEnd = search.indexOf("</form>", searchFormStart);
     const searchResults = search.indexOf("data-microfeed-search-results");
@@ -205,7 +205,7 @@ describe("bundled theme packages", () => {
       formatVersion: 2,
       packageId: "microfeed.default",
       previewFixture: "fixtures/editorial.json",
-      version: "1.1.22",
+      version: "1.1.23",
     });
     expect(fixture.items[0]).toMatchObject({
       _microfeed: {is_audio: true},

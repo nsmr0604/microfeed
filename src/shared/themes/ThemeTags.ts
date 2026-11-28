@@ -37,12 +37,12 @@ export const DEFAULT_WEB_TAGS_TEMPLATE = `<main class="mf-tags-directory">
     <li>
       <h2><a rel="tag" href="{{url}}">{{name}}</a></h2>
       <p>{{description}}</p>
-      <p>{{published_item_count}} published items{{#rss_enabled}} · <a href="{{rss_url}}">RSS</a>{{/rss_enabled}}{{#json_enabled}} · <a href="{{json_url}}">JSON Feed</a>{{/json_enabled}}</p>
+      <p>{{published_item_count}} 件の記事{{#rss_enabled}} · <a href="{{rss_url}}">RSS</a>{{/rss_enabled}}{{#json_enabled}} · <a href="{{json_url}}">JSON Feed</a>{{/json_enabled}}</p>
     </li>
     {{/items}}
   </ul>
-  {{^items}}<p>No tags yet.</p>{{/items}}
-  {{#next_url}}<nav aria-label="Tag pagination"><a href="{{next_url}}">Next tags</a></nav>{{/next_url}}
+  {{^items}}<p>タグはまだありません。</p>{{/items}}
+  {{#next_url}}<nav aria-label="タグのページ送り"><a href="{{next_url}}">次のタグ</a></nav>{{/next_url}}
   {{/tags}}
 </main>`;
 
@@ -74,7 +74,7 @@ export function tagDirectoryContext(
   options: {nextUrl?: string; rssEnabled?: boolean; jsonEnabled?: boolean} = {},
 ): ThemeTagDirectory {
   return {
-    items: items.map(item => ({...item})), title: "Tags", url,
+    items: items.map(item => ({...item})), title: "タグ", url,
     ...(options.nextUrl ? {next_url: options.nextUrl} : {}),
     rss_enabled: options.rssEnabled ?? true,
     json_enabled: options.jsonEnabled ?? true,

@@ -17,9 +17,9 @@ describe("tag theme context", () => {
     expect(html).not.toContain("<script>");
     expect(html).not.toContain('>RSS</a>');
     expect(html).toContain('>JSON Feed</a>');
-    expect(html).toContain("0 published items");
+    expect(html).toContain("0 件の記事");
     expect(html).toContain("next_cursor");
-    expect(renderThemeTemplate(tagsTemplate({}), {tags: tagDirectoryContext([], "/tags/")})).toContain("No tags yet.");
+    expect(renderThemeTemplate(tagsTemplate({}), {tags: tagDirectoryContext([], "/tags/")})).toContain("タグはまだありません。");
   });
 
   it("uses supplied tag fixtures and clears archive-only context for directory previews", () => {
