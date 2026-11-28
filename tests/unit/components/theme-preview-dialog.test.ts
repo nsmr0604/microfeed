@@ -74,7 +74,7 @@ describe("theme preview dialog", () => {
     tree = render();
     expect(find(tree, busy).props["aria-busy"]).toBe(false);
 
-    for (const [label, view] of [["Tag page", "tag"], ["All tags", "tags"], ["RSS", "rss"]]) {
+    for (const [label, view] of [["タグページ", "tag"], ["すべてのタグ", "tags"], ["RSS", "rss"]]) {
       find(tree, element => element.type === Button && element.props.children === label).props.onClick();
       tree = render();
       const frame = find(tree, element => element.type === "iframe");
@@ -87,7 +87,7 @@ describe("theme preview dialog", () => {
       expect(find(tree, busy).props["aria-busy"]).toBe(false);
     }
 
-    find(tree, element => element.type === Button && element.props.children === "Current site").props.onClick();
+    find(tree, element => element.type === Button && element.props.children === "現在のサイト").props.onClick();
     tree = render();
     const url = new URL(find(tree, element => element.type === "iframe").props.src, "https://example.test");
     expect(url.searchParams.get("data")).toBe("site");

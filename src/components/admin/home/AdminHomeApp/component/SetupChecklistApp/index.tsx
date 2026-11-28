@@ -80,9 +80,8 @@ export function AdminProtectionDescription({
   if (builtInLogin && cloudflareAccess) {
     return (
       <>
-        Your dashboard is protected by the built-in email and password login.{" "}
-        <CloudflareAccessLink dashboardUrl={dashboardUrl} /> authentication was
-        also detected on this request, providing a second gate.
+        ダッシュボードは組み込みのメールアドレスとパスワードによるログインで保護されています。{" "}
+        このリクエストでは <CloudflareAccessLink dashboardUrl={dashboardUrl} /> による認証も検出され、第 2 の関門となっています。
       </>
     );
   }
@@ -90,10 +89,9 @@ export function AdminProtectionDescription({
   if (builtInLogin) {
     return (
       <>
-        Your dashboard is protected by the built-in email and password login.{" "}
-        <CloudflareAccessLink dashboardUrl={dashboardUrl} /> was not detected
-        on this request. To add it as an optional second gate, run{" "}
-        <CloudflareValue>{managementCommand("access")}</CloudflareValue>.
+        ダッシュボードは組み込みのメールアドレスとパスワードによるログインで保護されています。{" "}
+        このリクエストでは <CloudflareAccessLink dashboardUrl={dashboardUrl} /> は検出されませんでした。任意の第 2 の関門として追加するには{" "}
+        <CloudflareValue>{managementCommand("access")}</CloudflareValue> を実行してください。
       </>
     );
   }
@@ -101,24 +99,17 @@ export function AdminProtectionDescription({
   if (cloudflareAccess) {
     return (
       <>
-        <CloudflareAccessLink dashboardUrl={dashboardUrl} /> authentication was
-        detected on this request. The built-in email and password login is
-        disabled.
+        このリクエストでは <CloudflareAccessLink dashboardUrl={dashboardUrl} /> による認証が検出されました。組み込みのメールアドレスとパスワードによるログインは無効です。
       </>
     );
   }
 
   return (
     <>
-      No dashboard protection was detected. The built-in email and password login
-      is disabled, and{" "}
-      <CloudflareAccessLink dashboardUrl={dashboardUrl} /> authentication was
-      not detected on this request. Anyone who can reach the admin dashboard
-      may be able to change your content. Run{" "}
-      <CloudflareValue>{managementCommand("auth setup")}</CloudflareValue> to
-      add a login or{" "}
-      <CloudflareValue>{managementCommand("access")}</CloudflareValue> to configure
-      Cloudflare Access.
+      ダッシュボードの保護は検出されませんでした。組み込みのメールアドレスとパスワードによるログインは無効で、このリクエストでは{" "}
+      <CloudflareAccessLink dashboardUrl={dashboardUrl} /> による認証も検出されませんでした。管理画面にアクセスできる人は誰でもコンテンツを変更できる可能性があります。{" "}
+      <CloudflareValue>{managementCommand("auth setup")}</CloudflareValue> でログインを追加するか、{" "}
+      <CloudflareValue>{managementCommand("access")}</CloudflareValue> で Cloudflare Access を設定してください。
     </>
   );
 }
@@ -146,31 +137,28 @@ export function SiteCustomDomainDescription({
               rel="noopener noreferrer"
               target="_blank"
             >
-              Open the{" "}
+              Cloudflare で{" "}
               {workerName
                 ? <CloudflareValue>{workerName}</CloudflareValue>
                 : "Worker"}{" "}
-              domain settings
-            </a>{" "}
-            in Cloudflare to add a custom hostname.{" "}
+              のドメイン設定を開き
+            </a>カスタムホスト名を追加してください。{" "}
           </>
         )
         : (
           <>
-            Open this installation&apos;s Worker in Cloudflare and go to its
-            domain settings to add a custom hostname.{" "}
+            Cloudflare でこのインストールの Worker を開き、ドメイン設定に移動してカスタムホスト名を追加してください。{" "}
           </>
         )}
-      We recommend starting in the Cloudflare dashboard. You can also update
-      the custom domain with{" "}
-      <CloudflareValue>{managementCommand("domain")}</CloudflareValue>.{" "}
+      Cloudflare ダッシュボードから始めることをおすすめします。{" "}
+      <CloudflareValue>{managementCommand("domain")}</CloudflareValue> でカスタムドメインを更新することもできます。{" "}
       <a
         className="font-medium underline"
         href={CUSTOM_DOMAIN_DOCUMENTATION_URL}
         rel="noopener noreferrer"
         target="_blank"
       >
-        Learn more about custom domains.
+        カスタムドメインの詳細を確認する。
       </a>
     </>
   );
@@ -210,21 +198,16 @@ export function MediaDeliveryDescription({
       {configured
         ? (
           <p>
-            Uploaded images, audio, video, and documents are configured to use
-            this R2 custom domain.
+            アップロードされた画像、音声、動画、ドキュメントは、この R2 カスタムドメインを使用するように設定されています。
           </p>
         )
         : (
           <p>
-            Uploaded images, audio, video, and documents are currently served
-            through the Cloudflare Worker. This works, but uncached requests can
-            be slower and can count toward both Worker and R2 billable usage.
+            アップロードされた画像、音声、動画、ドキュメントは現在 Cloudflare Worker 経由で配信されています。動作はしますが、キャッシュされないリクエストは遅くなる可能性があり、Worker と R2 の両方の課金対象使用量に計上される場合があります。
           </p>
         )}
       <p>
-        Connecting a custom domain directly to this R2 bucket allows
-        Cloudflare to cache media closer to visitors. Media can load faster,
-        and fewer requests need to reach R2, which can lower future bills.
+        この R2 バケットにカスタムドメインを直接接続すると、Cloudflare がメディアを閲覧者に近い場所でキャッシュできます。メディアの読み込みが速くなり、R2 に到達するリクエストが減るため、今後の料金を抑えられる可能性があります。
       </p>
       <ol className="list-decimal space-y-2 pl-5">
         <li>
@@ -236,35 +219,29 @@ export function MediaDeliveryDescription({
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                Open the{" "}
                 {bucketName
                   ? <CloudflareValue>{bucketName}</CloudflareValue>
                   : "R2"}{" "}
-                bucket domain settings
+                バケットのドメイン設定を開く
               </a>
             )
             : (
               <span>
-                Open this installation&apos;s R2 bucket in the Cloudflare
-                dashboard, then open <strong>Settings</strong>.
+                Cloudflare ダッシュボードでこのインストールの R2 バケットを開き、<strong>設定</strong>を開いてください。
               </span>
             )}
         </li>
         <li>
-          Under <strong>Custom Domains</strong>, connect a separate hostname
-          such as <CloudflareValue>{suggestedHostname}</CloudflareValue>, then
-          wait for its status to become Active.
+          <strong>カスタムドメイン</strong> で <CloudflareValue>{suggestedHostname}</CloudflareValue> のような別のホスト名を接続し、ステータスが Active になるまで待ってください。
         </li>
-        <li>Copy that hostname into the field below and save it.</li>
+        <li>そのホスト名を下のフィールドにコピーして保存してください。</li>
       </ol>
       <p>
-        Do not use the Public Development URL ending in{" "}
-        <CloudflareValue>r2.dev</CloudflareValue>. Cloudflare rate-limits that
-        URL and does not provide production edge caching on it.
+        <CloudflareValue>r2.dev</CloudflareValue> で終わる公開開発 URL は使用しないでください。Cloudflare はその URL にレート制限を適用し、本番向けのエッジキャッシュを提供しません。
       </p>
       <form className="space-y-3" onSubmit={onSubmit}>
         <Field data-invalid={Boolean(error)}>
-          <FieldLabel htmlFor="r2-custom-domain">R2 custom domain</FieldLabel>
+          <FieldLabel htmlFor="r2-custom-domain">R2 カスタムドメイン</FieldLabel>
           <Input
             aria-describedby="r2-custom-domain-help"
             aria-invalid={Boolean(error)}
@@ -280,13 +257,12 @@ export function MediaDeliveryDescription({
             value={mediaDomainUrl}
           />
           <FieldDescription id="r2-custom-domain-help">
-            Use the complete HTTPS address. You can also paste just the
-            hostname; microfeed will add <code>https://</code>.
+            完全な HTTPS アドレスを使用してください。ホスト名のみを貼り付けてもかまいません。microfeed が <code>https://</code> を追加します。
           </FieldDescription>
           <FieldError>{error}</FieldError>
         </Field>
         <Button disabled={saving} type="submit">
-          {saving ? "Saving..." : "Save media domain"}
+          {saving ? "保存中..." : "メディアドメインを保存"}
         </Button>
       </form>
     </div>
@@ -305,26 +281,25 @@ export function MediaStorageDescription({
   if (state === "ready") {
     return (
       <>
-        R2 media uploads are enabled with bucket{" "}
+        バケット{" "}
         {bucketName
           ? <CloudflareValue>{bucketName}</CloudflareValue>
-          : "configured for this instance"}.
+          : "このインスタンス用に設定済み"}{" "}
+        で R2 へのメディアアップロードが有効です。
       </>
     );
   }
   if (state === "disabled") {
     return (
       <>
-        Media uploads are disabled for this instance. Text publishing and
-        external URLs continue to work. To opt in later, run{" "}
-        <CloudflareValue>{managementCommand("deploy --enable-r2")}</CloudflareValue>.
+        このインスタンスではメディアアップロードが無効です。テキストの公開と外部 URL は引き続き利用できます。後で有効にするには{" "}
+        <CloudflareValue>{managementCommand("deploy --enable-r2")}</CloudflareValue> を実行してください。
       </>
     );
   }
   return (
     <>
-      This installation is running without media uploads while its Cloudflare
-      R2 subscription is pending.{" "}
+      Cloudflare R2 の登録手続きが完了するまで、このインストールではメディアアップロードなしで実行されています。{" "}
       {dashboardUrl
         ? (
           <a
@@ -333,12 +308,12 @@ export function MediaStorageDescription({
             rel="noopener noreferrer"
             target="_blank"
           >
-            Activate R2 in Cloudflare
+            Cloudflare で R2 を有効化
           </a>
         )
-        : "Activate R2 in the Cloudflare dashboard"}
-      , complete billing setup if Cloudflare requests it, then run{" "}
-      <CloudflareValue>{managementCommand("deploy --enable-r2")}</CloudflareValue>.
+        : "Cloudflare ダッシュボードで R2 を有効化"}
+      。Cloudflare が要求した場合は請求設定を完了し、その後{" "}
+      <CloudflareValue>{managementCommand("deploy --enable-r2")}</CloudflareValue> を実行してください。
     </>
   );
 }
@@ -399,15 +374,15 @@ export default function SetupChecklistApp({
     const normalizedUrl = normalizeR2CustomDomainUrl(mediaDomainUrl);
     if (!normalizedUrl) {
       setError(
-        "Enter a custom HTTPS hostname such as https://media.example.com/. " +
-          "Public r2.dev URLs are not supported.",
+        "https://media.example.com/ のようなカスタム HTTPS ホスト名を入力してください。" +
+          "公開 r2.dev URL は使用できません。",
       );
       return;
     }
     if (new URL(normalizedUrl).hostname === window.location.hostname) {
       setError(
-        "Use a separate hostname for R2, such as media.example.com, rather " +
-          "than the domain serving microfeed itself.",
+        "microfeed 本体を配信しているドメインではなく、media.example.com のような " +
+          "R2 専用の別ホスト名を使用してください。",
       );
       return;
     }
@@ -426,12 +401,12 @@ export default function SetupChecklistApp({
       });
       setMediaDomainUrl(normalizedUrl);
       setMediaDomainSaved(true);
-      showToast("Media domain updated!", "success");
+      showToast("メディアドメインを更新しました。", "success");
     } catch (requestError: any) {
       setError(
         requestError.response
-          ? "The media domain could not be saved. Please try again."
-          : "Network error. Please refresh the page and try again.",
+          ? "メディアドメインを保存できませんでした。もう一度お試しください。"
+          : "ネットワークエラーです。ページを更新してもう一度お試しください。",
       );
     } finally {
       setSaving(false);
@@ -440,14 +415,14 @@ export default function SetupChecklistApp({
 
   return (
     <div className="rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs">
-      <div className="mb-4 text-lg font-semibold tracking-tight">Setup checklist</div>
+      <div className="mb-4 text-lg font-semibold tracking-tight">セットアップ チェックリスト</div>
       {effectiveAllOk && (
         <div className="rounded-[10px] border border-green-700/40 bg-green-500/10 p-3 text-green-700 dark:text-green-300">
-          <i>You are all set!</i>
+          <i>すべての設定が完了しました！</i>
           <div className="mt-2">
-            Start publishing at{" "}
+            記事の公開を始めましょう:{" "}
             <a href={ADMIN_URLS.newItem()}>
-              Add new item <span className="lh-icon-arrow-right" />
+              新しい記事を追加 <span className="lh-icon-arrow-right" />
             </a>
           </div>
         </div>
@@ -455,7 +430,7 @@ export default function SetupChecklistApp({
       <div className="mt-8">
         <CheckListItem
           onboardState={access}
-          title="Dashboard protection"
+          title="ダッシュボードの保護"
         >
           <AdminProtectionDescription
             {...adminProtection}
@@ -464,7 +439,7 @@ export default function SetupChecklistApp({
         </CheckListItem>
         <CheckListItem
           onboardState={customDomain}
-          title="Use a custom domain for this site"
+          title="このサイトにカスタムドメインを使用する"
         >
           <SiteCustomDomainDescription
             dashboardUrl={customDomain.dashboardUrl}
@@ -473,7 +448,7 @@ export default function SetupChecklistApp({
         </CheckListItem>
         <CheckListItem
           onboardState={mediaStorage}
-          title="Enable media storage"
+          title="メディアストレージを有効化する"
         >
           <MediaStorageDescription
             bucketName={mediaStorage.bucketName}
@@ -483,7 +458,7 @@ export default function SetupChecklistApp({
         </CheckListItem>
         {mediaStorage.ready && <CheckListItem
           onboardState={effectiveMediaDomain}
-          title="Use a custom domain for media files"
+          title="メディアファイルにカスタムドメインを使用する"
         >
           <MediaDeliveryDescription
             bucketName={mediaDomain.bucketName}

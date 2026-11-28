@@ -10,10 +10,9 @@ const adminPath = normalizeAdminPath(env.MICROFEED_ADMIN_PATH);
 const setup = await currentAdminPasswordSetup(env.FEED_DB, Astro.request);
 if (!setup) {
   return new Response(
-    "This password link has expired or was replaced. Run " +
-      "`npx @microfeed/cli manage auth setup` for first-time administrator " +
-      "setup, or `npx @microfeed/cli manage auth reset-password` for an " +
-      "existing administrator.",
+    "このパスワード設定リンクは期限切れか、置き換えられました。初回の管理者設定には " +
+      "`npx @microfeed/cli manage auth setup`、既存の管理者の場合は " +
+      "`npx @microfeed/cli manage auth reset-password` を実行してください。",
     {
       headers: {
         "Cache-Control": "no-store",
@@ -30,7 +29,7 @@ Astro.response.headers.set("Referrer-Policy", "no-referrer");
 Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
 ---
 
-<AdminLoginShell title="Create admin password | microfeed" {adminPath}>
+<AdminLoginShell title="管理パスワードの作成 | microfeed" {adminPath}>
   <AdminPasswordSetupApp
     client:load
     email={setup.email}

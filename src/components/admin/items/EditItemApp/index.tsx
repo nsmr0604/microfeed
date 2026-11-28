@@ -219,7 +219,7 @@ export default class EditItemApp extends React.Component<Props, any> {
       item: {id: itemId, ...item, status: STATUSES.DELETED},
     })
       .then(() => {
-        showToast('Deleted!', 'success');
+        showToast('削除しました！', 'success');
         this.setState({submitStatus: null}, () => {
           setTimeout(() => {
             void navigate(ADMIN_URLS.allItems());
@@ -229,9 +229,9 @@ export default class EditItemApp extends React.Component<Props, any> {
       .catch((error: any) => {
         this.setState({submitStatus: null}, () => {
           if (!error.response) {
-            showToast('Network error. Please refresh the page and try again.', 'error');
+            showToast('ネットワーク エラーです。ページを更新して再度お試しください。', 'error');
           } else {
-            showToast('Failed. Please try again.', 'error');
+            showToast('失敗しました。再度お試しください。', 'error');
           }
         });
       });
@@ -296,8 +296,8 @@ export default class EditItemApp extends React.Component<Props, any> {
     });
     showToast(
       publishRequested && snapshot.item.status === STATUSES.PUBLISHED
-        ? 'Item published'
-        : created ? 'Item added.' : 'Item saved.',
+        ? 'アイテムを公開しました'
+        : created ? 'アイテムを追加しました。' : 'アイテムを保存しました。',
       'success',
     );
   }
@@ -307,9 +307,9 @@ export default class EditItemApp extends React.Component<Props, any> {
       [String(error.response.data.field).startsWith("tag") ? "tagError" : String(error.response.data.error).startsWith("podcast.") ? "podcastError" : "seoError"]: error.response.data.error,
     });
     if (!error?.response) {
-      showToast('Network error. Your changes are still on this page.', 'error');
+      showToast('ネットワーク エラーです。変更内容はこのページに残っています。', 'error');
     } else {
-      showToast('Couldn’t save. Your changes are still on this page.', 'error');
+      showToast('保存できませんでした。変更内容はこのページに残っています。', 'error');
     }
   }
 
@@ -538,7 +538,7 @@ export default class EditItemApp extends React.Component<Props, any> {
           </div>
           <div className="rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs">
             <details onToggle={scrollExpandedAdminSectionIntoView}>
-              <summary className="m-page-summary">Podcast-specific fields</summary>
+              <summary className="m-page-summary">ポッドキャスト固有のフィールド</summary>
               <div className="grid grid-cols-1 gap-8">
                 <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
                   <AdminRadioGroup
@@ -546,10 +546,10 @@ export default class EditItemApp extends React.Component<Props, any> {
                     name="lh-explicit"
                     value={item['itunes:explicit'] ? 'yes' : 'no'}
                     options={[{
-                      label: 'yes',
+                      label: 'はい',
                       value: 'yes',
                     }, {
-                      label: 'no',
+                      label: 'いいえ',
                       value: 'no',
                     }]}
                     onValueChange={(value) => this.onUpdateItemMeta({'itunes:explicit': value === 'yes'})}
@@ -571,13 +571,13 @@ export default class EditItemApp extends React.Component<Props, any> {
                     name="feed-itunes-episodetype"
                     value={item['itunes:episodeType']}
                     options={[{
-                      label: 'full',
+                      label: 'フル',
                       value: 'full',
                     }, {
-                      label: 'trailer',
+                      label: 'トレーラー',
                       value: 'trailer',
                     }, {
-                      label: 'bonus',
+                      label: 'ボーナス',
                       value: 'bonus',
                     },
                     ]}
@@ -604,10 +604,10 @@ export default class EditItemApp extends React.Component<Props, any> {
                     name="feed-itunes-block"
                     value={item['itunes:block'] ? 'yes' : 'no'}
                     options={[{
-                      label: 'Yes',
+                      label: 'はい',
                       value: 'yes',
                     }, {
-                      label: 'No',
+                      label: 'いいえ',
                       value: 'no',
                     }]}
                     onValueChange={(value) => this.onUpdateItemMeta({'itunes:block': value === 'yes'})}
@@ -644,7 +644,7 @@ export default class EditItemApp extends React.Component<Props, any> {
             <AdminSaveAction
               {...autosaveState}
               idleMessage={action === 'create'
-                ? 'Start editing to create an unpublished draft.'
+                ? '編集を開始すると未公開の下書きが作成されます。'
                 : undefined}
             >
               {status !== STATUSES.PUBLISHED && (
@@ -657,13 +657,13 @@ export default class EditItemApp extends React.Component<Props, any> {
                     type="button"
                     variant="outline"
                   >
-                    Publish
+                    公開
                   </Button>
                   <p
                     className="mt-2 text-xs text-muted-foreground"
                     id="publish-item-description"
                   >
-                    Save and change status to published
+                    保存してステータスを公開に変更します
                   </p>
                 </>
               )}
@@ -671,27 +671,27 @@ export default class EditItemApp extends React.Component<Props, any> {
             {action === 'edit' && <div>
               <AdminSideQuickLinks
                 AdditionalLinksDiv={<div className="flex flex-wrap">
-                  <SideQuickLink url={itemUrl({...item, id: itemId})} text="web item"/>
-                  <SideQuickLink url={PUBLIC_URLS.jsonItem(itemId)} text="json item"/>
+                  <SideQuickLink url={itemUrl({...item, id: itemId})} text="Web アイテム"/>
+                  <SideQuickLink url={PUBLIC_URLS.jsonItem(itemId)} text="JSON アイテム"/>
                 </div>}
               />
               <div className="mt-4 flex justify-center rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs">
                 <AlertDialog>
                   <AlertDialogTrigger render={<Button disabled={deleting} type="button" variant="ghost" className="text-destructive hover:bg-destructive/10 hover:text-destructive" />}>
                     <Trash2Icon aria-hidden="true" className="size-4" />
-                    Delete this item
+                    このアイテムを削除
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Delete this item?</AlertDialogTitle>
+                      <AlertDialogTitle>このアイテムを削除しますか？</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This permanently removes the item from your dashboard and public feeds. This action cannot be undone.
+                        この操作はアイテムをダッシュボードと公開フィードから完全に削除します。この操作は取り消せません。
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+                      <AlertDialogCancel disabled={deleting}>キャンセル</AlertDialogCancel>
                       <AlertDialogAction disabled={deleting} type="button" variant="destructive" onClick={this.onDelete}>
-                        {deleting ? 'Deleting...' : 'Delete item'}
+                        {deleting ? '削除中...' : 'アイテムを削除'}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>

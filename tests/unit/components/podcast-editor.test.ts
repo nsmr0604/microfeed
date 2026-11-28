@@ -57,7 +57,7 @@ afterEach(() => { hooks.values = []; hooks.cursor = 0; vi.clearAllMocks(); });
 describe("podcast entry dialogs", () => {
   it("keeps drafts local, validates required fields, and applies only a complete entry", () => {
     const control = editor();
-    control.button("Add person").onClick({currentTarget: {}});
+    control.button("person を追加").onClick({currentTarget: {}});
     control.form().onSubmit(submit());
     expect(control.input("name")["aria-invalid"]).toBe(true);
     control.input("name").onChange({target: {value: "  Host  "}});
@@ -75,20 +75,20 @@ describe("podcast entry dialogs", () => {
   it("discards cancelled edits, removes entries, and honors maximum counts", () => {
     const original = [{name: "Original"}];
     const control = editor({entries: original, max: 1});
-    expect(control.button("Add person").disabled).toBe(true);
-    control.button("Edit").onClick({currentTarget: {}});
+    expect(control.button("person を追加").disabled).toBe(true);
+    control.button("編集").onClick({currentTarget: {}});
     control.input("name").onChange({target: {value: "Cancelled"}});
     control.dialog().onOpenChange(false);
     expect(original).toEqual([{name: "Original"}]);
     expect(control.onChange).not.toHaveBeenCalled();
-    control.button("Remove").onClick();
+    control.button("削除").onClick();
     expect(control.onChange).toHaveBeenCalledWith([]);
   });
   it("blocks save and dismissal during upload and preserves the draft on failure", async () => {
     let reject!: (error: Error) => void;
     vi.mocked(uploadPodcastFile).mockImplementation(() => new Promise((_resolve, fail) => { reject = fail; }));
     const control = editor();
-    control.button("Add person").onClick({currentTarget: {}});
+    control.button("person を追加").onClick({currentTarget: {}});
     control.input("name").onChange({target: {value: "Host"}});
     const uploading = control.upload().onChange({target: {files: [new File(["image"], "photo.jpg")], value: "photo.jpg"}});
     expect(control.dialog().closeDisabled).toBe(true);
@@ -104,10 +104,10 @@ describe("podcast entry dialogs", () => {
   });
   it("applies sorting and rejects duplicate chapter times before autosave", () => {
     const parent = PodcastEditor({value: {chapters: [{startTime: 90, title: "Later"}]}, itemId: "episode", publicBucketUrl: "", mediaStorageReady: false, onChange: vi.fn()});
-    const props = find(parent, (el) => el.type === PodcastEntryEditor && el.props.name === "chapter")!.props;
+    const props = find(parent, (el) => el.type === PodcastEntryEditor && el.props.name === "章")!.props;
     hooks.values = []; hooks.cursor = 0;
     const control = editor(props);
-    control.button("Add chapter").onClick({currentTarget: {}});
+    control.button("章 を追加").onClick({currentTarget: {}});
     control.input("startTime").onChange({target: {value: "01:30"}});
     control.input("title").onChange({target: {value: "Duplicate"}});
     control.form().onSubmit(submit());
@@ -119,10 +119,10 @@ describe("podcast entry dialogs", () => {
   });
   it("requires both an identifier and URL for custom licenses", () => {
     const parent = PodcastEditor({publicBucketUrl: "", mediaStorageReady: false, onChange: vi.fn()});
-    const props = find(parent, (el) => el.type === PodcastEntryEditor && el.props.name === "license")!.props;
+    const props = find(parent, (el) => el.type === PodcastEntryEditor && el.props.name === "ライセンス")!.props;
     hooks.values = []; hooks.cursor = 0;
     const control = editor({...props, initial: {identifier: "custom"}, toDraft: (entry: any) => entry});
-    control.button("Add license").onClick({currentTarget: {}});
+    control.button("ライセンス を追加").onClick({currentTarget: {}});
     control.form().onSubmit(submit());
     expect(control.input("customIdentifier")["aria-invalid"]).toBe(true);
     control.input("customIdentifier").onChange({target: {value: "My terms"}});
@@ -153,11 +153,11 @@ const selection = (file: File) => ({target: {files: [file], value: file.name}});
 describe("chapter import dialog", () => {
   it("previews without autosaving and applies the complete replacement only on submit", async () => {
     const control = chapterImport();
-    control.button("Upload chapter JSON").onClick();
-    expect(control.button("Replace chapters").disabled).toBe(true);
+    control.button("章 JSON をアップロード").onClick();
+    expect(control.button("章を置き換える").disabled).toBe(true);
     await control.input().onChange(selection(chapterFile()));
     expect(control.onImport).not.toHaveBeenCalled();
-    expect(control.button("Replace chapters").disabled).toBe(false);
+    expect(control.button("章を置き換える").disabled).toBe(false);
     const event = submit();
     control.form().onSubmit(event);
     expect(event.stopPropagation).toHaveBeenCalled();
@@ -166,11 +166,11 @@ describe("chapter import dialog", () => {
   });
   it("clears a previous preview on failure, preserves existing chapters, and revalidates at apply time", async () => {
     const control = chapterImport();
-    control.button("Upload chapter JSON").onClick();
+    control.button("章 JSON をアップロード").onClick();
     await control.input().onChange(selection(chapterFile()));
     await control.input().onChange(selection(new File(["bad JSON"], "bad.json")));
     expect(control.input()["aria-invalid"]).toBe(true);
-    expect(control.button("Replace chapters").disabled).toBe(true);
+    expect(control.button("章を置き換える").disabled).toBe(true);
     control.form().onSubmit(submit());
     expect(control.onImport).not.toHaveBeenCalled();
     await control.input().onChange(selection(chapterFile()));
@@ -179,8 +179,8 @@ describe("chapter import dialog", () => {
     expect(control.onImport).not.toHaveBeenCalled();
     expect(control.input()["aria-invalid"]).toBe(true);
     control.dialog().onOpenChange(false);
-    control.button("Upload chapter JSON").onClick();
-    expect(control.button("Replace chapters").disabled).toBe(true);
+    control.button("章 JSON をアップロード").onClick();
+    expect(control.button("章を置き換える").disabled).toBe(true);
     expect(control.input()["aria-invalid"]).toBe(false);
   });
   it("ignores stale file reads after cancellation or a newer selection", async () => {
@@ -188,10 +188,10 @@ describe("chapter import dialog", () => {
     const slowFile = chapterFile("Old");
     let resolve!: (text: string) => void;
     vi.spyOn(slowFile, "text").mockImplementation(() => new Promise((done) => { resolve = done; }));
-    control.button("Upload chapter JSON").onClick();
+    control.button("章 JSON をアップロード").onClick();
     const pending = control.input().onChange(selection(slowFile));
     control.dialog().onOpenChange(false);
-    control.button("Upload chapter JSON").onClick();
+    control.button("章 JSON をアップロード").onClick();
     await control.input().onChange(selection(chapterFile("New")));
     resolve(JSON.stringify([{startTime: 0, title: "Old"}]));
     await pending;

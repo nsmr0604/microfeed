@@ -50,7 +50,7 @@ export default class MediaFileStorageSettingsApp extends React.Component<any, an
         currentType={MEDIA_FILE_STORAGE_SUBMIT_KEY}
         submitForType={submitForType}
         submitting={submitting}
-        title="Media file storage"
+        title="メディアファイルの保存先"
       >
         <AdminInput
           customClass="text-xs"
@@ -60,7 +60,7 @@ export default class MediaFileStorageSettingsApp extends React.Component<any, an
             inputMode: "url",
             spellCheck: false,
           }}
-          label="R2 public bucket URL"
+          label="R2 公開バケット URL"
           type="text"
           value={publicBucketUrl}
           onChange={(event: any) => this.setState(
@@ -70,10 +70,9 @@ export default class MediaFileStorageSettingsApp extends React.Component<any, an
         />
         <p className="mt-2 text-xs text-helper-color">
           {isLocalDevelopment
-            ? "Local development always serves uploaded files through /media/, backed by the local R2 binding."
+            ? "ローカル開発では、アップロードしたファイルは常にローカルの R2 バインディングを使用し、/media/ 経由で配信されます。"
             : <>
-              Keep <code>/media/</code> to serve uploaded files through this
-              Worker. Optionally,{
+              <code>/media/</code> のままにすると、アップロードしたファイルはこの Worker 経由で配信されます。必要に応じて、{
               " "
               }<a
                 className="underline"
@@ -81,10 +80,10 @@ export default class MediaFileStorageSettingsApp extends React.Component<any, an
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                connect a custom domain to your R2 bucket
-              </a>{" "}and enter its complete URL here, such as{
+                R2 バケットにカスタムドメインを接続する
+              </a>{" "}その完全な URL をここに入力してください。例:{
               " "
-              }<code>https://media.example.com/</code>.
+              }<code>https://media.example.com/</code>。
             </>}
         </p>
         {changed && (
@@ -101,8 +100,8 @@ export default class MediaFileStorageSettingsApp extends React.Component<any, an
                   !isValidPublicBucketUrl(normalizedPublicBucketUrl)
                 ) {
                   showToast(
-                    "Invalid URL. Use /media/ or a complete URL starting with http:// or https://, " +
-                      "for example, https://media.example.com/",
+                    "無効な URL です。/media/ または http:// もしくは https:// で始まる完全な URL を指定してください。" +
+                      "例: https://media.example.com/",
                     "error",
                     5000,
                   );
@@ -123,7 +122,7 @@ export default class MediaFileStorageSettingsApp extends React.Component<any, an
                 }
               }}
             >
-              {submittingForThis ? "Updating..." : "Update"}
+              {submittingForThis ? "更新中..." : "更新"}
             </Button>
           </div>
         )}

@@ -64,7 +64,7 @@ export default function PodcastEntryEditor<T extends Record<string, any>>({
     const missing = fields.find((field) => field.required && (!field.showWhen || field.showWhen(draft.entry)) &&
       !String(draft.entry[field.key] ?? "").trim());
     if (missing) {
-      setErrors({[missing.key]: `${missing.label} is required.`});
+      setErrors({[missing.key]: `${missing.label}は必須です。`});
       form.current?.querySelector<HTMLElement>(`[id="${id}-${missing.key}"]`)?.focus();
       return;
     }
@@ -80,7 +80,7 @@ export default function PodcastEntryEditor<T extends Record<string, any>>({
     let next = draft.index === undefined ? [...entries, parsed.data]
       : entries.map((entry, index) => index === draft.index ? parsed.data : entry);
     if (prepareList) next = prepareList(next);
-    const error = next.length > max ? `You can add up to ${max} entries.` : validateList?.(next);
+    const error = next.length > max ? `追加できるのは最大 ${max} 件です。` : validateList?.(next);
     if (error) { setErrors({form: error}); return; }
     onChange(next);
     setDraft(null);
@@ -89,21 +89,21 @@ export default function PodcastEntryEditor<T extends Record<string, any>>({
     {entries.map((entry, index) => <div key={index} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
       <div className="min-w-0 flex-1 basis-64 break-words text-sm">{summary(entry)}</div>
       <div className="flex gap-2">
-        <Button type="button" variant="outline" aria-label={`Edit ${name} ${index + 1}`}
-          onClick={(event) => open(entry, index, event.currentTarget)}>Edit</Button>
-        <Button type="button" variant="outline" aria-label={`Remove ${name} ${index + 1}`}
-          onClick={() => onChange(entries.filter((_, n) => n !== index))}>Remove</Button>
+        <Button type="button" variant="outline" aria-label={`${name} ${index + 1} を編集`}
+          onClick={(event) => open(entry, index, event.currentTarget)}>編集</Button>
+        <Button type="button" variant="outline" aria-label={`${name} ${index + 1} を削除`}
+          onClick={() => onChange(entries.filter((_, n) => n !== index))}>削除</Button>
       </div>
     </div>)}
     <Button type="button" variant="outline" disabled={entries.length >= max}
-      onClick={(event) => open(initial, undefined, event.currentTarget)}>Add {name}</Button>
+      onClick={(event) => open(initial, undefined, event.currentTarget)}>{name} を追加</Button>
     <AdminDialog open={draft !== null} finalFocus={opener} closeDisabled={Boolean(uploading)}
       onOpenChange={(isOpen) => { if (!isOpen && !uploading) setDraft(null); }}
-      title={`${draft?.index === undefined ? "Add" : "Edit"} ${name}`}>
+      title={`${draft?.index === undefined ? "追加" : "編集"} ${name}`}>
       {draft && <form ref={form} noValidate className="space-y-4" onSubmit={(event) => {
         event.preventDefault(); event.stopPropagation(); save();
       }} onKeyDown={(event) => { if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault(); }}>
-        <p className="text-sm text-muted-foreground">Changes apply when you save this {name}.</p>
+        <p className="text-sm text-muted-foreground">この{name}を保存すると変更が適用されます。</p>
         {fields.filter((field) => !field.showWhen || field.showWhen(draft.entry)).map((field) => <Field key={field.key} data-invalid={Boolean(errors[field.key])}>
           <FieldLabel htmlFor={`${id}-${field.key}`}>{field.label}{field.required ? " *" : ""}</FieldLabel>
           {field.options ? <AdminSelect compact id={`${id}-${field.key}`} ariaLabel={field.label}
@@ -120,7 +120,7 @@ export default function PodcastEntryEditor<T extends Record<string, any>>({
                 onChange={(event) => update(field.key, event.target.value)} />}
           {field.hint && <FieldDescription id={`${id}-${field.key}-description`}>{field.hint}</FieldDescription>}
           {field.upload && <div className="space-y-2">
-            <Input type="file" aria-label={`Upload ${field.label}`} disabled={Boolean(uploading) || !mediaStorageReady}
+            <Input type="file" aria-label={`${field.label}をアップロード`} disabled={Boolean(uploading) || !mediaStorageReady}
               className="cursor-pointer file:cursor-pointer" accept={field.upload === "transcript" ? ".vtt,.srt" : ".jpg,.jpeg,.png"}
               onChange={async (event) => {
                 const file = event.target.files?.[0];
@@ -132,20 +132,20 @@ export default function PodcastEntryEditor<T extends Record<string, any>>({
                   setDraft((previous) => previous && {...previous, entry: {...previous.entry,
                     [field.key]: uploaded.url, ...(field.upload === "transcript" ? {type: uploaded.type} : {}),
                   }});
-                } catch (cause) { setErrors({[field.key]: cause instanceof Error ? cause.message : "Upload failed."}); }
+                } catch (cause) { setErrors({[field.key]: cause instanceof Error ? cause.message : "アップロードに失敗しました。"}); }
                 finally { setUploading(undefined); }
               }} />
             <p className="text-xs text-muted-foreground">{mediaStorageReady
-              ? `Or upload ${field.upload === "transcript" ? "VTT/SRT (up to 10 MB)" : "JPEG/PNG (up to 8 MB)"}. Uploaded files remain in media storage if you cancel.`
-              : "Media storage is unavailable. You can still use an existing HTTPS URL."}</p>
+              ? `または${field.upload === "transcript" ? "VTT/SRT（10 MB まで）" : "JPEG/PNG（8 MB まで）"}をアップロードできます。キャンセルしてもアップロード済みのファイルはメディア ストレージに残ります。`
+              : "メディア ストレージを利用できません。既存の HTTPS URL は引き続き使用できます。"}</p>
           </div>}
           <FieldError id={`${id}-${field.key}-error`}>{errors[field.key]}</FieldError>
         </Field>)}
-        {uploading && <p role="status" className="text-sm">Uploading… {Math.round(progress * 100)}%</p>}
+        {uploading && <p role="status" className="text-sm">アップロード中… {Math.round(progress * 100)}%</p>}
         <FieldError>{errors.form}</FieldError>
         <DialogFooter>
-          <DialogClose render={<Button type="button" variant="outline" disabled={Boolean(uploading)} />}>Cancel</DialogClose>
-          <Button type="submit" disabled={Boolean(uploading)}>Save {name}</Button>
+          <DialogClose render={<Button type="button" variant="outline" disabled={Boolean(uploading)} />}>キャンセル</DialogClose>
+          <Button type="submit" disabled={Boolean(uploading)}>{name} を保存</Button>
         </DialogFooter>
       </form>}
     </AdminDialog>

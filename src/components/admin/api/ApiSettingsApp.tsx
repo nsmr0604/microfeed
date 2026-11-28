@@ -29,11 +29,11 @@ export default function ApiSettingsApp({initialSettings}: Props) {
         headers: {"content-type": "application/json"},
         method: "POST",
       });
-      if (!response.ok) throw new Error("save failed");
-      showToast("API settings updated.", "success");
+      if (!response.ok) throw new Error("保存に失敗しました。");
+      showToast("API 設定を更新しました。", "success");
     } catch {
       setSettings(previous);
-      showToast("Failed to update API settings. Please try again.", "error");
+      showToast("API 設定の更新に失敗しました。もう一度お試しください。", "error");
     } finally {
       setSaving(false);
     }
@@ -41,24 +41,24 @@ export default function ApiSettingsApp({initialSettings}: Props) {
 
   return (
     <SettingsBase
-      description="Control integration access and public API docs."
-      title="Availability"
+      description="連携からのアクセスと API ドキュメントの公開を管理します。"
+      title="利用可否"
     >
       <div>
         <SettingRow
           checked={settings.enabled}
-          description={`Allow external integrations to call ${API_BASE_PATH}* with an API key. Turning this off also unpublishes the API docs and returns 404 for these routes, without affecting the dashboard or admin login.`}
+          description={`外部の連携が API キーを使って ${API_BASE_PATH}* を呼び出せるようにします。これをオフにすると API ドキュメントの公開も停止し、これらのルートは 404 を返します。ダッシュボードや管理画面のログインには影響しません。`}
           disabled={saving}
-          label="Enable API access"
+          label="API アクセスを有効化"
           onChange={(enabled) => save(updateApiAccessEnabled(settings, enabled))}
         />
         <div className="border-t pt-5">
           <div className="ml-4 divide-y border-l-2 border-border pl-5 sm:ml-6 sm:pl-6">
             <SettingRow
               checked={settings.publicDocsEnabled}
-              description="Publish interactive API docs, OpenAPI files, and llms.txt files. Recommended for AI-agent workflows. API access must be enabled to publish these docs."
+              description="対話型 API ドキュメント、OpenAPI ファイル、llms.txt ファイルを公開します。AI エージェントのワークフローに推奨されます。公開するには API アクセスを有効化する必要があります。"
               disabled={saving || !settings.enabled}
-              label="Publish API docs"
+              label="API ドキュメントを公開"
               onChange={(publicDocsEnabled) =>
                 save({...settings, publicDocsEnabled})
               }
@@ -97,7 +97,7 @@ function SettingRow({
       <AdminSwitch
         checked={checked}
         disabled={disabled}
-        label={checked ? "On" : "Off"}
+        label={checked ? "オン" : "オフ"}
         onCheckedChange={onChange}
       />
     </div>

@@ -107,7 +107,7 @@ export default function ApiTryIt({
     await navigator.clipboard.writeText(code[language]);
     setCopied(true);
     showToast(
-      `${language === "curl" ? "cURL" : "JavaScript"} example copied.`,
+      `${language === "curl" ? "cURL" : "JavaScript"} の例をコピーしました。`,
       "success",
     );
     window.setTimeout(() => setCopied(false), 1500);
@@ -132,7 +132,7 @@ export default function ApiTryIt({
       setOutput({data, ok: response.ok, status: response.status});
     } catch (error) {
       setOutput({
-        error: error instanceof Error ? error.message : "The request failed.",
+        error: error instanceof Error ? error.message : "リクエストに失敗しました。",
         ok: false,
       });
     } finally {
@@ -144,15 +144,14 @@ export default function ApiTryIt({
     <AdminSectionCard
       description={
         <>
-          Select an API key to prefill a same-origin example. The selected API
-          key stays in memory and is never persisted by this page.
+          API キーを選択すると、同一オリジンの例が入力されます。選択した API キーはメモリ内にのみ保持され、このページには保存されません。
         </>
       }
-      title="Try it now"
+      title="今すぐ試す"
     >
         {apiKeys.length ? (
           <div className="mb-5 max-w-md">
-            <Label htmlFor="overview-api-key">API key for this example</Label>
+            <Label htmlFor="overview-api-key">この例で使用する API キー</Label>
             <select
               className="mt-2 h-10 w-full cursor-pointer rounded-[10px] border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
               id="overview-api-key"
@@ -170,13 +169,13 @@ export default function ApiTryIt({
         ) : (
           <p className="mb-5 text-sm text-muted-foreground">
             <a className="underline underline-offset-4" href={authenticationUrl}>
-              Create an API key
-            </a>{" "}to prefill and run these examples.
+              API キーを作成
+            </a>{" "}すると、これらの例を入力して実行できます。
           </p>
         )}
 
         <div
-          aria-label="API example language"
+          aria-label="API 例の言語"
           className="mb-3 inline-flex rounded-[10px] bg-muted p-1"
           role="tablist"
         >
@@ -231,12 +230,12 @@ export default function ApiTryIt({
                 type="button"
               >
                 <PlayIcon aria-hidden="true" />
-                {running ? "Running..." : "Run"}
+                {running ? "実行中..." : "実行"}
               </Button>
             )}
             <Button
               aria-label={
-                `Copy ${language === "curl" ? "cURL" : "JavaScript"} example`
+                `${language === "curl" ? "cURL" : "JavaScript"} の例をコピー`
               }
               onClick={() => void copyCode()}
               size="icon-sm"
@@ -252,10 +251,10 @@ export default function ApiTryIt({
 
         {!settings.enabled && (
           <p className="mt-3 text-sm text-muted-foreground">
-            API access is disabled.{" "}
+            API アクセスが無効です。{" "}
             <a className="underline underline-offset-4" href={settingsUrl}>
-              Enable it in API Settings
-            </a>{" "}to run the JavaScript example.
+              API 設定で有効化する
+            </a>{" "}と、JavaScript の例を実行できます。
           </p>
         )}
 
@@ -265,9 +264,9 @@ export default function ApiTryIt({
             className="mt-4 rounded-xl border bg-background p-4"
           >
             <div className="mb-3 flex items-center justify-between gap-3">
-              <h3 className="font-medium">Output</h3>
+              <h3 className="font-medium">出力</h3>
               <Button
-                aria-label="Clear output"
+                aria-label="出力をクリア"
                 onClick={() => setOutput(undefined)}
                 size="icon-sm"
                 type="button"

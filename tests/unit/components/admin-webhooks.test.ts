@@ -36,16 +36,16 @@ describe("Webhook Admin", () => {
       requiredOk: true,
     });
     expect(items.map(({name}) => name)).toEqual([
-      "Home",
-      "Edit channel",
-      "See all items",
-      "Pages",
-      "Tags",
-      "Site files",
+      "ホーム",
+      "チャンネルを編集",
+      "すべての記事",
+      "ページ",
+      "タグ",
+      "サイトファイル",
       "API",
-      "MCP Server",
-      "Webhooks",
-      "Settings",
+      "MCP サーバー",
+      "Webhook",
+      "設定",
     ]);
     expect(items.find(({id}) => id === NAV_ITEMS.WEBHOOKS)).toMatchObject({
       active: true,
@@ -90,14 +90,14 @@ describe("Webhook Admin", () => {
         localPrintAvailable: true,
       },
     ));
-    expect(output).toContain("Generated example");
-    expect(output).toContain("Current content");
-    expect(output).toContain("Copy raw JSON");
-    expect(output).toContain("Copy formatted JSON");
-    expect(output).toContain("Print in local development");
-    expect(output).toContain("Subscription mismatch");
-    expect(output).toContain("1,000-delivery daily budget");
-    expect(output).toContain('aria-label="Payload JSON"');
+    expect(output).toContain("生成された例");
+    expect(output).toContain("現在のコンテンツ");
+    expect(output).toContain("生の JSON をコピー");
+    expect(output).toContain("整形済み JSON をコピー");
+    expect(output).toContain("ローカル開発で出力");
+    expect(output).toContain("購読設定が一致しません");
+    expect(output).toContain("1,000 件の 1 日あたりの予算");
+    expect(output).toContain('aria-label="ペイロード JSON"');
     expect(output).toContain("language-json");
     expect(output).not.toContain("Endpoint quickstart");
 
@@ -143,35 +143,35 @@ describe("Webhook Admin", () => {
         recentFailures: 1,
       },
     }));
-    expect(output).toContain("2 configured");
-    expect(output).toContain("1 active · limit 20");
-    expect(output).toContain("250 used of 1,000");
-    expect(output).toContain("750 available · resets at 00:00 UTC");
-    expect(output).toContain("Change budget");
-    expect(output).toContain("Estimated Queue operations today");
+    expect(output).toContain("2 件設定済み");
+    expect(output).toContain("1 件有効 · 上限 20");
+    expect(output).toContain("250 / 1,000 使用済み");
+    expect(output).toContain("750 件利用可能 · 00:00 UTC にリセット");
+    expect(output).toContain("予算を変更");
+    expect(output).toContain("本日の推定 Queue 操作数");
     expect(output).toContain("Fanout was suppressed.");
-    expect(output).toContain("Reconciliation runs hourly");
-    expect(output).toContain("cleanup runs once daily");
-    expect(output).toContain("Enable or stop webhooks");
+    expect(output).toContain("調整処理は 1 時間ごと");
+    expect(output).toContain("クリーンアップは 1 日 1 回実行されます");
+    expect(output).toContain("Webhook の有効化と停止");
     expect(output).toContain("Standard Webhooks");
-    expect(output).toContain("Build and test your first endpoint");
-    expect(output).toContain("No-code testing");
-    expect(output).toContain("Build with code");
+    expect(output).toContain("最初のエンドポイントを作成してテストする");
+    expect(output).toContain("ノーコードでテスト");
+    expect(output).toContain("コードで作成");
     const quickstartSection = output.slice(
-      output.indexOf("Build and test your first endpoint"),
-      output.indexOf("Use webhooks safely"),
+      output.indexOf("最初のエンドポイントを作成してテストする"),
+      output.indexOf("Webhook を安全に使用する"),
     );
     expect(quickstartSection.match(/<details /gu)).toHaveLength(4);
     expect(quickstartSection).not.toContain("<details open");
     expect(output).toContain("yarn microfeed webhook listen --tunnel");
-    expect(output).toContain("Temporary public webhook endpoint");
+    expect(output).toContain("一時的な公開 Webhook エンドポイント");
     expect(output).toContain("https://…trycloudflare.com/webhook");
     expect(output).toContain('href="/admin/webhooks/endpoints/"');
-    expect(output).toContain("Start the temporary webhook listener");
-    expect(output).toContain("Create the webhook endpoint");
-    expect(output).toContain("Enter the signing secret");
-    expect(output).toContain("Send and verify a test event");
-    expect(output).toContain("Quick Tunnels have no uptime guarantee");
+    expect(output).toContain("一時的な Webhook リスナーを起動する");
+    expect(output).toContain("Webhook エンドポイントを作成する");
+    expect(output).toContain("署名シークレットを入力する");
+    expect(output).toContain("テストイベントを送信して確認する");
+    expect(output).toContain("Quick Tunnel は稼働保証がなく");
     expect(output).toContain(
       'href="/admin/webhooks/events/?event=webhook.test"',
     );
@@ -179,7 +179,7 @@ describe("Webhook Admin", () => {
     expect(output).not.toContain("Receiver language");
     expect(output).not.toContain("Open endpoint quickstart");
     expect(output).not.toContain("Endpoint quickstart");
-    expect(output).toContain("Content automation guide");
+    expect(output).toContain("コンテンツ自動化ガイド");
 
     const publicCodeOutput = renderToStaticMarkup(React.createElement(
       WebhookOverviewApp,
@@ -224,11 +224,11 @@ describe("Webhook Admin", () => {
         },
       },
     ));
-    expect(disabledOutput).toContain("Ordinary deployments keep webhooks off");
+    expect(disabledOutput).toContain("通常のデプロイでは Webhook はオフのままです");
     expect(disabledOutput).toContain(
       "npx @microfeed/cli manage deploy --enable-webhooks --instance personal",
     );
-    expect(disabledOutput).toContain("Enable production webhooks");
+    expect(disabledOutput).toContain("Production 環境の Webhook を有効化");
 
     const retainedOutput = renderToStaticMarkup(React.createElement(
       WebhookOverviewApp,
@@ -248,9 +248,9 @@ describe("Webhook Admin", () => {
         },
       },
     ));
-    expect(retainedOutput).toContain("Production webhooks are disabled");
-    expect(retainedOutput).toContain("Queue is paused and detached");
-    expect(retainedOutput).toContain("Re-enable production webhooks");
+    expect(retainedOutput).toContain("Production 環境の Webhook が無効です");
+    expect(retainedOutput).toContain("Queue は一時停止して切り離され");
+    expect(retainedOutput).toContain("Production 環境の Webhook を再度有効化");
     expect(retainedOutput).toContain(
       "npx @microfeed/cli manage deploy --enable-webhooks --instance personal",
     );
@@ -274,26 +274,26 @@ describe("Webhook Admin", () => {
       },
     }));
     const quickstartSection = output.slice(
-      output.indexOf("Build and test your first endpoint"),
-      output.indexOf("Use webhooks safely"),
+      output.indexOf("最初のエンドポイントを作成してテストする"),
+      output.indexOf("Webhook を安全に使用する"),
     );
     expect(quickstartSection.match(/<details /gu)).toHaveLength(4);
-    expect(output).toContain("Webhook simulation is running locally");
+    expect(output).toContain("Webhook のシミュレーションがローカルで実行中です");
     expect(output).toContain(".microfeed/webhooks/");
     expect(output).toContain("packages/cli/.microfeed/");
     expect(output).toContain(
       'href="/admin/webhooks/endpoints/?quickstart=1"',
     );
-    expect(output).toContain("Store it as");
+    expect(output).toContain("として保存します");
     expect(output).toContain("MICROFEED_WEBHOOK_SECRET");
-    expect(output).toContain("Scaffold the JavaScript receiver");
-    expect(output).toContain("Install and run the JavaScript receiver");
+    expect(output).toContain("JavaScript レシーバーを作成する");
+    expect(output).toContain("JavaScript レシーバーをインストールして実行する");
     expect(output).toContain(WEBHOOK_QUICKSTARTS.javascript.scaffoldCommand);
     expect(output).toContain(WEBHOOK_QUICKSTARTS.javascript.directoryCommand);
     expect(output).toContain(WEBHOOK_QUICKSTARTS.javascript.runCommand);
-    expect(output).toContain("Copy server.cjs");
+    expect(output).toContain("server.cjs をコピー");
     expect(output).toContain(
-      'aria-label="JavaScript webhook receiver code"',
+      'aria-label="JavaScript Webhook レシーバーのコード"',
     );
     expect(output).toContain("language-js");
     expect(output).toContain('class="token keyword"');
@@ -314,8 +314,8 @@ describe("Webhook Admin", () => {
       "pip install -r requirements.txt",
     ]);
     expect(WEBHOOK_QUICKSTARTS.python.runCommand).toContain("python server.py");
-    expect(output).toContain("no additional");
-    expect(output).toContain("passcode is needed");
+    expect(output).toContain("追加のパスコード");
+    expect(output).toContain("パスコードは不要です");
 
     const noCodeOutput = renderToStaticMarkup(React.createElement(
       WebhookOverviewApp,
@@ -345,16 +345,16 @@ describe("Webhook Admin", () => {
       enabled: true,
       initialEndpoints: [endpoint],
     }));
-    expect(endpoints).toContain("1 of 20 endpoint slots");
-    expect(endpoints).toContain(">Add endpoint</button>");
+    expect(endpoints).toContain("20 件中 1 件のエンドポイント枠を使用中です");
+    expect(endpoints).toContain(">エンドポイントを追加</button>");
     expect(endpoints).not.toContain('id="webhook-name"');
     expect(endpoints).toContain("item.published");
-    expect(endpoints).toContain("10 consecutive terminal failures");
-    expect(endpoints).toContain("Send a successful test");
-    expect(endpoints).toContain(">Resume<");
-    expect(endpoints).toContain("Auto-paused");
+    expect(endpoints).toContain("10 回連続の最終失敗");
+    expect(endpoints).toContain("テストを成功させた後");
+    expect(endpoints).toContain(">再開<");
+    expect(endpoints).toContain("自動一時停止");
     expect(endpoints).toContain('role="switch"');
-    expect(endpoints).toContain("Signing secret");
+    expect(endpoints).toContain("署名シークレット");
     expect(endpoints).not.toContain(">Disable</button>");
     expect(endpoints).not.toContain(">Enable</button>");
     expect(endpoints).not.toContain(">Rotate secret</button>");
@@ -363,10 +363,10 @@ describe("Webhook Admin", () => {
       "../../../src/components/admin/webhooks/WebhookEndpointsApp.tsx",
       import.meta.url,
     ), "utf8");
-    expect(source).toContain("Reveal signing secret");
-    expect(source).toContain("Copy signing secret");
-    expect(source).toContain("Rotate signing secret");
-    expect(source).toContain("previous secret remains valid for 24 hours");
+    expect(source).toContain("署名シークレットを表示");
+    expect(source).toContain("署名シークレットをコピー");
+    expect(source).toContain("署名シークレットをローテーション");
+    expect(source).toContain("24 時間有効");
 
     const activeEndpoints = renderToStaticMarkup(React.createElement(
       WebhookEndpointsApp,
@@ -375,7 +375,7 @@ describe("Webhook Admin", () => {
         initialEndpoints: [{...endpoint, status: "active" as const}],
       },
     ));
-    expect(activeEndpoints).toContain("Active");
+    expect(activeEndpoints).toContain("有効");
     expect(activeEndpoints).toContain('data-checked=""');
     expect(activeEndpoints).not.toContain(">Disable</button>");
 
@@ -383,12 +383,12 @@ describe("Webhook Admin", () => {
       enabled: true,
       initialEndpoints: [],
     }));
-    expect(emptyEndpoints.indexOf("Add endpoint")).toBeLessThan(
-      emptyEndpoints.indexOf("Configured endpoints"),
+    expect(emptyEndpoints.indexOf("エンドポイントを追加")).toBeLessThan(
+      emptyEndpoints.indexOf("設定済みのエンドポイント"),
     );
     expect(emptyEndpoints).toContain('id="webhook-name"');
-    expect(emptyEndpoints).toContain("Local development permits");
-    expect(emptyEndpoints).toContain("do not add a passcode, bearer token");
+    expect(emptyEndpoints).toContain("ローカル開発では");
+    expect(emptyEndpoints).toContain("パスコード、Bearer トークン");
 
     const quickstartEndpoints = renderToStaticMarkup(React.createElement(
       WebhookEndpointsApp,
@@ -422,11 +422,11 @@ describe("Webhook Admin", () => {
         }],
       },
     ));
-    expect(deliveries).toContain("All endpoints");
-    expect(deliveries).toContain("All events");
-    expect(deliveries).toContain("All statuses");
-    expect(deliveries).toContain("6 attempts");
-    expect(deliveries).toContain("Payload, correlation chain");
+    expect(deliveries).toContain("すべてのエンドポイント");
+    expect(deliveries).toContain("すべてのイベント");
+    expect(deliveries).toContain("すべてのステータス");
+    expect(deliveries).toContain("6 回の試行");
+    expect(deliveries).toContain("ペイロード、相関チェーン");
     expect(deliveries).toContain("text-red-700");
 
     const successfulDelivery = {

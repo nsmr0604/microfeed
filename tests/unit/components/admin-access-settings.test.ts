@@ -39,10 +39,10 @@ describe("access control settings", () => {
       React.createElement(AccessSettingsApp, props()),
     );
 
-    expect(output).toContain("Access control");
+    expect(output).toContain("アクセス制御");
     expect(output.indexOf("Public")).toBeLessThan(output.indexOf("Headless"));
     expect(output.indexOf("Headless")).toBeLessThan(output.indexOf("Offline"));
-    expect(output).toContain("Keep RSS, JSON Feed, APIs, and media available");
+    expect(output).toContain("RSS、JSON Feed、API、メディアは利用可能に保ちつつ");
     expect(output).not.toContain('data-slot="card-action"');
     expect(output).not.toContain(">Update</button>");
   });

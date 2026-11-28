@@ -31,7 +31,7 @@ export function AdminCollectionError({
       role="alert"
     >
       <p className="text-sm text-foreground">{message}</p>
-      <Button onClick={retry} type="button" variant="outline">Retry</Button>
+      <Button onClick={retry} type="button" variant="outline">再試行</Button>
     </section>
   );
 }

@@ -89,14 +89,14 @@ export default function AdminAccountSidebar({data, onNavigate}: Props) {
   return (
     <div className="flex h-full min-h-0 flex-col bg-sidebar p-3 text-sidebar-foreground">
       <a className="mb-5 inline-flex h-11 items-center gap-2 self-start rounded-xl px-3 text-base font-medium outline-none transition hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-sidebar-ring/40" href={data.backUrl} onClick={onNavigate}>
-        <ArrowLeftIcon aria-hidden="true" className="size-5" /> Home
+        <ArrowLeftIcon aria-hidden="true" className="size-5" /> ホーム
       </a>
       <label className="relative mb-5 block">
         <SearchIcon aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <span className="sr-only">Search account settings</span>
-        <Input className="h-11 bg-background pl-10" onChange={(event) => setQuery(event.target.value)} placeholder="Search account settings..." type="search" value={query} />
+        <span className="sr-only">アカウント設定を検索</span>
+        <Input className="h-11 bg-background pl-10" onChange={(event) => setQuery(event.target.value)} placeholder="アカウント設定を検索..." type="search" value={query} />
       </label>
-      <nav aria-label="Account settings sections" className="min-h-0 flex-1 overflow-y-auto">
+      <nav aria-label="アカウント設定セクション" className="min-h-0 flex-1 overflow-y-auto">
         {visible.length ? (
           <ul className="grid gap-1">
             {visible.map((section) => {
@@ -111,7 +111,7 @@ export default function AdminAccountSidebar({data, onNavigate}: Props) {
               );
             })}
           </ul>
-        ) : <p className="px-3 py-2 text-sm text-muted-foreground">No account sections found.</p>}
+        ) : <p className="px-3 py-2 text-sm text-muted-foreground">アカウント設定セクションが見つかりません。</p>}
       </nav>
       <div className="-mx-3 -mb-3 mt-3 border-t border-sidebar-border p-3">
         <AdminAboutDialog deployment={data.deployment} />

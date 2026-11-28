@@ -110,7 +110,7 @@ describe("item tag selector", () => {
     picker.root().onValueChange([...picker.root().value, {id: saved.id, name: saved.name}]);
     expect(picker.onChange).toHaveBeenLastCalledWith(["remote-id", "saved-id"]);
     const chosen = find(picker.render(), element => element.type === ComboboxValue).props.children(picker.root().value);
-    expect(find(chosen, element => element.type === ComboboxChipRemove && element.props["aria-label"] === "Remove Café").props.type).toBe("button");
+    expect(find(chosen, element => element.type === ComboboxChipRemove && element.props["aria-label"] === "Café を削除").props.type).toBe("button");
     picker.root().onValueChange([{id: "remote-id", name: "Remote"}]);
     expect(picker.onChange).toHaveBeenLastCalledWith(["remote-id"]);
     expect(tagRequest).toHaveBeenCalledTimes(2);
@@ -171,7 +171,7 @@ describe("item tag selector", () => {
     picker.input("New topic");
     expect(picker.root().items.some((option: Option) => option.create)).toBe(false);
     vi.mocked(tagRequest).mockResolvedValueOnce({items: []});
-    find(picker.render(), element => element.type === Button && element.props.children === "Retry").props.onClick();
+    find(picker.render(), element => element.type === Button && element.props.children === "再試行").props.onClick();
     await flush();
     const create = deferred<TagRecord>();
     vi.mocked(tagRequest).mockReturnValueOnce(create.promise);

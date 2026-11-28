@@ -21,12 +21,12 @@ interface Props {
   onChange: (language: string) => void;
 }
 
-export default function AdminLanguageSelect({id, value, inheritedLanguage, label, labelComponent, ariaLabel = "Language", onChange}: Props) {
+export default function AdminLanguageSelect({id, value, inheritedLanguage, label, labelComponent, ariaLabel = "言語", onChange}: Props) {
   const inheritedName = LANGUAGE_CODES_LIST.find(({code}) => code.toLowerCase() === inheritedLanguage?.toLowerCase())?.name;
   const inheritOption = {
     value: "",
-    textValue: `Inherit from channel ${inheritedName ?? ""} ${inheritedLanguage ?? ""}`,
-    label: <>Inherit from channel — {inheritedName || inheritedLanguage}</>,
+    textValue: `チャンネルから継承 ${inheritedName ?? ""} ${inheritedLanguage ?? ""}`,
+    label: <>チャンネルから継承 — {inheritedName || inheritedLanguage}</>,
   };
   const selected = languageOptions.find((option) => option.value.toLowerCase() === value?.toLowerCase());
   // Keep valid language overrides supplied through the API visible, including script variants.
@@ -40,6 +40,6 @@ export default function AdminLanguageSelect({id, value, inheritedLanguage, label
     id={id}
     ariaLabel={ariaLabel} label={label} labelComponent={labelComponent}
     options={options} value={selected ?? customOption ?? (inheritedLanguage ? inheritOption : undefined)}
-    searchPlaceholder="Search languages…" onChange={(option) => onChange(option.value)}
+    searchPlaceholder="言語を検索…" onChange={(option) => onChange(option.value)}
   />;
 }

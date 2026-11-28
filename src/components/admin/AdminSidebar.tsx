@@ -54,7 +54,7 @@ export default function AdminSidebar({data, onNavigate}: Props) {
           <DialogTrigger
             render={
               <button
-                aria-label={`Open public access links for ${data.channel.title}`}
+                aria-label={`${data.channel.title} の公開アクセスリンクを開く`}
                 className="group flex min-h-16 w-full items-center gap-3 rounded-[var(--radius-card)] border border-sidebar-border bg-sidebar px-3 py-2.5 text-left shadow-xs outline-none transition hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-sidebar-ring/40"
                 type="button"
               />
@@ -79,10 +79,10 @@ export default function AdminSidebar({data, onNavigate}: Props) {
           </DialogTrigger>
           <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto p-0 sm:max-w-3xl">
             <DialogTitle className="sr-only">
-              Public access for {data.channel.title}
+              {data.channel.title} の公開アクセス
             </DialogTitle>
             <DialogDescription className="sr-only">
-              Copy or open this channel's public web, RSS, and JSON feed addresses.
+              このチャンネルの公開 Web、RSS、JSON フィードのアドレスをコピーまたは開きます。
             </DialogDescription>
             <AdminPublicAccess
               className="border-0 shadow-none"
@@ -102,7 +102,7 @@ export default function AdminSidebar({data, onNavigate}: Props) {
             )}
           >
             <PlusIcon aria-hidden="true" />
-            Add new item
+            新しい記事を追加
           </span>
         ) : (
           <a
@@ -115,12 +115,12 @@ export default function AdminSidebar({data, onNavigate}: Props) {
             onClick={onNavigate}
           >
             <PlusIcon aria-hidden="true" />
-            Add new item
+            新しい記事を追加
           </a>
         )}
       </div>
 
-      <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-3" aria-label="Admin navigation">
+      <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-3" aria-label="管理画面のナビゲーション">
         <ul className="grid gap-1">
           {data.items.map((item) => {
             const Icon = navigationIcons[item.id];

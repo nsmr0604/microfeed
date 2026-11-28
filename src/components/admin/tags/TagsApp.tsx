@@ -38,7 +38,7 @@ export default function TagsApp() {
       );
       setList(current => ({...page, items: cursor ? [...current.items, ...page.items] : page.items}));
     } catch (cause) {
-      setListError(cause instanceof Error ? cause.message : "Could not load tags.");
+      setListError(cause instanceof Error ? cause.message : "タグを読み込めませんでした。");
     } finally {
       setLoading(false);
     }
@@ -74,7 +74,7 @@ export default function TagsApp() {
       await load();
       setEditorOpen(false);
     } catch (cause) {
-      setEditorError(cause instanceof Error ? cause.message : "Could not save tag.");
+      setEditorError(cause instanceof Error ? cause.message : "タグを保存できませんでした。");
     } finally {
       setBusy(false);
     }
@@ -90,7 +90,7 @@ export default function TagsApp() {
       await load();
     } catch (cause) {
       setDeleting(undefined);
-      setListError(cause instanceof Error ? cause.message : "Could not delete tag.");
+      setListError(cause instanceof Error ? cause.message : "タグを削除できませんでした。");
     } finally {
       setBusy(false);
     }
@@ -100,28 +100,28 @@ export default function TagsApp() {
     <div className="grid gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-3xl text-sm text-muted-foreground">
-          Tags are always public, including empty tags. Only published items
-          appear in tag pages and feeds.
+          タグは空のタグも含め常に公開されます。公開済みのアイテムのみが
+          タグ ページとフィードに表示されます。
         </p>
         <Button disabled={busy} onClick={event => openEditor(event.currentTarget)}>
-          <PlusIcon aria-hidden="true" /> Add tag
+          <PlusIcon aria-hidden="true" /> タグを追加
         </Button>
       </div>
 
       {listError && <AdminCollectionError message={listError} retry={() => void load()} />}
 
       {loading && !list.items.length ? (
-        <AdminCollectionLoading label="Loading tags" />
+        <AdminCollectionLoading label="タグを読み込み中" />
       ) : list.items.length > 0 ? (
         <div aria-busy={loading} className="overflow-hidden rounded-[14px] border bg-card shadow-xs">
           <div className="overflow-x-auto">
-            <table aria-label="Tags" className="w-full min-w-[600px] text-left text-sm">
+            <table aria-label="タグ" className="w-full min-w-[600px] text-left text-sm">
               <thead className="border-b bg-muted/40 text-muted-foreground">
                 <tr>
-                  <th scope="col" className="px-5 py-3 font-medium">Tag</th>
-                  <th scope="col" className="px-5 py-3 font-medium">URL path</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">Published items</th>
-                  <th scope="col" className="px-5 py-3 text-right font-medium">Actions</th>
+                  <th scope="col" className="px-5 py-3 font-medium">タグ</th>
+                  <th scope="col" className="px-5 py-3 font-medium">URL パス</th>
+                  <th scope="col" className="px-5 py-3 text-right font-medium">公開済みアイテム</th>
+                  <th scope="col" className="px-5 py-3 text-right font-medium">操作</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -137,8 +137,8 @@ export default function TagsApp() {
                     <td className="px-5 py-4 text-right tabular-nums">{tag.published_item_count}</td>
                     <td className="px-5 py-4">
                       <div className="flex justify-end gap-2">
-                        <Button aria-label={`Edit ${tag.name}`} disabled={busy} onClick={event => openEditor(event.currentTarget, tag)} size="sm" variant="outline">Edit</Button>
-                        <Button aria-label={`Delete ${tag.name}`} disabled={busy} onClick={() => setDeleting(tag)} size="sm" variant="outline">Delete</Button>
+                        <Button aria-label={`${tag.name} を編集`} disabled={busy} onClick={event => openEditor(event.currentTarget, tag)} size="sm" variant="outline">編集</Button>
+                        <Button aria-label={`${tag.name} を削除`} disabled={busy} onClick={() => setDeleting(tag)} size="sm" variant="outline">削除</Button>
                       </div>
                     </td>
                   </tr>
@@ -150,38 +150,38 @@ export default function TagsApp() {
       ) : !listError && (
         <section className="rounded-[14px] border bg-card p-8 text-center shadow-xs">
           <TagsIcon aria-hidden="true" className="mx-auto mb-3 size-8 text-muted-foreground" />
-          <h2 className="font-semibold">No tags yet</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Add a tag to organize your published items.</p>
+          <h2 className="font-semibold">タグはまだありません</h2>
+          <p className="mt-1 text-sm text-muted-foreground">公開済みアイテムを整理するためにタグを追加しましょう。</p>
         </section>
       )}
 
-      {list.next_cursor && <div><Button disabled={busy || loading} variant="outline" onClick={() => void load(list.next_cursor)}>{loading ? "Loading…" : "More tags"}</Button></div>}
+      {list.next_cursor && <div><Button disabled={busy || loading} variant="outline" onClick={() => void load(list.next_cursor)}>{loading ? "読み込み中…" : "さらに表示"}</Button></div>}
 
-      <AdminDialog closeDisabled={busy} finalFocus={editorTrigger} onOpenChange={setEditorOpen} open={editorOpen} title={editing ? "Edit tag" : "Add tag"}>
+      <AdminDialog closeDisabled={busy} finalFocus={editorTrigger} onOpenChange={setEditorOpen} open={editorOpen} title={editing ? "タグを編集" : "タグを追加"}>
         <form className="grid gap-4" onSubmit={save}>
           <div className="grid gap-2">
-            <Label htmlFor="tag-name">Name</Label>
+            <Label htmlFor="tag-name">名前</Label>
             <Input
               aria-describedby={`tag-name-hint${nameError ? " tag-name-error" : ""}`}
               aria-invalid={Boolean(nameError)} disabled={busy} id="tag-name"
               onChange={event => setName(event.target.value)} required value={name}
             />
-            <p className="text-sm text-muted-foreground" id="tag-name-hint">{Array.from(normalizeTagName(name)).length}/{TAG_NAME_MAX_LENGTH} characters</p>
+            <p className="text-sm text-muted-foreground" id="tag-name-hint">{Array.from(normalizeTagName(name)).length}/{TAG_NAME_MAX_LENGTH} 文字</p>
             {nameError && <p className="text-sm text-destructive" id="tag-name-error" role="alert">{nameError}</p>}
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="tag-slug">URL slug</Label>
-            <Input aria-describedby="tag-slug-hint" disabled={busy} id="tag-slug" onChange={event => setSlug(event.target.value)} placeholder="Generated from the name" value={slug} />
-            <p className="text-sm text-muted-foreground" id="tag-slug-hint">Editing a name keeps the existing slug. Old public URLs redirect after a slug change.</p>
+            <Label htmlFor="tag-slug">URL スラッグ</Label>
+            <Input aria-describedby="tag-slug-hint" disabled={busy} id="tag-slug" onChange={event => setSlug(event.target.value)} placeholder="名前から自動生成" value={slug} />
+            <p className="text-sm text-muted-foreground" id="tag-slug-hint">名前を編集しても既存のスラッグは保持されます。スラッグを変更すると古い公開 URL はリダイレクトされます。</p>
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="tag-description">Description</Label>
+            <Label htmlFor="tag-description">説明</Label>
             <Textarea disabled={busy} id="tag-description" onChange={event => setDescription(event.target.value)} value={description} />
           </div>
           {editorError && <p className="text-sm text-destructive" role="alert">{editorError}</p>}
           <div className="flex justify-end gap-2 border-t pt-4">
-            <Button disabled={busy} onClick={() => setEditorOpen(false)} type="button" variant="outline">Cancel</Button>
-            <Button disabled={busy || Boolean(nameError)} type="submit">{busy ? "Saving…" : editing ? "Save tag" : "Create tag"}</Button>
+            <Button disabled={busy} onClick={() => setEditorOpen(false)} type="button" variant="outline">キャンセル</Button>
+            <Button disabled={busy || Boolean(nameError)} type="submit">{busy ? "保存中…" : editing ? "タグを保存" : "タグを作成"}</Button>
           </div>
         </form>
       </AdminDialog>
@@ -192,12 +192,12 @@ export default function TagsApp() {
       }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {deleting?.name}?</AlertDialogTitle>
-            <AlertDialogDescription>This removes the tag from all items. Items are preserved; the tag’s public pages and feeds will return Not Found.</AlertDialogDescription>
+            <AlertDialogTitle>{deleting?.name} を削除しますか？</AlertDialogTitle>
+            <AlertDialogDescription>このタグはすべてのアイテムから削除されます。アイテム自体は保持されますが、タグの公開ページとフィードは Not Found を返します。</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
-            <AlertDialogAction disabled={busy} onClick={() => void remove()}>Delete tag</AlertDialogAction>
+            <AlertDialogCancel disabled={busy}>キャンセル</AlertDialogCancel>
+            <AlertDialogAction disabled={busy} onClick={() => void remove()}>タグを削除</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -79,12 +79,12 @@ describe("subscribe method settings", () => {
     );
 
     expect(output).toContain('class="flex justify-center"');
-    expect(output).toContain("Add new subscribe method");
-    expect(output).toContain('aria-label="Drag to change the order of RSS"');
+    expect(output).toContain("購読方法を追加");
+    expect(output).toContain('aria-label="RSS の並び順をドラッグして変更"');
     expect(output).toContain("size-11 object-contain");
     expect(output).not.toContain('aria-label="Move RSS up"');
     expect(output).not.toContain('data-slot="card-action"');
-    expect(output).not.toContain(">Update</button>");
+    expect(output).not.toContain(">更新</button>");
   });
 
   it("shows immediate deletion copy with an Undo action", () => {
@@ -97,8 +97,8 @@ describe("subscribe method settings", () => {
     };
     const output = renderToStaticMarkup(app.render());
 
-    expect(output).toContain("Deleted.</span>");
-    expect(output).toContain(">Undo</button>");
+    expect(output).toContain("削除済み。</span>");
+    expect(output).toContain(">元に戻す</button>");
     expect(output).not.toContain("sync up and actually delete");
   });
 

@@ -57,7 +57,7 @@ export function reorderNavigationPageList(
 async function responseJson(response: Response): Promise<unknown> {
   const data = await response.json().catch(() => ({})) as Record<string, any>;
   if (!response.ok) {
-    throw new Error(data.error ?? "Could not save the navigation order.");
+    throw new Error(data.error ?? "ナビゲーションの順序を保存できませんでした。");
   }
   return data;
 }
@@ -70,7 +70,7 @@ function PageDetails({page}: {page: AdminPageSummary}) {
           <h3 className="truncate font-semibold">{page.title}</h3>
           {page.is_not_found_page && (
             <span className="rounded-full border px-2 py-0.5 text-xs">
-              Default 404
+              既定の 404
             </span>
           )}
         </div>
@@ -122,8 +122,8 @@ function NavigationPageRow({
       data-page-navigation-id={page.id}
     >
       <Button
-        aria-label={`Drag to change the navigation position of ${page.navigation_label}`}
-        aria-roledescription="sortable item"
+        aria-label={`ドラッグして ${page.navigation_label} のナビゲーション位置を変更`}
+        aria-roledescription="並べ替え可能な項目"
         className="shrink-0 cursor-grab touch-none text-muted-foreground active:cursor-grabbing"
         disabled={disabled}
         onKeyDown={(event) => {
@@ -137,7 +137,7 @@ function NavigationPageRow({
         }}
         onPointerDown={(event) => beginDragging(page.id, event)}
         size="icon-sm"
-        title="Drag to change the order. Use Arrow Up or Arrow Down with the keyboard."
+        title="ドラッグして順序を変更します。キーボードでは上矢印または下矢印を使用してください。"
         type="button"
         variant="ghost"
       >
@@ -215,13 +215,13 @@ export function PagesList({
         method: "PUT",
       }));
       savedNavigationPagesRef.current = orderedPages;
-      showToast("Navigation order saved.", "success");
+      showToast("ナビゲーションの順序を保存しました。", "success");
     } catch (error) {
       setOrderedPages(savedNavigationPagesRef.current);
       showToast(
         error instanceof Error
           ? error.message
-          : "Could not save the navigation order.",
+          : "ナビゲーションの順序を保存できませんでした。",
         "error",
       );
     } finally {
@@ -317,16 +317,16 @@ export function PagesList({
     <div className="grid gap-5">
       {!themeSupportsPages && (
         <section className="rounded-[14px] border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
-          Your current theme predates Pages. You can draft Pages now, then install
-          and activate a format v2 theme before publishing them. <a className="underline" href={ADMIN_URLS.themesSettings()}>Manage themes</a>
+          現在のテーマは Pages に対応していません。今は下書きを作成し、公開前に
+          format v2 テーマをインストールして有効化してください。 <a className="underline" href={ADMIN_URLS.themesSettings()}>テーマを管理</a>
         </section>
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          Pages are standalone website content such as About, Contact, or Resources.
+          ページは、概要、お問い合わせ、リソースなどの独立したウェブサイト コンテンツです。
         </p>
         <a className={cn(buttonVariants(), "!text-white hover:!text-white")} href={ADMIN_URLS.newPage()}>
-          <PlusIcon aria-hidden="true" /> Add Page
+          <PlusIcon aria-hidden="true" /> ページを追加
         </a>
       </div>
 
@@ -334,18 +334,18 @@ export function PagesList({
         <>
           <section className="overflow-hidden rounded-[14px] border bg-card shadow-xs">
             <div className="border-b p-5">
-              <h2 className="font-semibold">Website navigation</h2>
+              <h2 className="font-semibold">ウェブサイトのナビゲーション</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Drag Pages into the order their links should appear. Use the
-                arrow keys on a drag handle for keyboard ordering.
+                ページをドラッグして、リンクを表示する順序に並べます。
+                キーボードで並べ替えるには、ドラッグ ハンドルで矢印キーを使用してください。
               </p>
               <p aria-live="polite" className="mt-2 text-xs text-muted-foreground">
-                {savingOrder ? "Saving navigation order…" : "Only Pages with Show in navigation enabled appear here."}
+                {savingOrder ? "ナビゲーションの順序を保存中…" : "ナビゲーションに表示するが有効なページのみここに表示されます。"}
               </p>
             </div>
             {navigationPages.length === 0 ? (
               <p className="p-5 text-sm text-muted-foreground">
-                No Pages are enabled for website navigation.
+                ウェブサイトのナビゲーションに有効なページがありません。
               </p>
             ) : (
               <div>
@@ -372,9 +372,9 @@ export function PagesList({
           {otherPages.length > 0 && (
             <section className="grid gap-3">
               <div>
-                <h2 className="font-semibold">Other Pages</h2>
+                <h2 className="font-semibold">その他のページ</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Pages hidden from navigation and the protected default 404 Page.
+                  ナビゲーションから非表示のページと、保護された既定の 404 ページです。
                 </p>
               </div>
               {otherPages.map((page) => <PageCard key={page.id} page={page} />)}
@@ -386,9 +386,9 @@ export function PagesList({
       {pages.length === 0 && (
         <section className="rounded-[14px] border bg-card p-8 text-center shadow-xs">
           <FileTextIcon aria-hidden="true" className="mx-auto mb-3 size-8 text-muted-foreground" />
-          <h2 className="font-semibold">No Pages yet</h2>
+          <h2 className="font-semibold">ページはまだありません</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Create a Page without adding it to your feed.
+            フィードに追加せずにページを作成できます。
           </p>
         </section>
       )}
@@ -400,12 +400,12 @@ export default function PagesApp() {
   const {data, error, loading, retry} =
     useAdminCollection<AdminPageListResponse>(
       ADMIN_URLS.ajaxPages(),
-      "Could not load Pages.",
+      "ページを読み込めませんでした。",
     );
   if (!data) {
     return error
       ? <AdminCollectionError message={error} retry={retry} />
-      : <AdminCollectionLoading label="Loading Pages" />;
+      : <AdminCollectionLoading label="ページを読み込み中" />;
   }
   return (
     <div>

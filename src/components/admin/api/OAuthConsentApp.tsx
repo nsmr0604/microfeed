@@ -41,12 +41,12 @@ export default function OAuthConsentApp({
     try {
       const result = await authClient.oauth2.consent({accept, oauth_query: window.location.search.slice(1)});
       if (result.error || !result.data?.url) {
-        setError(result.error?.message ?? "Unable to finish authorization.");
+        setError(result.error?.message ?? "認証を完了できませんでした。");
         return;
       }
       // The auth client's redirect plugin follows this response exactly once.
     } catch {
-      setError("Unable to finish authorization. Please try again.");
+      setError("認証を完了できませんでした。もう一度お試しください。");
     } finally {
       setSubmitting(false);
     }
@@ -63,7 +63,7 @@ export default function OAuthConsentApp({
           <CardHeader className="border-b px-7 pt-7 pb-6 sm:px-9 sm:pt-9">
             <CardTitle>
               <h1 className="text-2xl leading-tight font-semibold tracking-[-0.025em]">
-                Allow {client.name} to access this microfeed?
+                {client.name} にこの microfeed へのアクセスを許可しますか？
               </h1>
             </CardTitle>
             <CardDescription className="mt-2">
@@ -74,12 +74,12 @@ export default function OAuthConsentApp({
           <CardContent className="grid gap-5 px-7 py-6 sm:px-9">
             {connectionName && (
               <div className="rounded-xl border bg-muted/40 p-4">
-                <p className="text-sm text-muted-foreground">Computer connection</p>
+                <p className="text-sm text-muted-foreground">コンピューターの接続</p>
                 <p className="mt-1 font-medium">{connectionName}</p>
               </div>
             )}
             <div>
-              <h2 className="font-medium">Requested permissions</h2>
+              <h2 className="font-medium">要求された権限</h2>
               <ul className="mt-3 grid gap-3">
                 {requestedScopes.map((scope) => (
                   <li className="flex items-start gap-3" key={scope}>
@@ -95,20 +95,20 @@ export default function OAuthConsentApp({
             {requestedScopes.includes(OAUTH_SCOPES.WRITE) && (
               <div className="flex gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm">
                 <AlertTriangleIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-amber-700 dark:text-amber-400" />
-                <p>Write access includes permission to delete items, create and publish content, replace channel content, and manage Pages and Site Files.</p>
+                <p>書き込み権限には、記事の削除、コンテンツの作成と公開、チャンネルコンテンツの置き換え、Pages と Site Files の管理が含まれます。</p>
               </div>
             )}
             <p className="text-sm text-muted-foreground">
-              Your password is never shared with the application. You can revoke this access later from Account settings → App access.
+              パスワードがアプリケーションと共有されることはありません。このアクセスは後で「アカウント設定 → アプリアクセス」から取り消せます。
             </p>
             {error && <p aria-live="polite" className="text-sm text-destructive">{error}</p>}
           </CardContent>
           <CardFooter className="justify-end gap-3 px-7 py-5 sm:px-9">
             <Button disabled={submitting} onClick={() => void decide(false)} type="button" variant="outline">
-              <XIcon aria-hidden="true" /> Deny
+              <XIcon aria-hidden="true" /> 拒否
             </Button>
             <Button disabled={submitting} onClick={() => void decide(true)} type="button">
-              <CheckIcon aria-hidden="true" /> {submitting ? "Authorizing…" : "Allow"}
+              <CheckIcon aria-hidden="true" /> {submitting ? "認証中…" : "許可"}
             </Button>
           </CardFooter>
         </Card>

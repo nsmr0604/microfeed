@@ -81,7 +81,7 @@ describe("admin image uploader", () => {
 
     expect(firstChild.type).toBe(AdminFileUploader);
     expect(renderToStaticMarkup(firstChild)).toContain(
-      "Click or drag here to upload image",
+      "ここをクリックまたはドラッグして画像をアップロード",
     );
   });
 
@@ -95,9 +95,9 @@ describe("admin image uploader", () => {
     );
 
     expect(menu).toBeTruthy();
-    expect(textContent(menu)).toContain("Replace");
-    expect(textContent(menu)).toContain("Preview");
-    expect(textContent(menu)).toContain("Delete");
+    expect(textContent(menu)).toContain("差し替え");
+    expect(textContent(menu)).toContain("プレビュー");
+    expect(textContent(menu)).toContain("削除");
     expect(textContent(tree)).not.toContain("preview image");
   });
 
@@ -126,7 +126,7 @@ describe("admin image uploader", () => {
     const deleteMenuItem = findElement(
       initialTree,
       (element) => typeof element.props.onClick === "function" &&
-        textContent(element).trim() === "Delete",
+        textContent(element).trim() === "削除",
     );
 
     expect(deleteMenuItem).toBeTruthy();
@@ -139,8 +139,8 @@ describe("admin image uploader", () => {
     expect(deleteImage).not.toHaveBeenCalled();
     expect(component.state.showDeleteConfirm).toBe(true);
     expect(confirmation?.props.open).toBe(true);
-    expect(textContent(confirmation)).toContain("Delete this image?");
-    expect(textContent(confirmation)).toContain("Delete image");
+    expect(textContent(confirmation)).toContain("この画像を削除しますか？");
+    expect(textContent(confirmation)).toContain("画像を削除");
   });
 
   it("reports the replaced image after a successful upload", async () => {

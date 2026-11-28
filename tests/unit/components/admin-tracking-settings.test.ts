@@ -28,8 +28,8 @@ describe("tracking URL settings", () => {
     );
 
     expect(output).not.toContain('data-slot="card-action"');
-    expect(output).not.toContain(">Update</button>");
-    expect(output).toContain("https://op3.dev/e/ or https://pdst.fm/e/");
+    expect(output).not.toContain(">更新</button>");
+    expect(output).toContain("https://op3.dev/e/ や https://pdst.fm/e/");
     expect(output).not.toContain("chrt.fm");
   });
 
@@ -43,6 +43,6 @@ describe("tracking URL settings", () => {
 
     expect(output).not.toContain('data-slot="card-action"');
     expect(output).toContain('class="mt-5 flex justify-end"');
-    expect(output).toContain(">Update</button>");
+    expect(output).toContain(">更新</button>");
   });
 });

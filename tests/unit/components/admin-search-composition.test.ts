@@ -81,7 +81,7 @@ interface InputHandlers {
 
 function inputProps(node: React.ReactNode): InputHandlers {
   if (React.isValidElement<InputHandlers>(node)) {
-    if (node.props["aria-label"] === "Search item titles") return node.props;
+    if (node.props["aria-label"] === "記事のタイトルを検索") return node.props;
     for (const child of React.Children.toArray(node.props.children)) {
       const found = inputProps(child);
       if (found.onChange) return found;

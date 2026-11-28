@@ -47,17 +47,17 @@ describe("admin UI controls", () => {
     const items = publicAccessItems(links);
 
     expect(items.map(({label, url}) => ({label, url}))).toEqual([
-      {label: "web feed", url: "https://feed.example.com/"},
-      {label: "rss feed", url: "https://feed.example.com/rss/"},
-      {label: "json feed", url: "https://feed.example.com/json/"},
+      {label: "ウェブフィード", url: "https://feed.example.com/"},
+      {label: "RSS フィード", url: "https://feed.example.com/rss/"},
+      {label: "JSON フィード", url: "https://feed.example.com/json/"},
     ]);
 
     const output = renderToStaticMarkup(
       React.createElement(AdminPublicAccess, {links}),
     );
-    expect(output).toContain('aria-label="web feed address controls"');
-    expect(output).toContain('aria-label="rss feed address controls"');
-    expect(output).toContain('aria-label="json feed address controls"');
+    expect(output).toContain('aria-label="ウェブフィード のアドレス操作"');
+    expect(output).toContain('aria-label="RSS フィード のアドレス操作"');
+    expect(output).toContain('aria-label="JSON フィード のアドレス操作"');
   });
 
   it("renders a disabled URL input with copy and open controls", () => {
@@ -68,11 +68,11 @@ describe("admin UI controls", () => {
       }),
     );
 
-    expect(output).toContain('aria-label="web feed address"');
+    expect(output).toContain('aria-label="web feed のアドレス"');
     expect(output).toContain('disabled=""');
     expect(output).toContain('value="https://feed.example.com/"');
-    expect(output).toContain('aria-label="Copy web feed address"');
-    expect(output).toContain('aria-label="Open web feed in a new tab"');
+    expect(output).toContain('aria-label="web feed のアドレスをコピー"');
+    expect(output).toContain('aria-label="web feed を新しいタブで開く"');
     expect(output).toContain('href="https://feed.example.com/"');
     expect(output).toContain('target="_blank"');
   });
@@ -145,7 +145,7 @@ describe("admin UI controls", () => {
       "https://media.example.com/production/images/item.png",
     );
     expect(openLink!.props.target).toBe("_blank");
-    expect(closeButton!.props.children).toContain("Close");
+    expect(closeButton!.props.children).toContain("閉じる");
     expect(image.props.src).toBe("https://media.example.com/production/images/item.png");
   });
 

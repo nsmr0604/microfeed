@@ -12,7 +12,7 @@ const {feedContent, onboardingResult} = Astro.locals;
 if (!feedContent || !onboardingResult) throw new Error("Admin feed context was not initialized.");
 const [initialSettings, enablementError] = await Promise.all([readMcpSettings(env.FEED_DB), mcpEnablementError(env)]);
 ---
-<AdminShell activeNavItem={NAV_ITEMS.MCP} documentTitle="MCP Server | microfeed.org" {feedContent} {onboardingResult} pageTitle="MCP Server">
+<AdminShell activeNavItem={NAV_ITEMS.MCP} documentTitle="MCP サーバー | microfeed.org" {feedContent} {onboardingResult} pageTitle="MCP サーバー">
   <div class="mx-auto max-w-5xl">
     <McpServerApp client:only="react" {initialSettings} {enablementError} endpoint={mcpResource(Astro.url.origin)} adminPath={normalizeAdminPath(env.MICROFEED_ADMIN_PATH)}>
       <AdminPageFallback slot="fallback" kind="settings" />

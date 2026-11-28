@@ -45,15 +45,15 @@ export default class FaviconSettingsApp extends React.Component<any, any> {
     const saving = submitForType === FAVICON_SUBMIT_KEY;
 
     return (
-      <SettingsBase currentType={FAVICON_SUBMIT_KEY} title="Favicon">
+      <SettingsBase currentType={FAVICON_SUBMIT_KEY} title="ファビコン">
         <p className="text-xs text-helper-color">
           {usingChannelImage
-            ? "Your channel image is used until you upload a separate favicon."
-            : "This uploaded favicon is used instead of your channel image."}
+            ? "個別のファビコンをアップロードするまで、チャンネル画像が使用されます。"
+            : "アップロードしたファビコンがチャンネル画像の代わりに使用されます。"}
         </p>
         {saving && (
           <p aria-live="polite" className="mt-3 text-xs text-muted-foreground">
-            Saving favicon...
+            ファビコンを保存中...
           </p>
         )}
         <div className="mt-4 flex">
@@ -65,12 +65,12 @@ export default class FaviconSettingsApp extends React.Component<any, any> {
               (width > 256 && height > 256) || (width < 48 && height < 48)}
             imageSizeNotOkayMsgFunc={(width: any, height: any) => {
               if (width > 256 && height > 256) {
-                return `Image too big: ${Number.parseInt(width)} x ${Number.parseInt(height)} pixels. ` +
-                  "You'd better upload a smaller image for favicon.";
+                return `画像が大きすぎます: ${Number.parseInt(width)} x ${Number.parseInt(height)} ピクセル。` +
+                  "より小さいファビコン画像をアップロードしてください。";
               }
               if (width < 48 && height < 48) {
-                return `Image too small: ${Number.parseInt(width)} x ${Number.parseInt(height)} pixels. ` +
-                  "You'd better upload a bigger image for favicon.";
+                return `画像が小さすぎます: ${Number.parseInt(width)} x ${Number.parseInt(height)} ピクセル。` +
+                  "より大きいファビコン画像をアップロードしてください。";
               }
               return "";
             }}

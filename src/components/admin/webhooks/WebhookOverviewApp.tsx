@@ -53,7 +53,7 @@ async function requestJson(path: string, init?: RequestInit): Promise<any> {
   });
   const payload = await response.json().catch(() => ({})) as {error?: string};
   if (!response.ok) {
-    throw new Error(payload.error ?? "The webhook request failed.");
+    throw new Error(payload.error ?? "Webhook リクエストに失敗しました。");
   }
   return payload;
 }
@@ -90,16 +90,16 @@ export default function WebhookOverviewApp({
   const localSimulationEnabled = localDevelopment && overview.enabled &&
     infrastructureState === "enabled";
   const agentDeploymentPrompt =
-    `Run \`${MICROFEED_MANAGE_COMMAND}\` and follow every instruction it ` +
-    `prints to enable ${deploymentLabel.toLowerCase()} webhooks for my ` +
-    `existing microfeed site "${instanceName}". When instructed, run ` +
-    `\`${deploymentCommand}\`. Do not change another site or environment. ` +
-    `Continue until \`${managementCommand(`status --instance ${instanceName}`)}\` ` +
-    "verifies that the webhook Queue and binding are ready.";
+    `まず \`${MICROFEED_MANAGE_COMMAND}\` を実行し、表示される指示にすべて従って、` +
+    `既存の microfeed サイト "${instanceName}" で ${deploymentLabel} 環境の Webhook を有効化してください。` +
+    `指示があったら \`${deploymentCommand}\` を実行してください。` +
+    `他のサイトや環境は変更しないでください。` +
+    `\`${managementCommand(`status --instance ${instanceName}`)}\` ` +
+    "を実行して、Webhook の Queue とバインディングの準備が完了していることを確認するまで続けてください。";
 
   const copy = async (value: string, label: string) => {
     await navigator.clipboard.writeText(value);
-    showToast(`${label} copied.`, "success");
+    showToast(`${label} をコピーしました。`, "success");
   };
 
   return (
@@ -116,8 +116,8 @@ export default function WebhookOverviewApp({
           localDevelopment={localDevelopment}
           onCopy={copy}
         />}
-        description="Queue-backed, signed notifications for content integrations and AI agents."
-        title="Webhook availability"
+        description="コンテンツ連携や AI エージェント向けの、Queue ベースで署名された通知機能です。"
+        title="Webhook の利用可否"
       >
         <div className="flex items-start gap-3">
           {localSimulationEnabled || overview.enabled
@@ -127,24 +127,24 @@ export default function WebhookOverviewApp({
             <p className="font-medium">
               {localDevelopment
                 ? localSimulationEnabled
-                  ? "Webhook simulation is running locally"
-                  : "Webhook simulation is disabled for this run"
+                  ? "Webhook のシミュレーションがローカルで実行中です"
+                  : "この実行では Webhook のシミュレーションが無効です"
                 : overview.enabled
-                ? `${deploymentLabel} webhooks are enabled`
+                ? `${deploymentLabel} 環境の Webhook が有効です`
                 : infrastructureState === "disabled"
-                ? `${deploymentLabel} webhooks are disabled`
-                : `${deploymentLabel} webhooks have not been provisioned`}
+                ? `${deploymentLabel} 環境の Webhook が無効です`
+                : `${deploymentLabel} 環境の Webhook はまだプロビジョニングされていません`}
             </p>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
               {localDevelopment
                 ? localSimulationEnabled
-                  ? `${managementCommand("dev")} uses Wrangler's local Queue simulation. It creates no Cloudflare resources, requests no Queue permissions, and incurs no Cloudflare charge.`
-                  : `This ${managementCommand("dev")} run omitted the local Queue and Cron simulation. The saved preview and production webhook states were not changed.`
+                  ? `${managementCommand("dev")} は Wrangler のローカル Queue シミュレーションを使用します。Cloudflare のリソースを作成せず、Queue の権限も要求せず、Cloudflare の課金も発生しません。`
+                  : `この ${managementCommand("dev")} の実行ではローカル Queue と Cron のシミュレーションを省略しました。保存済みのプレビュー環境と本番環境の Webhook 設定は変更されていません。`
                 : overview.enabled
-                ? "Deliveries are stored in D1 and dispatched through this deployment's dedicated Cloudflare Queue. Reconciliation runs hourly and cleanup runs once daily while at least one endpoint is configured."
+                ? "配信は D1 に保存され、このデプロイ専用の Cloudflare Queue 経由で送信されます。エンドポイントが 1 つ以上設定されている間、調整処理は 1 時間ごと、クリーンアップは 1 日 1 回実行されます。"
                 : infrastructureState === "disabled"
-                ? "The dedicated Queue, signing-secret encryption key, endpoint configuration, and delivery history are preserved. The Queue is paused and detached, and this Worker has no Queue consumer or Cron trigger."
-                : "Ordinary deployments keep webhooks off. Enable them explicitly only when this deployment is ready to create and use a dedicated Cloudflare Queue."}
+                ? "専用 Queue、署名シークレットの暗号化キー、エンドポイント設定、配信履歴は保持されます。Queue は一時停止して切り離され、この Worker には Queue コンシューマーや Cron トリガーはありません。"
+                : "通常のデプロイでは Webhook はオフのままです。このデプロイで専用の Cloudflare Queue を作成して使用する準備ができた場合のみ、明示的に有効化してください。"}
             </p>
             {!localDevelopment && !overview.enabled && (
               <div className="mt-3 flex items-start gap-2 rounded-lg bg-muted p-3">
@@ -152,9 +152,9 @@ export default function WebhookOverviewApp({
                   {deploymentCommand}
                 </code>
                 <button
-                  aria-label="Copy deployment command"
+                  aria-label="デプロイコマンドをコピー"
                   className="cursor-pointer rounded-md p-1 text-muted-foreground hover:bg-background hover:text-foreground"
-                  onClick={() => void copy(deploymentCommand, "Deployment command")}
+                  onClick={() => void copy(deploymentCommand, "デプロイコマンド")}
                   type="button"
                 >
                   <CopyIcon aria-hidden="true" className="size-4" />
@@ -166,10 +166,10 @@ export default function WebhookOverviewApp({
       </AdminSectionCard>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Metric label="Endpoints" value={`${overview.endpoints} configured`}>
-          <p>{overview.activeEndpoints} active · limit {overview.endpointLimit}</p>
+        <Metric label="エンドポイント" value={`${overview.endpoints} 件設定済み`}>
+          <p>{overview.activeEndpoints} 件有効 · 上限 {overview.endpointLimit}</p>
           <a className="font-medium text-foreground underline underline-offset-4" href={endpointUrl}>
-            Manage endpoints
+            エンドポイントを管理
           </a>
         </Metric>
         <BudgetMetric
@@ -181,20 +181,20 @@ export default function WebhookOverviewApp({
           remaining={remaining}
         />
         <Metric
-          label="Estimated Queue operations today"
+          label="本日の推定 Queue 操作数"
           value={`~${overview.estimatedQueueOperationsToday.toLocaleString("en-US")}`}
         >
-          <p>Usually 3 per delivery; retries can raise that to 8.</p>
+          <p>通常は 1 回の配信あたり 3 回ですが、再試行により最大 8 回になる場合があります。</p>
         </Metric>
-        <Metric label="Failures in the last 24 hours" value={overview.recentFailures}>
-          <p>Terminal delivery failures after all configured attempts.</p>
+        <Metric label="過去 24 時間の失敗" value={overview.recentFailures}>
+          <p>設定されたすべての試行の後に失敗した配信数です。</p>
         </Metric>
       </div>
 
       {overview.alerts.length > 0 && (
         <AdminSectionCard
-          description="These conditions need an administrator's attention."
-          title="Webhook alerts"
+          description="以下の状態には管理者の確認が必要です。"
+          title="Webhook の警告"
         >
           <ul className="grid gap-3">
             {overview.alerts.map((alert) => (
@@ -217,18 +217,18 @@ export default function WebhookOverviewApp({
       />
 
       <AdminSectionCard
-        description={`${WEBHOOK_EVENT_TYPES.length} versioned event types are documented in this instance's generated OpenAPI contract.`}
-        title="Use webhooks safely"
+        description={`このインスタンスで生成された OpenAPI 仕様には、バージョン管理された ${WEBHOOK_EVENT_TYPES.length} 種類のイベントタイプが記載されています。`}
+        title="Webhook を安全に使用する"
       >
         <div className="grid gap-3 text-sm leading-6 text-muted-foreground">
-          <p>Verify the Standard Webhooks signature against the exact request bytes, deduplicate delivery IDs, durably save work, and acknowledge before running a model or external tool.</p>
-          <p>The daily delivery budget is an owner-controlled cost guard, not a microfeed pricing tier. Fanout, tests, and manual redeliveries reserve deliveries; retries add Queue reads without reserving another delivery.</p>
+          <p>リクエストの正確なバイト列に対して Standard Webhooks の署名を検証し、配信 ID を重複排除し、処理を永続的に保存し、モデルや外部ツールを実行する前に受領応答してください。</p>
+          <p>1 日あたりの配信予算は、所有者が管理するコストの安全策であり、microfeed の料金プランではありません。ファンアウト、テスト、手動再配信は配信枠を消費します。再試行は別の配信枠を消費せず、Queue の読み取り回数が増えます。</p>
           <details>
-            <summary className="cursor-pointer font-medium text-foreground">{WEBHOOK_EVENT_TYPES.length} event types</summary>
+            <summary className="cursor-pointer font-medium text-foreground">{WEBHOOK_EVENT_TYPES.length} 種類のイベントタイプ</summary>
             <p className="mt-2 font-mono text-xs">{WEBHOOK_EVENT_TYPES.join(", ")}</p>
           </details>
           <a className="inline-flex w-fit items-center gap-1.5 font-medium text-foreground underline underline-offset-4" href="https://docs.microfeed.org/automation/" rel="noreferrer" target="_blank">
-            Content automation guide <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
+            コンテンツ自動化ガイド <ExternalLinkIcon className="size-3.5" aria-hidden="true" />
           </a>
         </div>
       </AdminSectionCard>
@@ -302,14 +302,14 @@ function FirstEndpointQuickstart({
     <AdminSectionCard
       description={mode === "no_code"
         ? localDevelopment
-          ? "Inspect signed events immediately with the local CLI listener—no receiver code required."
-          : "Inspect a real signed delivery on this computer through a temporary public tunnel—no receiver code required."
+          ? "ローカル CLI リスナーで署名付きイベントをすぐに確認できます。レシーバーのコードは不要です。"
+          : "一時的な公開トンネル経由で、このコンピューターで実際の署名付き配信を確認できます。レシーバーのコードは不要です。"
         : localDevelopment
-        ? "Scaffold a complete local receiver, create an endpoint, and send a real signed test."
-        : "Start from a complete receiver, deploy it at a public HTTPS address, and send a real signed test."}
-      title="Build and test your first endpoint"
+        ? "完全なローカル レシーバーを作成し、エンドポイントを登録して、実際の署名付きテストを送信します。"
+        : "完全なレシーバーを出発点に、公開 HTTPS アドレスにデプロイし、実際の署名付きテストを送信します。"}
+      title="最初のエンドポイントを作成してテストする"
     >
-      <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Webhook testing mode">
+      <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Webhook テストモード">
         <Button
           aria-selected={mode === "no_code"}
           onClick={() => setMode("no_code")}
@@ -318,7 +318,7 @@ function FirstEndpointQuickstart({
           type="button"
           variant={mode === "no_code" ? "default" : "outline"}
         >
-          No-code testing
+          ノーコードでテスト
         </Button>
         <Button
           aria-selected={mode === "code"}
@@ -328,7 +328,7 @@ function FirstEndpointQuickstart({
           type="button"
           variant={mode === "code" ? "default" : "outline"}
         >
-          Build with code
+          コードで作成
         </Button>
       </div>
 
@@ -342,69 +342,64 @@ function FirstEndpointQuickstart({
         : <div className="grid gap-5 lg:grid-cols-[minmax(0,0.85fr)_minmax(22rem,1.15fr)]">
           <div className="grid content-start gap-3 text-sm leading-6">
             <QuickstartStep
-              description={`Create the ${quickstart.label} receiver project in the repository root.`}
+              description={`リポジトリのルートに ${quickstart.label} レシーバープロジェクトを作成します。`}
               number={1}
-              title={`Scaffold the ${quickstart.label} receiver`}
+              title={`${quickstart.label} レシーバーを作成する`}
             >
               <p>
-                From the microfeed repository root, run the command below. It
-                writes to the ignored <code>.microfeed/webhooks/</code>
-                {" "}workspace—not <code>packages/cli/.microfeed/</code>—and does
-                not install or start anything.
+                microfeed リポジトリのルートで以下のコマンドを実行してください。書き込み先は無視対象の <code>.microfeed/webhooks/</code>
+                {" "}ワークスペースで（<code>packages/cli/.microfeed/</code> ではありません）、インストールや起動は行いません。
               </p>
               <QuickstartCommand onCopy={onCopy} value={quickstart.scaffoldCommand} />
               {localDevelopment
                 ? <p>
-                  After it starts in step 3, this receiver will listen at
-                  {" "}<code>{WEBHOOK_QUICKSTART_ENDPOINT_URL}</code>.
+                  手順 3 で起動すると、このレシーバーは
+                  {" "}<code>{WEBHOOK_QUICKSTART_ENDPOINT_URL}</code> で待ち受けます。
                 </p>
                 : <p>
-                  Before deploying, replace the generated server file with the
-                  public-host version shown here. It binds to
-                  {" "}<code>0.0.0.0</code> and honors the hosting platform's
-                  {" "}<code>PORT</code>. Never register <code>0.0.0.0</code>
-                  {" "}as the endpoint URL.
+                  デプロイ前に、生成されたサーバーファイルをここに示されている公開ホスト版に置き換えてください。これは
+                  {" "}<code>0.0.0.0</code> にバインドし、ホスティングプラットフォームの
+                  {" "}<code>PORT</code> に従います。<code>0.0.0.0</code> を
+                  {" "}エンドポイント URL として登録しないでください。
                 </p>}
             </QuickstartStep>
 
             <QuickstartStep
               description={localDevelopment
-                ? "Register the local URL and reveal its signing secret."
-                : "Register the receiver's public HTTPS URL and reveal its signing secret."}
+                ? "ローカル URL を登録し、署名シークレットを表示します。"
+                : "レシーバーの公開 HTTPS URL を登録し、署名シークレットを表示します。"}
               number={2}
-              title="Create the webhook endpoint"
+              title="Webhook エンドポイントを作成する"
             >
               <p>
                 {localDevelopment
-                  ? <>Open the prefilled endpoint form, enter a name, choose the events you want, and create the endpoint for <code>{WEBHOOK_QUICKSTART_ENDPOINT_URL}</code>.</>
-                  : <>Reserve or choose the public HTTPS address from your hosting platform, such as <code>{PUBLIC_RECEIVER_ENDPOINT_EXAMPLE}</code>. Open Endpoints, choose <strong>Add endpoint</strong>, and paste that exact public URL.</>}
+                  ? <>入力済みのエンドポイントフォームを開き、名前を入力して必要なイベントを選択し、<code>{WEBHOOK_QUICKSTART_ENDPOINT_URL}</code> のエンドポイントを作成してください。</>
+                  : <>ホスティングプラットフォームで公開 HTTPS アドレスを確保または選択します（例: <code>{PUBLIC_RECEIVER_ENDPOINT_EXAMPLE}</code>）。[エンドポイント] を開いて [エンドポイントを追加] を選び、その公開 URL をそのまま貼り付けてください。</>}
               </p>
               <Button
                 render={<a href={localDevelopment ? endpointCreateUrl : endpointUrl} rel="noreferrer" target="_blank" />}
                 size="sm"
               >
-                {localDevelopment ? "Create endpoint" : "Open Endpoints"}
+                {localDevelopment ? "エンドポイントを作成" : "エンドポイントを開く"}
               </Button>
               <p>
-                Open <strong>Signing secret</strong> and reveal the
-                {" "}<code>whsec_…</code> value. Store it as
-                {" "}<code>MICROFEED_WEBHOOK_SECRET</code>. It authenticates
-                microfeed and detects changed request bytes, so no additional
-                passcode is needed.
+                <strong>署名シークレット</strong> を開いて
+                {" "}<code>whsec_…</code> の値を表示してください。
+                {" "}<code>MICROFEED_WEBHOOK_SECRET</code> として保存します。これにより microfeed の認証とリクエストバイトの改ざん検知が行われるため、追加のパスコードは不要です。
               </p>
             </QuickstartStep>
 
             <QuickstartStep
               description={localDevelopment
-                ? `Install ${quickstart.label} dependencies and start the loopback server.`
-                : `Install ${quickstart.label} dependencies and deploy the public receiver.`}
+                ? `${quickstart.label} の依存関係をインストールし、ループバックサーバーを起動します。`
+                : `${quickstart.label} の依存関係をインストールし、公開レシーバーをデプロイします。`}
               number={3}
               title={localDevelopment
-                ? `Install and run the ${quickstart.label} receiver`
-                : `Configure and deploy the ${quickstart.label} receiver`}
+                ? `${quickstart.label} レシーバーをインストールして実行する`
+                : `${quickstart.label} レシーバーを設定してデプロイする`}
             >
               <p>
-                Enter the generated directory and install its dependencies.
+                生成されたディレクトリに移動し、依存関係をインストールしてください。
               </p>
               <QuickstartCommand onCopy={onCopy} value={quickstart.directoryCommand} />
               {quickstart.installCommands.map((command) => (
@@ -412,21 +407,19 @@ function FirstEndpointQuickstart({
               ))}
               {localDevelopment
                 ? <>
-                  <p>Replace <code>whsec_...</code> with the secret revealed in step 2.</p>
+                  <p><code>whsec_...</code> を手順 2 で表示したシークレットに置き換えてください。</p>
                   <QuickstartCommand onCopy={onCopy} value={quickstart.runCommand} />
-                  <p>Keep this terminal open. It should print <code>Listening at {WEBHOOK_QUICKSTART_ENDPOINT_URL}</code>.</p>
+                  <p>このターミナルは開いたままにしてください。<code>Listening at {WEBHOOK_QUICKSTART_ENDPOINT_URL}</code> と表示されるはずです。</p>
                 </>
                 : <>
                   <p>
-                    Add <code>MICROFEED_WEBHOOK_SECRET</code> through the hosting
-                    platform's secret settings, use
+                    ホスティングプラットフォームのシークレット設定で
+                    {" "}<code>MICROFEED_WEBHOOK_SECRET</code> を追加し、起動コマンドに
                     {" "}<code>{language === "javascript" ? "yarn start" : "python server.py"}</code>
-                    {" "}as the start command, and deploy. The platform should
-                    terminate HTTPS and route <code>/webhook</code> to this process.
+                    {" "}を指定してデプロイしてください。プラットフォーム側で HTTPS を終端し、<code>/webhook</code> をこのプロセスにルーティングする必要があります。
                   </p>
                   <p>
-                    Confirm that the public URL from step 2 responds. Do not put
-                    the secret in source code, the endpoint URL, or a shell command.
+                    手順 2 の公開 URL が応答することを確認してください。シークレットはソースコード、エンドポイント URL、シェルコマンドに含めないでください。
                   </p>
                 </>}
             </QuickstartStep>
@@ -436,7 +429,7 @@ function FirstEndpointQuickstart({
 
           <div className="min-w-0">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex gap-2" role="tablist" aria-label="Receiver language">
+              <div className="flex gap-2" role="tablist" aria-label="レシーバーの言語">
                 {(["javascript", "python"] as const).map((value) => (
                   <Button
                     aria-selected={language === value}
@@ -452,17 +445,17 @@ function FirstEndpointQuickstart({
                 ))}
               </div>
               <Button
-                onClick={() => void onCopy(receiverSource, `${quickstart.label} receiver code`)}
+                onClick={() => void onCopy(receiverSource, `${quickstart.label} レシーバーのコード`)}
                 size="sm"
                 type="button"
                 variant="outline"
               >
                 <CopyIcon aria-hidden="true" className="size-4" />
-                Copy {quickstart.filename}
+                {quickstart.filename} をコピー
               </Button>
             </div>
             <AdminCodeEditor
-              ariaLabel={`${quickstart.label} webhook receiver code`}
+              ariaLabel={`${quickstart.label} Webhook レシーバーのコード`}
               code={receiverSource}
               language={quickstart.highlightLanguage}
               maxHeight="36rem"
@@ -470,13 +463,9 @@ function FirstEndpointQuickstart({
               readOnly
             />
             <div className="mt-3 rounded-xl border border-amber-500/35 bg-amber-500/8 p-4 text-sm leading-6">
-              <p className="font-medium">Starter receiver, not production architecture</p>
+              <p className="font-medium">入門用レシーバーであり、本番向けの構成ではありません</p>
               <p className="mt-1 text-muted-foreground">
-                Duplicate state resets on restart, no job is durably queued,
-                and production effects are intentionally absent. Add durable
-                acknowledgement, background work, idempotency, loop
-                prevention, approvals, audit logs, and cost alerts before
-                production use.
+                再起動すると重複状態がリセットされ、ジョブは永続キューに入らず、本番向けの処理は意図的に含まれていません。本番で使用する前に、永続的な受領応答、バックグラウンド処理、冪等性、ループ防止、承認、監査ログ、コストアラートを追加してください。
               </p>
             </div>
           </div>
@@ -504,64 +493,62 @@ function NoCodeQuickstart({
     <div className="grid max-w-4xl content-start gap-3 text-sm leading-6">
       <QuickstartStep
         description={localDevelopment
-          ? "Start the verified inspector on this computer."
-          : "Start the verified inspector and expose it through a temporary public URL."}
+          ? "このコンピューターで検証済みインスペクターを起動します。"
+          : "検証済みインスペクターを起動し、一時的な公開 URL で外部に公開します。"}
         number={1}
         title={localDevelopment
-          ? "Start the local webhook listener"
-          : "Start the temporary webhook listener"}
+          ? "ローカル Webhook リスナーを起動する"
+          : "一時的な Webhook リスナーを起動する"}
       >
         <p>
-          From the microfeed repository root, run the command below. It starts
-          a verified inspector and waits for the endpoint signing secret.
-          {!localDevelopment && <> It also starts a free Cloudflare Quick Tunnel. If <code>cloudflared</code> is unavailable, the CLI can download a pinned, verified copy after asking for approval.</>}
+          microfeed リポジトリのルートで以下のコマンドを実行してください。検証済みインスペクターが起動し、エンドポイントの署名シークレットを待ち受けます。
+          {!localDevelopment && <> 無料の Cloudflare Quick Tunnel も起動します。<code>cloudflared</code> が利用できない場合、CLI は承認を求めた上で固定バージョンの検証済みバイナリをダウンロードできます。</>}
         </p>
         <QuickstartCommand onCopy={onCopy} value={listenCommand} />
         {localDevelopment
-          ? <p>Leave the terminal waiting at the signing-secret prompt. The listener will use <code>{LOCAL_LISTENER_ENDPOINT_URL}</code>.</p>
-          : <p>Wait for <strong>Temporary public webhook endpoint</strong>. The CLI prints an exact URL like <code>https://…trycloudflare.com/webhook</code> before asking for the secret. Keep this terminal open.</p>}
+          ? <p>ターミナルを署名シークレットの入力待ちのままにしておいてください。リスナーは <code>{LOCAL_LISTENER_ENDPOINT_URL}</code> を使用します。</p>
+          : <p><strong>一時的な公開 Webhook エンドポイント</strong> を待ちます。CLI はシークレットを要求する前に <code>https://…trycloudflare.com/webhook</code> のような正確な URL を表示します。このターミナルは開いたままにしてください。</p>}
       </QuickstartStep>
 
       <QuickstartStep
         description={localDevelopment
-          ? "Copy the loopback URL into a new endpoint and reveal its signing secret."
-          : "Copy the exact Quick Tunnel URL into a new endpoint and reveal its signing secret."}
+          ? "ループバック URL を新しいエンドポイントに登録し、署名シークレットを表示します。"
+          : "正確な Quick Tunnel URL を新しいエンドポイントに登録し、署名シークレットを表示します。"}
         number={2}
-        title="Create the webhook endpoint"
+        title="Webhook エンドポイントを作成する"
       >
         {localDevelopment
           ? <>
-            <p>Copy this URL, open Endpoints in another tab, choose <strong>Add endpoint</strong>, and paste it into <strong>Endpoint URL</strong>.</p>
-            <QuickstartCommand copyLabel="Endpoint URL" onCopy={onCopy} value={LOCAL_LISTENER_ENDPOINT_URL} />
+            <p>この URL をコピーし、別タブで [エンドポイント] を開いて [エンドポイントを追加] を選び、[エンドポイント URL] に貼り付けてください。</p>
+            <QuickstartCommand copyLabel="エンドポイント URL" onCopy={onCopy} value={LOCAL_LISTENER_ENDPOINT_URL} />
           </>
           : <p>
-            Copy the complete <code>https://…trycloudflare.com/webhook</code>
-            {" "}URL printed by step 1. Open Endpoints in another tab, choose
-            {" "}<strong>Add endpoint</strong>, and paste that exact value into
-            {" "}<strong>Endpoint URL</strong>. The example text is not a real URL.
+            手順 1 で表示された <code>https://…trycloudflare.com/webhook</code>
+            {" "}の URL 全体をコピーしてください。別タブで [エンドポイント] を開き、
+            {" "}[エンドポイントを追加] を選んで、その値をそのまま
+            {" "}[エンドポイント URL] に貼り付けてください。この例は実際の URL ではありません。
           </p>}
         <Button
           render={<a href={endpointUrl} rel="noreferrer" target="_blank" />}
           size="sm"
         >
-          Open Endpoints
+          エンドポイントを開く
         </Button>
         <p>
-          After creation, copy the one-time <code>whsec_…</code> signing secret.
-          If you close it, use the endpoint's <strong>Signing secret</strong>
-          {" "}action to reveal it again.
+          作成後、一度だけ表示される <code>whsec_…</code> の署名シークレットをコピーしてください。
+          閉じてしまった場合は、エンドポイントの <strong>署名シークレット</strong>
+          {" "}操作で再度表示できます。
         </p>
       </QuickstartStep>
 
       <QuickstartStep
-        description="Authenticate the listener before it accepts or prints deliveries."
+        description="リスナーが配信を受け付けたり表示したりする前に認証します。"
         number={3}
-        title="Enter the signing secret"
+        title="署名シークレットを入力する"
       >
         <p>
-          Return to the listener terminal, paste the signing secret into its
-          prompt, and submit it. The CLI does not print the secret. Wait for
-          {" "}<strong>Listening for verified microfeed webhooks</strong>.
+          リスナーのターミナルに戻り、署名シークレットをプロンプトに貼り付けて送信してください。CLI はシークレットを表示しません。
+          {" "}<strong>Listening for verified microfeed webhooks</strong> を待ちます。
         </p>
       </QuickstartStep>
 
@@ -569,11 +556,9 @@ function NoCodeQuickstart({
 
       {!localDevelopment && (
         <div className="rounded-xl border border-amber-500/35 bg-amber-500/8 p-4">
-          <p className="font-medium">Temporary testing only</p>
+          <p className="font-medium">一時的なテスト専用です</p>
           <p className="mt-1 text-muted-foreground">
-            Quick Tunnels have no uptime guarantee and are not a deployed
-            receiver. Pressing Ctrl+C stops the listener and tunnel. Delete
-            the temporary endpoint afterward; the next run receives a new URL.
+            Quick Tunnel は稼働保証がなく、デプロイ済みのレシーバーではありません。Ctrl+C を押すとリスナーとトンネルが停止します。後で一時的なエンドポイントを削除してください。次回の実行では新しい URL が割り当てられます。
           </p>
         </div>
       )}
@@ -584,26 +569,26 @@ function NoCodeQuickstart({
 function TestEventStep({explorerUrl}: {explorerUrl: string}) {
   return (
     <QuickstartStep
-      description="Send a signed webhook.test and confirm it reaches the receiver."
+      description="署名付きの webhook.test を送信し、レシーバーに届くことを確認します。"
       number={4}
-      title="Send and verify a test event"
+      title="テストイベントを送信して確認する"
     >
       <p>
-        Open Event Explorer. Select the endpoint from step 2 and
-        {" "}<code>webhook.test</code>, keep the generated example, then choose
-        {" "}<strong>Send test delivery</strong> and confirm the budgeted delivery.
+        Event Explorer を開きます。手順 2 のエンドポイントと
+        {" "}<code>webhook.test</code> を選択し、生成された例をそのまま使用して、
+        {" "}<strong>テスト配信を送信</strong> を選び、予算内の配信を確認してください。
       </p>
       <Button
         render={<a href={explorerUrl} rel="noreferrer" target="_blank" />}
         size="sm"
         variant="outline"
       >
-        Open Event Explorer
+        Event Explorer を開く
       </Button>
       <p>
-        The terminal should print the delivery ID, event type,
-        {" "}<code>test: true</code>, duplicate status, and formatted payload.
-        A <code>204</code> response marks the delivery as accepted.
+        ターミナルには配信 ID、イベントタイプ、
+        {" "}<code>test: true</code>、重複ステータス、整形済みペイロードが表示されるはずです。
+        <code>204</code> レスポンスは配信が受け付けられたことを示します。
       </p>
     </QuickstartStep>
   );
@@ -660,10 +645,10 @@ function QuickstartCommand({
       </code>
       <button
         aria-label={copyLabel === "Command"
-          ? `Copy command: ${value}`
-          : `Copy ${copyLabel.toLowerCase()}`}
+          ? `コマンドをコピー: ${value}`
+          : `${copyLabel} をコピー`}
         className="cursor-pointer rounded-md p-1 text-muted-foreground hover:bg-background hover:text-foreground"
-        onClick={() => void onCopy(value, copyLabel)}
+        onClick={() => void onCopy(value, copyLabel === "Command" ? "コマンド" : copyLabel)}
         type="button"
       >
         <CopyIcon aria-hidden="true" className="size-4" />
@@ -722,7 +707,7 @@ function BudgetMetric({
       });
       onUpdate(result.settings.dailyDeliveryLimit);
       setOpen(false);
-      showToast("Daily delivery budget updated.", "success");
+      showToast("1 日あたりの配信予算を更新しました。", "success");
     } catch (error) {
       showToast(error instanceof Error ? error.message : String(error), "error");
     } finally {
@@ -732,23 +717,23 @@ function BudgetMetric({
 
   return (
     <div className="rounded-xl border bg-card p-5 shadow-xs">
-      <p className="text-sm text-muted-foreground">Daily delivery budget</p>
+      <p className="text-sm text-muted-foreground">1 日あたりの配信予算</p>
       <p className="mt-2 text-2xl font-semibold tracking-tight">
-        {overview.deliveriesToday.toLocaleString("en-US")} used of {overview.dailyLimit.toLocaleString("en-US")}
+        {overview.deliveriesToday.toLocaleString("en-US")} / {overview.dailyLimit.toLocaleString("en-US")} 使用済み
       </p>
       <div
-        aria-label="Daily delivery budget used"
+        aria-label="1 日あたりの配信予算の使用量"
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={Math.round(percentage)}
-        aria-valuetext={`${overview.deliveriesToday.toLocaleString("en-US")} used of ${overview.dailyLimit.toLocaleString("en-US")}`}
+        aria-valuetext={`${overview.deliveriesToday.toLocaleString("en-US")} / ${overview.dailyLimit.toLocaleString("en-US")} 使用済み`}
         className="mt-3 h-2 overflow-hidden rounded-full bg-muted"
         role="progressbar"
       >
         <div className="h-full rounded-full bg-brand-light" style={{width: `${percentage}%`}} />
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
-        {remaining.toLocaleString("en-US")} available · resets at 00:00 UTC
+        {remaining.toLocaleString("en-US")} 件利用可能 · 00:00 UTC にリセット
       </p>
       <Dialog onOpenChange={(nextOpen) => {
         setOpen(nextOpen);
@@ -758,14 +743,13 @@ function BudgetMetric({
         }
       }} open={open}>
         <DialogTrigger render={<Button className="mt-3" size="sm" type="button" variant="outline" />}>
-          Change budget
+          予算を変更
         </DialogTrigger>
         <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Change the daily delivery budget</DialogTitle>
+            <DialogTitle>1 日あたりの配信予算を変更</DialogTitle>
             <DialogDescription>
-              This owner-controlled guard limits new deliveries reserved each
-              UTC day. It is not a microfeed pricing tier and changes immediately.
+              この所有者管理の安全策は、UTC 日ごとに新たに予約される配信数を制限します。microfeed の料金プランではなく、変更は即時反映されます。
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4">
@@ -777,49 +761,41 @@ function BudgetMetric({
               ))}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="webhook-daily-budget">Deliveries per UTC day</Label>
+              <Label htmlFor="webhook-daily-budget">1 UTC 日あたりの配信数</Label>
               <Input id="webhook-daily-budget" max={WEBHOOK_LIMITS.maximumDailyDeliveries} min={0} onChange={(event) => {
                 setValue(event.target.value);
                 setAcknowledged(false);
               }} step={1} type="number" value={value} />
               <p className="text-xs text-muted-foreground">
-                Choose 0 to stop new reservations. Existing queued deliveries
-                and attempts continue. Maximum: {WEBHOOK_LIMITS.maximumDailyDeliveries.toLocaleString("en-US")}.
+                0 を選択すると新規予約を停止します。すでにキューに入っている配信と試行は続行されます。上限: {WEBHOOK_LIMITS.maximumDailyDeliveries.toLocaleString("en-US")}。
               </p>
             </div>
             {Number.isFinite(numericValue) && numericValue >= 0 && (
               <div className="rounded-xl bg-muted p-4 text-sm leading-6">
-                <p>Projected ordinary Queue operations: about {(numericValue * 3).toLocaleString("en-US")} per full-budget day.</p>
-                <p>Worst case with six attempts: up to {(numericValue * 8).toLocaleString("en-US")}.</p>
+                <p>予想される通常の Queue 操作数: 予算を全額使用する 1 日あたり約 {(numericValue * 3).toLocaleString("en-US")} 回です。</p>
+                <p>6 回の試行を行った場合の最悪値: 最大 {(numericValue * 8).toLocaleString("en-US")} 回です。</p>
               </div>
             )}
             {higherBudget && (
               <label className="flex items-start gap-3 rounded-xl border border-amber-500/35 bg-amber-500/8 p-4 text-sm leading-6">
                 <input checked={acknowledged} className="mt-1" onChange={(event) => setAcknowledged(event.target.checked)} type="checkbox" />
                 <span>
-                  I understand Cloudflare Queue allowances are account-wide,
-                  retries add operations, Worker execution is separately
-                  metered, and this higher budget can create charges.
+                  Cloudflare Queue の無料枠はアカウント全体で共有され、再試行により操作数が増え、Worker の実行は別途課金され、この高い予算によって料金が発生する可能性があることを理解しています。
                 </span>
               </label>
             )}
             <p className="text-xs text-muted-foreground">
-              Lowering the budget below today's usage leaves zero available
-              until you raise it or the budget resets at 00:00 UTC.
+              予算を本日の使用量未満に下げると、予算を上げるか 00:00 UTC にリセットされるまで、利用可能数は 0 になります。
             </p>
             <p className="text-xs leading-5 text-muted-foreground">
-              Cloudflare currently includes 10,000 Queue operations per day on
-              Workers Free. Workers Paid includes 1,000,000 operations per
-              month, then charges $0.40 per million. The allowance is shared
-              account-wide, Worker execution is separate, and pricing can
-              change.
+              現在 Cloudflare の Workers Free には 1 日あたり 10,000 回の Queue 操作が含まれています。Workers Paid では 1 か月あたり 1,000,000 回が含まれ、以降は 100 万回あたり $0.40 で課金されます。無料枠はアカウント全体で共有され、Worker の実行は別途であり、料金は変更される可能性があります。
             </p>
             <div className="flex flex-wrap gap-2">
               <Button disabled={busy || !Number.isInteger(numericValue) || numericValue < 0 || numericValue > WEBHOOK_LIMITS.maximumDailyDeliveries || higherBudget && !acknowledged} onClick={() => void save()} type="button">
-                Save budget
+                予算を保存
               </Button>
               <a className="inline-flex items-center gap-1.5 px-2 text-sm font-medium underline underline-offset-4" href="https://developers.cloudflare.com/queues/platform/pricing/" rel="noreferrer" target="_blank">
-                Current Queue pricing <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+                現在の Queue 料金 <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
               </a>
             </div>
           </div>
@@ -854,74 +830,53 @@ function WebhookEnablementDialog({
     <Dialog>
       <DialogTrigger render={<Button size="sm" type="button" variant="outline" />}>
         {localDevelopment
-          ? "How local simulation works"
+          ? "ローカル シミュレーションの仕組み"
           : enabled
-          ? "Enable or stop webhooks"
+          ? "Webhook の有効化と停止"
           : infrastructureState === "disabled"
-          ? `Re-enable ${deploymentLabel.toLowerCase()} webhooks`
-          : `Enable ${deploymentLabel.toLowerCase()} webhooks`}
+          ? `${deploymentLabel} 環境の Webhook を再度有効化`
+          : `${deploymentLabel} 環境の Webhook を有効化`}
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Local simulation and deployed webhook opt-in</DialogTitle>
+          <DialogTitle>ローカル シミュレーションとデプロイ済み Webhook の有効化</DialogTitle>
           <DialogDescription>
-            Local development is free and automatic. Cloudflare deployment is
-            explicit because it changes account resources and usage.
+            ローカル開発は無料で自動的に行われます。Cloudflare へのデプロイはアカウントのリソースと使用量を変更するため、明示的に行う必要があります。
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 text-sm leading-6">
           <div className="rounded-xl border p-4">
-            <p className="font-medium">Local development</p>
+            <p className="font-medium">ローカル開発</p>
             <p className="mt-1 text-muted-foreground">
-              Plain <code>{managementCommand("dev")}</code> runs Wrangler's local Queue simulation
-              with an isolated D1 database and local secret. It requires no
-              Cloudflare permission, resource, deployment, or payment. Use
-              <code> {managementCommand("dev --disable-webhooks")}</code> to omit the Queue and
-              Cron simulation for one run without changing a deployed site.
+              通常の <code>{managementCommand("dev")}</code> は、分離された D1 データベースとローカル シークレットで Wrangler のローカル Queue シミュレーションを実行します。Cloudflare の権限、リソース、デプロイ、支払いは不要です。
+              <code> {managementCommand("dev --disable-webhooks")}</code> を使用すると、デプロイ済みサイトを変更せずに、その実行だけ Queue と Cron のシミュレーションを省略できます。
             </p>
           </div>
           <div className="rounded-xl border p-4">
-            <p className="font-medium">Preview and production</p>
+            <p className="font-medium">プレビュー環境と本番環境</p>
             <p className="mt-1 text-muted-foreground">
-              The explicit deployment option requests Queue authorization,
-              creates a dedicated Queue and Worker bindings, enables the
-              hourly reconciliation trigger, and creates the endpoint-secret
-              encryption key. The same trigger performs retention cleanup once
-              daily at 00:00 UTC. When no non-deleted endpoint is configured,
-              it exits after one D1 existence check without reconciling,
-              cleaning, or using the Queue. Queue operations share the
-              Cloudflare account's allowance, and Worker execution is metered
-              separately. Sites that do not use webhooks should not provision
-              these resources. Re-enabling a previously disabled environment
-              reuses its exact Queue and encryption secret.
+              明示的なデプロイオプションは Queue の認可を要求し、専用 Queue と Worker のバインディングを作成し、1 時間ごとの調整トリガーを有効化し、エンドポイント シークレットの暗号化キーを作成します。同じトリガーが 00:00 UTC に 1 日 1 回の保持期間クリーンアップを実行します。削除されていないエンドポイントが 1 つも設定されていない場合、D1 の存在確認を 1 回だけ行い、調整、クリーンアップ、Queue の使用なしで終了します。Queue の操作は Cloudflare アカウントの無料枠を共有し、Worker の実行は別途課金されます。Webhook を使用しないサイトではこれらのリソースをプロビジョニングしないでください。以前に無効化した環境を再び有効化すると、同じ Queue と暗号化シークレットが再利用されます。
             </p>
-            <p className="mt-3 font-medium">Run it manually</p>
-            <QuickstartCommand copyLabel="Deployment command" onCopy={onCopy} value={command} />
-            <p className="mt-3 font-medium">Ask a coding agent</p>
+            <p className="mt-3 font-medium">手動で実行する</p>
+            <QuickstartCommand copyLabel="デプロイコマンド" onCopy={onCopy} value={command} />
+            <p className="mt-3 font-medium">コーディングエージェントに依頼する</p>
             <p className="mt-1 text-muted-foreground">
-              Give a local coding agent this prompt from a trusted microfeed
-              checkout. It will follow the same project-owned deployment flow.
+              信頼できる microfeed のチェックアウトで、このプロンプトをローカルのコーディングエージェントに渡してください。同じプロジェクト管理のデプロイフローに従います。
             </p>
-            <QuickstartCommand copyLabel="Coding-agent prompt" onCopy={onCopy} value={agentPrompt} />
+            <QuickstartCommand copyLabel="コーディングエージェント用プロンプト" onCopy={onCopy} value={agentPrompt} />
           </div>
           <div className="rounded-xl border p-4">
-            <p className="font-medium">Stop webhook delivery</p>
+            <p className="font-medium">Webhook 配信を停止する</p>
             <p className="mt-1 text-muted-foreground">
-              Disable webhook infrastructure to pause and purge the dedicated
-              Queue, cancel pending deliveries, and remove its Worker binding,
-              consumer, and Cron trigger. Endpoint settings, delivery history,
-              Queue identity, and encryption secret remain available for later
-              re-enablement. This differs from disabling individual endpoints
-              in <a className="font-medium text-foreground underline underline-offset-4" href={endpointUrl}>Webhooks → Endpoints</a>.
+              Webhook インフラを無効化すると、専用 Queue を一時停止して消去し、保留中の配信をキャンセルし、Worker のバインディング、コンシューマー、Cron トリガーを削除します。エンドポイント設定、配信履歴、Queue の識別情報、暗号化シークレットは後で再び有効化できるよう保持されます。これは <a className="font-medium text-foreground underline underline-offset-4" href={endpointUrl}>Webhooks → エンドポイント</a> で個々のエンドポイントを無効化することとは異なります。
             </p>
             {!localDevelopment && (
-              <QuickstartCommand copyLabel="Disable command" onCopy={onCopy} value={disableCommand} />
+              <QuickstartCommand copyLabel="無効化コマンド" onCopy={onCopy} value={disableCommand} />
             )}
           </div>
           {localDevelopment && (
             <p className="rounded-xl bg-emerald-500/10 p-4">
-              You are viewing a loopback-hosted Admin session, so webhook Queue
-              behavior is being simulated locally right now.
+              ループバックでホストされている管理画面を表示しているため、Webhook の Queue の動作は現在ローカルでシミュレーションされています。
             </p>
           )}
         </div>

@@ -7,16 +7,16 @@ export const SETTINGS_CONTROLS = {
 
 export const CONTROLS_TEXTS_DICT = {
   [SETTINGS_CONTROLS.SUBSCRIBE_METHODS]: {
-    linkName: 'Subscribe methods',
-    modalTitle: 'Subscribe methods',
-    text: "How can your audience subscribe to your feed? For example: JSON, RSS, Apple Podcasts, Spotify...",
+    linkName: '購読方法',
+    modalTitle: '購読方法',
+    text: "リスナーはどのような方法であなたのフィードを購読できますか？例: JSON、RSS、Apple Podcasts、Spotify...",
     rss: null,
     json: '{ "_microfeed": { "subscribe_methods": [{"name": "RSS", "type": "rss", "url": "https://www.microfeed.org/rss/"}] } }',
   },
   [SETTINGS_CONTROLS.ITEMS_SORT_ORDER]: {
-    linkName: 'Sort by',
-    modalTitle: 'Items sorting',
-    text: "Choose which item timestamp controls the feed order.",
+    linkName: '並び替え基準',
+    modalTitle: 'アイテムの並び替え',
+    text: "フィードの並び順に使用するアイテムのタイムスタンプを選択します。",
     rss: null,
     json: '{ "_microfeed": { "items_sort": "published_at", "items_order": "desc" } }',
   },

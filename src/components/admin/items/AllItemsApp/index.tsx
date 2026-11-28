@@ -87,10 +87,10 @@ type ListNavigationHandler = (
 ) => void;
 
 const FILTER_LABELS: Record<ItemStatusFilter, string> = {
-  all: "All items",
-  published: "Published",
-  unlisted: "Unlisted",
-  unpublished: "Unpublished",
+  all: "すべてのアイテム",
+  published: "公開済み",
+  unlisted: "限定公開",
+  unpublished: "未公開",
 };
 
 const STATUS_CLASSES: Record<number, string> = {
@@ -107,7 +107,7 @@ const columnHelper = createColumnHelper<ItemTableRow>();
 function statusName(status: number): string {
   const name = ITEM_STATUSES_DICT[
     status as keyof typeof ITEM_STATUSES_DICT
-  ]?.name ?? "unknown";
+  ]?.name ?? "不明";
   return `${name.charAt(0).toUpperCase()}${name.slice(1)}`;
 }
 
@@ -137,7 +137,7 @@ function formatFullTimestamp(date: Date): string {
 function ItemDate({value}: {value?: number}) {
   const date = validDate(value);
   if (!date) {
-    return <span aria-label="Date unavailable">—</span>;
+    return <span aria-label="日付を利用できません">—</span>;
   }
 
   const fullTimestamp = formatFullTimestamp(date);
@@ -193,7 +193,7 @@ function ItemThumbnail({imageUrl}: {imageUrl?: string}) {
 function MediaCell({row}: {row: ItemTableRow}) {
   const {mediaFile, publicBucketUrl} = row;
   if (!isValidMediaFile(mediaFile)) {
-    return <span aria-label="No media">—</span>;
+    return <span aria-label="メディアなし">—</span>;
   }
 
   const category = mediaFile?.category ?? "";
@@ -203,7 +203,7 @@ function MediaCell({row}: {row: ItemTableRow}) {
   const mediaUrl = category === ENCLOSURE_CATEGORIES.EXTERNAL_URL
     ? mediaFile?.url ?? ""
     : urlJoinWithRelative(publicBucketUrl, mediaFile?.url ?? "") ?? "";
-  const mediaName = details?.name ?? "media";
+  const mediaName = details?.name ?? "メディア";
   const displayName = `${mediaName.charAt(0).toUpperCase()}${mediaName.slice(1)}`;
   const showsDuration = [
     ENCLOSURE_CATEGORIES.AUDIO,
@@ -267,7 +267,7 @@ function ItemStatusFilters({
 }) {
   return (
     <nav
-      aria-label="Filter items by status"
+      aria-label="ステータスでアイテムを絞り込む"
       className="mb-5 grid grid-cols-2 gap-2 md:grid-cols-4"
     >
       {ITEM_STATUS_FILTERS.map((statusFilter) => {
@@ -344,8 +344,8 @@ export function ItemListTable({
     return (
       <a
         aria-label={active
-          ? `${label}, sorted ${descending ? "descending" : "ascending"}. Sort ${descending ? "ascending" : "descending"}.`
-          : `${label}. Sort descending.`}
+          ? `${label}、${descending ? "降順" : "昇順"}で並べ替え済み。${descending ? "昇順" : "降順"}に並べ替え。`
+          : `${label}。降順に並べ替え。`}
         className={cn(
           "inline-flex min-w-0 flex-wrap items-center gap-1.5",
           loading && "cursor-not-allowed",
@@ -364,7 +364,7 @@ export function ItemListTable({
 
   const columns = [
     columnHelper.accessor("title", {
-      header: "Title",
+      header: "タイトル",
       cell: ({row}) => {
         const item = row.original;
         return (
@@ -393,7 +393,7 @@ export function ItemListTable({
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <span className="truncate">Public page</span>
+                  <span className="truncate">公開ページ</span>
                   <ExternalLinkIcon aria-hidden="true" className="size-3" />
                 </a>
               </div>
@@ -403,24 +403,24 @@ export function ItemListTable({
       },
     }),
     columnHelper.accessor("pubDateMs", {
-      header: () => sortableHeader(ITEM_SORTS.PUBLISHED_AT, "Published at"),
+      header: () => sortableHeader(ITEM_SORTS.PUBLISHED_AT, "公開日時"),
       cell: (info) => <ItemDate value={info.getValue()} />,
     }),
     columnHelper.accessor("createdAtMs", {
-      header: () => sortableHeader(ITEM_SORTS.CREATED_AT, "Created at"),
+      header: () => sortableHeader(ITEM_SORTS.CREATED_AT, "作成日時"),
       cell: (info) => <ItemDate value={info.getValue()} />,
     }),
     columnHelper.accessor("updatedAtMs", {
-      header: () => sortableHeader(ITEM_SORTS.UPDATED_AT, "Updated at"),
+      header: () => sortableHeader(ITEM_SORTS.UPDATED_AT, "更新日時"),
       cell: (info) => <ItemDate value={info.getValue()} />,
     }),
     columnHelper.accessor("mediaFile", {
-      header: "Media",
+      header: "メディア",
       cell: ({row}) => <MediaCell row={row.original} />,
     }),
     columnHelper.display({
       id: "actions",
-      header: "Actions",
+      header: "操作",
       cell: ({row}) => {
         const item = row.original;
         return (
@@ -433,7 +433,7 @@ export function ItemListTable({
               href={ADMIN_URLS.editItem(item.id)}
             >
               <PencilIcon aria-hidden="true" />
-              Edit this item
+              このアイテムを編集
             </a>
           </div>
         );
@@ -497,7 +497,7 @@ export function ItemListTable({
               <tr>
                 <td className="px-5 py-12 text-center" colSpan={6}>
                   <div className="font-medium text-foreground">
-                    No {activeFilter === "all" ? "" : `${activeFilter} `}items yet.
+                    {activeFilter === "all" ? "アイテム" : FILTER_LABELS[activeFilter]}はまだありません。
                   </div>
                   <a
                     className={cn(
@@ -506,7 +506,7 @@ export function ItemListTable({
                     )}
                     href={ADMIN_URLS.newItem()}
                   >
-                    Add a new item
+                    新しいアイテムを追加
                   </a>
                 </td>
               </tr>
@@ -531,7 +531,7 @@ export function ItemListTable({
       </div>
       {(prevUrl || nextUrl) && (
         <nav
-          aria-label="Items pagination"
+          aria-label="アイテムのページ送り"
           className="mt-6 flex items-center justify-center gap-2"
         >
           {prevUrl && (
@@ -545,7 +545,7 @@ export function ItemListTable({
               onClick={(event) => navigate(event, prevUrl)}
             >
               <ChevronLeftIcon aria-hidden="true" />
-              Previous
+              前へ
             </a>
           )}
           {nextUrl && (
@@ -558,7 +558,7 @@ export function ItemListTable({
               href={nextUrl}
               onClick={(event) => navigate(event, nextUrl)}
             >
-              Next
+              次へ
               <ChevronRightIcon aria-hidden="true" />
             </a>
           )}
@@ -582,7 +582,7 @@ export default function AllItemsApp({itemsPerPage, publicBucketUrl}: Props) {
   const {data: listing, error, loading, retry} =
     useAdminCollection<AdminItemListResponse>(
       endpoint,
-      "Could not load items.",
+      "アイテムを読み込めませんでした。",
     );
   const data = useMemo(
     () => tableRows(listing?.items ?? [], publicBucketUrl),
@@ -612,7 +612,7 @@ export default function AllItemsApp({itemsPerPage, publicBucketUrl}: Props) {
 
   return (
     <AdminPageApp>
-      {!listing && !error && <AdminCollectionLoading label="Loading items" />}
+      {!listing && !error && <AdminCollectionLoading label="アイテムを読み込み中" />}
       {!listing && error && (
         <AdminCollectionError message={error} retry={retry} />
       )}

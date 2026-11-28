@@ -26,18 +26,18 @@ const UPLOAD_STATUS__START = 1;
 
 function PreviewCurrentMediaFile({url, contentType, category, durationSecond, sizeByte, setRef, updateDuration}: any) {
   return (<div className="mb-8">
-      <div className="mb-2 text-sm font-semibold text-foreground">Current {category}</div>
+      <div className="mb-2 text-sm font-semibold text-foreground">現在の {category}</div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {category === ENCLOSURE_CATEGORIES.AUDIO && <div>
           <audio controls preload="metadata" ref={setRef} onLoadedMetadata={updateDuration}>
             <source src={url} type={contentType}/>
-            Your browser does not support the audio element.
+            お使いのブラウザーは audio 要素に対応していません。
           </audio>
         </div>}
         {category === ENCLOSURE_CATEGORIES.VIDEO && <div>
           <video width="80%" preload="metadata" controls ref={setRef} onLoadedMetadata={updateDuration}>
             <source src={url} type={contentType} />
-            Your browser does not support the video tag.
+            お使いのブラウザーは video タグに対応していません。
           </video>
         </div>}
         {category === ENCLOSURE_CATEGORIES.IMAGE && <div>
@@ -45,16 +45,16 @@ function PreviewCurrentMediaFile({url, contentType, category, durationSecond, si
         </div>}
         <div className="text-sm">
           <div className="mb-1">
-            <span className="text-helper-color">Content type:</span> {contentType}
+            <span className="text-helper-color">コンテンツ タイプ:</span> {contentType}
           </div>
           <div className="mb-1">
-            <span className="text-helper-color">File size:</span> {humanFileSize(sizeByte)}
+            <span className="text-helper-color">ファイル サイズ:</span> {humanFileSize(sizeByte)}
           </div>
           {[ENCLOSURE_CATEGORIES.AUDIO, ENCLOSURE_CATEGORIES.VIDEO].includes(category) && <div className="mb-1">
-            <span className="text-helper-color">Duration:</span> {secondsToHHMMSS(durationSecond)}
+            <span className="text-helper-color">再生時間:</span> {secondsToHHMMSS(durationSecond)}
           </div>}
           <div className="break-all">
-            <span className="text-helper-color">Download url:</span> <a href={url} className="text-xs" target="_blank">{url}</a>
+            <span className="text-helper-color">ダウンロード URL:</span> <a href={url} className="text-xs" target="_blank">{url}</a>
           </div>
         </div>
       </div>
@@ -68,8 +68,8 @@ function MediaUploader(
     mediaStorageReady}: any) {
   const {fileTypes} = (ENCLOSURE_CATEGORIES_DICT[category] as any);
   const fileNotExist = !!url;
-  const headerTitle = fileNotExist ? `Upload a new ${category} file to replace this one` :
-    `Upload a new ${category} file`;
+  const headerTitle = fileNotExist ? `このファイルを置き換えるために新しい ${category} ファイルをアップロード` :
+    `新しい ${category} ファイルをアップロード`;
   return (<div>
     {url && <PreviewCurrentMediaFile
       url={urlJoinWithRelative(publicBucketUrl, url)}
@@ -82,8 +82,8 @@ function MediaUploader(
     />}
     {url && <div className="border-t pt-2 mb-2"/>}
     {!mediaStorageReady && <div className="mb-3 rounded-sm border p-3 text-sm text-helper-color">
-      File uploads are unavailable until R2 media storage is enabled. You can
-      still choose <strong>external URL</strong> above.
+      R2 メディア ストレージが有効になるまで、ファイルのアップロードは利用できません。上部で
+      <strong>外部 URL</strong> を選択することはできます。
     </div>}
     <details className="lh-upload-wrapper w-full" open={!fileNotExist}>
       <summary className="m-page-summary mt-4 text-sm">
@@ -101,12 +101,12 @@ function MediaUploader(
       >
         <div className="w-full h-24 lh-upload-box mt-2 p-4 flex items-center justify-center">
           {uploading ? <div className="text-helper-color">
-            <div className="font-semibold">Uploading...</div>
+            <div className="font-semibold">アップロード中...</div>
             <div className="text-sm">{progressText}</div>
           </div> : <div className="text-brand-light">
             <div className="flex items-center">
               <div className="mr-1"><CloudUploadIcon className="w-8"/></div>
-              <div className="font-semibold">Click or drag here to upload {category}</div>
+              <div className="font-semibold">ここをクリックまたはドラッグして {category} をアップロード</div>
             </div>
             <div className="text-sm">{fileTypes.join(', ')}</div>
           </div>}
@@ -130,10 +130,10 @@ function UrlEditor({url, onUpdateUrl}: any) {
     />
     <details className="mt-4 text-helper-color">
       <summary className="hover:opacity-50 text-sm cursor-pointer">
-        Bookmarklet: add a "to microfeed" button to browser
+        ブックマークレット: ブラウザーに「microfeed に追加」ボタンを追加
       </summary>
       <div className="mt-4 text-sm">
-        Drag this link to your browser, so you can easily curate web pages here -
+        このリンクをブラウザーにドラッグすると、ここでウェブ ページを手軽にキュレーションできます -
         <div className="mt-4 underline" dangerouslySetInnerHTML={{__html: bookmarklet}} />
       </div>
     </details>
@@ -239,14 +239,14 @@ export default class MediaManager extends React.Component<any, any> {
     }, (cdnUrl: any) => {
         updateState(cdnUrl);
     }, () => {
-      showToast('Failed to upload. Please refresh this page and try again.', 'error', 2000);
+      showToast('アップロードに失敗しました。このページを更新して再度お試しください。', 'error', 2000);
       this.setState({...this.initState});
     }, (error: any) => {
       this.setState({...this.initState}, () => {
         if (!error.response) {
-          showToast('Network error. Please refresh the page and try again.', 'error');
+          showToast('ネットワーク エラーです。ページを更新して再度お試しください。', 'error');
         } else {
-          showToast('Failed. Please try again.', 'error');
+          showToast('失敗しました。再度お試しください。', 'error');
         }
       });
     });
@@ -272,7 +272,7 @@ export default class MediaManager extends React.Component<any, any> {
       {labelComponent}
       <div className="flex">
         <AdminRadioGroup
-          ariaLabel="Media category"
+          ariaLabel="メディアの種類"
           name="category"
           className="font-semibold"
           value={category}
@@ -291,7 +291,7 @@ export default class MediaManager extends React.Component<any, any> {
             if (url) {
               const {name} = (ENCLOSURE_CATEGORIES_DICT[category] as any);
               const newName = (ENCLOSURE_CATEGORIES_DICT[nextCategory] as any).name;
-              const ok = confirm(`To switch to ${newName}, you should discard ${name} first. This will delete existing ${name}. Do you want to proceed?`);
+              const ok = confirm(`${newName} に切り替えるには、まず ${name} を破棄する必要があります。既存の ${name} は削除されます。続けますか？`);
               if (!ok) {
                 return;
               }

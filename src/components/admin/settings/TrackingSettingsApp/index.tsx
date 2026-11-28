@@ -31,25 +31,25 @@ export default class TrackingSettingsApp extends React.Component<any, any> {
     const submittingForThis = submitForType === currentType;
     const exampleAudio = 'https://example.com/audio.mp3';
     return (<SettingsBase
-      title="Tracking urls"
+      title="トラッキング URL"
       submitting={submitting}
       submitForType={submitForType}
       currentType={currentType}
     >
       <div>
         <AdminTextarea
-          placeholder="Put a tracking url on each line, e.g., https://op3.dev/e/ or https://pdst.fm/e/"
+          placeholder="トラッキング URL を 1 行ずつ入力してください（例: https://op3.dev/e/ や https://pdst.fm/e/）"
           value={trackingUrls}
           onChange={(e: any) => this.setState({trackingUrls: e.target.value}, () => setChanged())}
         />
       </div>
       <div className="mt-4 text-xs text-helper-color">
-        microfeed will automatically add 3rd-party tracking urls (e.g., <a href="https://op3.dev/">OP3</a>, <a
-        href="http://analytics.podtrac.com/">Podtrac</a>...) before the url of a media file, so you can easily track download stats. This is a <a href="https://lowerstreet.co/blog/podcast-tracking" target="_blank" rel="noopener noreferrer">common practice in the podcast industry</a>.
+        microfeed はメディアファイルの URL の前にサードパーティーのトラッキング URL（例: <a href="https://op3.dev/">OP3</a>, <a
+        href="http://analytics.podtrac.com/">Podtrac</a>...）を自動的に追加するため、ダウンロード数を簡単に追跡できます。これは<a href="https://lowerstreet.co/blog/podcast-tracking" target="_blank" rel="noopener noreferrer">ポッドキャスト業界で一般的な手法</a>。
       </div>
       {urls.length > 0 && <div className="mt-4 text-xs break-all text-helper-color">
         <div className="mb-2">
-          Example: if an audio url is {exampleAudio}, then the final url in the rss feed will be:
+          例: 音声 URL が {exampleAudio} の場合、RSS フィード内の最終的な URL は次のようになります:
         </div>
         <b>{buildAudioUrlWithTracking(exampleAudio, urls)}</b>
       </div>}
@@ -67,7 +67,7 @@ export default class TrackingSettingsApp extends React.Component<any, any> {
               });
           }}
         >
-          {submittingForThis ? 'Updating...' : 'Update'}
+          {submittingForThis ? '更新中...' : '更新'}
         </Button>
       </div>}
     </SettingsBase>);

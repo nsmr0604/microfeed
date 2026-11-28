@@ -18,10 +18,10 @@ const initialSettings = await readApiAccessSettings(env.FEED_DB);
   activeNavItem={NAV_ITEMS.API}
   apiActivePage="settings"
   apiNavigation
-  documentTitle="API Settings | microfeed.org"
+  documentTitle="API 設定 | microfeed.org"
   {feedContent}
   {onboardingResult}
-  pageTitle="API Settings"
+  pageTitle="API 設定"
 >
   <div class="mx-auto max-w-5xl">
     <ApiSettingsApp client:only="react" {initialSettings}>

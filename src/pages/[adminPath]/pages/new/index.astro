@@ -17,10 +17,10 @@ const themeSupportsPages = await activeThemeSupportsPages(env.FEED_DB);
 
 <AdminShell
   activeNavItem={NAV_ITEMS.PAGES}
-  documentTitle="New Page | microfeed.org"
+  documentTitle="新しいページ | microfeed.org"
   {feedContent}
   {onboardingResult}
-  pageTitle="Add Page"
+  pageTitle="ページを追加"
   breadcrumb={{kind: "back", name: NAV_ITEMS_DICT[NAV_ITEMS.PAGES].name, url: adminUrl("pages", Astro.params.adminPath)}}
 >
   <PageEditorApp client:only="react" {themeSupportsPages}>

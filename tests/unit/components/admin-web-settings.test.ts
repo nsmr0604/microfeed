@@ -85,12 +85,12 @@ describe("split web settings", () => {
 
   it("shows the media storage Update action only after the URL changes", () => {
     const app = new MediaFileStorageSettingsApp(props());
-    expect(renderToStaticMarkup(app.render())).not.toContain(">Update</button>");
+    expect(renderToStaticMarkup(app.render())).not.toContain(">更新</button>");
 
     app.state = {...app.state, publicBucketUrl: "https://media.example.com/"};
     const output = renderToStaticMarkup(app.render());
     expect(output).toContain('class="mt-5 flex justify-end"');
-    expect(output).toContain(">Update</button>");
+    expect(output).toContain(">更新</button>");
   });
 
   it("puts Website appearance & code first and explains its primary actions", () => {
@@ -113,12 +113,12 @@ describe("split web settings", () => {
       submitForType: null,
       submitting: false,
     }));
-    expect(output).toContain("Website appearance &amp; code");
-    expect(output).toContain("Edit shared HTML code across web pages");
-    expect(output).toContain("Manage versioned themes");
-    expect(output).toContain("Google Analytics and Meta Pixel");
+    expect(output).toContain("ウェブサイトの外観とコード");
+    expect(output).toContain("ウェブページ全体で共有する HTML コードを編集");
+    expect(output).toContain("バージョン管理されたテーマを管理");
+    expect(output).toContain("Google Analytics や Meta Pixel");
     expect(output).toContain(
-      "Install, edit, preview, activate, and roll back different versions of themes.",
+      "テーマのさまざまなバージョンをインストール、編集、プレビュー、有効化、ロールバックできます。",
     );
     expect(output).not.toContain(">Themes</div>");
   });
@@ -129,9 +129,9 @@ describe("split web settings", () => {
     useSynchronousState(app);
     const output = renderToStaticMarkup(app.render());
 
-    expect(output.indexOf("Sort by")).toBeLessThan(output.indexOf("Order"));
-    expect(output.indexOf("Order")).toBeLessThan(output.indexOf("Items per page"));
-    expect(output).not.toContain(">Update</button>");
+    expect(output.indexOf("並び替え基準")).toBeLessThan(output.indexOf("並び順"));
+    expect(output.indexOf("並び順")).toBeLessThan(output.indexOf("1 ページあたりのアイテム数"));
+    expect(output).not.toContain(">更新</button>");
 
     await app.updateOrdering({itemsSort: ITEM_SORTS.CREATED_AT});
     expect(settingsProps.onSubmit).toHaveBeenCalledWith(
@@ -150,7 +150,7 @@ describe("split web settings", () => {
     const output = renderToStaticMarkup(app.render());
     expect(output).toContain('class="mt-6 flex items-end gap-2"');
     expect(output).toContain('class="w-40 flex-none sm:w-48"');
-    expect(output).toContain(">Update</button>");
+    expect(output).toContain(">更新</button>");
   });
 
   it("persists favicon uploads immediately and keeps deletion metadata immediate", async () => {

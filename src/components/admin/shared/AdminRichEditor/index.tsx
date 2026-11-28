@@ -43,13 +43,13 @@ export default class AdminRichEditor extends React.Component<any, any> {
         {labelComponent}
         <div className="mb-4 max-h-20">
           <AdminRadioGroup
-            ariaLabel="Editor mode"
+            ariaLabel="編集モード"
             className="text-sm text-helper-color"
             name="richOrHtml"
             value={mode}
             options={[
-              {value: 'rich', label: 'visual editor'},
-              {value: 'html', label: 'html source'},
+              {value: 'rich', label: 'ビジュアルエディター'},
+              {value: 'html', label: 'HTML ソース'},
             ]}
             onValueChange={(value) => this.setState({mode: value})}
           />

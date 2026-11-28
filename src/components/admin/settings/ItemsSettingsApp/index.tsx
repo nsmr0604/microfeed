@@ -79,7 +79,7 @@ export default class ItemsSettingsApp extends React.Component<any, any> {
         currentType={ITEMS_PER_PAGE_SUBMIT_KEY}
         submitForType={submitForType}
         submitting={submitting}
-        title="Items settings"
+        title="アイテム設定"
       >
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <AdminRadioGroup
@@ -90,9 +90,9 @@ export default class ItemsSettingsApp extends React.Component<any, any> {
             />}
             name="items-sort"
             options={[
-              {label: "Published at", value: ITEM_SORTS.PUBLISHED_AT},
-              {label: "Created at", value: ITEM_SORTS.CREATED_AT},
-              {label: "Updated at", value: ITEM_SORTS.UPDATED_AT},
+              {label: "公開日時", value: ITEM_SORTS.PUBLISHED_AT},
+              {label: "作成日時", value: ITEM_SORTS.CREATED_AT},
+              {label: "更新日時", value: ITEM_SORTS.UPDATED_AT},
             ]}
             value={itemsSort}
             onValueChange={(value) => void this.updateOrdering({
@@ -101,12 +101,12 @@ export default class ItemsSettingsApp extends React.Component<any, any> {
           />
           <AdminRadioGroup
             disabled={submitting}
-            label="Order"
+            label="並び順"
             labelClassName="m-input-label-small"
             name="items-order"
             options={[
-              {label: "Newest first", value: ITEM_ORDERS.DESC},
-              {label: "Oldest first", value: ITEM_ORDERS.ASC},
+              {label: "新しい順", value: ITEM_ORDERS.DESC},
+              {label: "古い順", value: ITEM_ORDERS.ASC},
             ]}
             value={itemsOrder}
             onValueChange={(value) => void this.updateOrdering({
@@ -121,7 +121,7 @@ export default class ItemsSettingsApp extends React.Component<any, any> {
               customClass="h-10 text-xs"
               customLabelClass="m-input-label-small"
               extraParams={{min: 0, max: MAX_ITEMS_PER_PAGE}}
-              label="Items per page"
+              label="1 ページあたりのアイテム数"
               type="number"
               value={itemsPerPage}
               onChange={(event: any) => {
@@ -129,13 +129,13 @@ export default class ItemsSettingsApp extends React.Component<any, any> {
                 if (nextItemsPerPage > MAX_ITEMS_PER_PAGE) {
                   nextItemsPerPage = MAX_ITEMS_PER_PAGE;
                   showToast(
-                    `Items per page should be less than ${MAX_ITEMS_PER_PAGE}`,
+                    `1 ページあたりのアイテム数は ${MAX_ITEMS_PER_PAGE} 以下にしてください`,
                     "error",
                     5000,
                   );
                 } else if (nextItemsPerPage < 0) {
                   showToast(
-                    "Items per page should not be a negative number",
+                    "1 ページあたりのアイテム数に負の数は指定できません",
                     "error",
                     5000,
                   );
@@ -165,13 +165,13 @@ export default class ItemsSettingsApp extends React.Component<any, any> {
                 }
               }}
             >
-              {submittingItemsPerPage ? "Updating..." : "Update"}
+              {submittingItemsPerPage ? "更新中..." : "更新"}
             </Button>
           )}
         </div>
         {submittingOrdering && (
           <p aria-live="polite" className="mt-4 text-right text-xs text-muted-foreground">
-            Saving item order...
+            アイテムの並び順を保存中...
           </p>
         )}
       </SettingsBase>

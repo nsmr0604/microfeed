@@ -10,7 +10,7 @@ if (!feedContent || !onboardingResult) {
 }
 ---
 
-<AdminShell activeNavItem={NAV_ITEMS.SITE_FILES} documentTitle="Site Files | microfeed.org" {feedContent} {onboardingResult} pageTitle="Site Files">
+<AdminShell activeNavItem={NAV_ITEMS.SITE_FILES} documentTitle="サイトファイル | microfeed.org" {feedContent} {onboardingResult} pageTitle="サイトファイル">
   <SiteFilesApp client:only="react">
     <AdminPageFallback slot="fallback" kind="list" />
   </SiteFilesApp>

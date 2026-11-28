@@ -87,7 +87,7 @@ export default function AdminHelpLabel({
               />
               {help.html && (
                 <div className="min-w-0">
-                  <h3 className="font-medium text-foreground">In HTML</h3>
+                  <h3 className="font-medium text-foreground">HTML 内</h3>
                   <code className="m-code whitespace-pre-wrap">{help.html}</code>
                   {help.htmlNote && <p className="mt-2 text-xs text-muted-foreground">{help.htmlNote}</p>}
                 </div>
@@ -95,13 +95,13 @@ export default function AdminHelpLabel({
               {help.rss ? (
                 <div>
                   <div>
-                    <ExternalLink text="in rss" url={PUBLIC_URLS.rssFeed()} />
+                    <ExternalLink text="RSS 内" url={PUBLIC_URLS.rssFeed()} />
                   </div>
                   <code className="m-code whitespace-pre-wrap">{help.rss}</code>
                   <div className="text-muted-color mt-2 text-xs">
                     {help.rssReference ? <a href={help.rssReference.url} rel="noopener noreferrer" target="_blank"
                       className="text-helper-color">{help.rssReference.label}</a> : <>
-                    Learn more about Podcasts RSS at{" "}
+                    Podcasts RSS の詳細は{" "}
                     <a
                       className="text-helper-color"
                       href="https://help.apple.com/itc/podcasts_connect/#/itcb54353390"
@@ -109,21 +109,22 @@ export default function AdminHelpLabel({
                       target="_blank"
                     >
                       apple.com
-                    </a>.</>}
+                    </a>{" "}
+                    をご覧ください。</>}
                   </div>
                 </div>
               ) : !help.html && (
-                <em>{help.linkName} is not in rss feed</em>
+                <em>{help.linkName} は RSS フィードには含まれません</em>
               )}
               {help.json ? (
                 <div>
                   <div>
-                    <ExternalLink text="in json" url={PUBLIC_URLS.jsonFeed()} />
+                    <ExternalLink text="JSON 内" url={PUBLIC_URLS.jsonFeed()} />
                   </div>
                   <code className="m-code whitespace-pre-wrap">{help.json}</code>
                   {help.jsonNote && <p className="mt-2 text-xs text-muted-foreground">{help.jsonNote}</p>}
                   <div className="text-muted-color mt-2 text-xs">
-                    Learn more about JSON Feed at{" "}
+                    JSON Feed の詳細は{" "}
                     <a
                       className="text-helper-color"
                       href="https://www.jsonfeed.org/"
@@ -131,17 +132,19 @@ export default function AdminHelpLabel({
                       target="_blank"
                     >
                       jsonfeed.org
-                    </a>. See the generated schema and examples in{" "}
+                    </a>{" "}
+                    をご覧ください。生成されたスキーマと例は{" "}
                     <a
                       className="text-helper-color"
                       href={ADMIN_URLS.apiExplorer()}
                     >
-                      API Explorer
-                    </a>.
+                      API エクスプローラー
+                    </a>{" "}
+                    にあります。
                   </div>
                 </div>
               ) : (
-                <em>{help.linkName} is not in json feed</em>
+                <em>{help.linkName} は JSON フィードには含まれません</em>
               )}
             </div>
           </div>

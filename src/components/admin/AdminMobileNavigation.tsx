@@ -38,7 +38,7 @@ export default function AdminMobileNavigation({accountSidebar, apiSidebar, setti
       <SheetTrigger
         render={
           <Button
-            aria-label="Open admin navigation"
+            aria-label="管理画面のナビゲーションを開く"
             className="shrink-0 lg:hidden"
             size="icon"
             variant="ghost"
@@ -48,9 +48,9 @@ export default function AdminMobileNavigation({accountSidebar, apiSidebar, setti
         <MenuIcon aria-hidden="true" />
       </SheetTrigger>
       <SheetContent className="p-0" side="left" showCloseButton={false}>
-        <SheetTitle className="sr-only">Admin navigation</SheetTitle>
+        <SheetTitle className="sr-only">管理画面のナビゲーション</SheetTitle>
         <SheetDescription className="sr-only">
-          Navigate between microfeed dashboard pages.
+          microfeed のダッシュボード画面間を移動します。
         </SheetDescription>
         {accountSidebar ? (
           <AdminAccountSidebar

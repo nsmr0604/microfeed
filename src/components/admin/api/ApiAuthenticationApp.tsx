@@ -48,7 +48,7 @@ interface Props {
 async function responseJson<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => ({})) as T & {error?: string};
   if (!response.ok) {
-    throw new Error(body.error ?? "The request failed.");
+    throw new Error(body.error ?? "リクエストに失敗しました。");
   }
   return body;
 }
@@ -99,9 +99,9 @@ export default function ApiAuthenticationApp({
       setSettings(result.settings);
       setRevealed((current) => new Set(current).add(result.apiKey.id));
       setCreateOpen(false);
-      showToast("API key created.", "success");
+      showToast("API キーを作成しました。", "success");
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Failed to create API key.", "error");
+      showToast(error instanceof Error ? error.message : "API キーの作成に失敗しました。", "error");
     } finally {
       setSaving(false);
     }
@@ -114,7 +114,7 @@ export default function ApiAuthenticationApp({
   };
 
   const rename = async (apiKey: ApiKeyRecord) => {
-    const nextName = window.prompt("Name this API key", apiKey.name)?.trim();
+    const nextName = window.prompt("この API キーの名前を入力してください", apiKey.name)?.trim();
     if (!nextName || nextName === apiKey.name) return;
     try {
       const result = await responseJson<{apiKey: ApiKeyRecord}>(
@@ -125,15 +125,15 @@ export default function ApiAuthenticationApp({
         }),
       );
       replaceApiKey(result.apiKey);
-      showToast("API key renamed.", "success");
+      showToast("API キーの名前を変更しました。", "success");
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Failed to rename API key.", "error");
+      showToast(error instanceof Error ? error.message : "API キーの名前変更に失敗しました。", "error");
     }
   };
 
   const rotate = async (apiKey: ApiKeyRecord) => {
     if (!window.confirm(
-      `Rotate “${apiKey.name}”? Existing integrations using this API key will stop working immediately.`,
+      `「${apiKey.name}」をローテーションしますか？ この API キーを使用している既存の連携は直ちに動作しなくなります。`,
     )) return;
     try {
       const result = await responseJson<{apiKey: ApiKeyRecord}>(
@@ -141,30 +141,30 @@ export default function ApiAuthenticationApp({
       );
       replaceApiKey(result.apiKey);
       setRevealed((current) => new Set(current).add(apiKey.id));
-      showToast("API key rotated.", "success");
+      showToast("API キーをローテーションしました。", "success");
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Failed to rotate API key.", "error");
+      showToast(error instanceof Error ? error.message : "API キーのローテーションに失敗しました。", "error");
     }
   };
 
   const revoke = async (apiKey: ApiKeyRecord) => {
     if (!window.confirm(
-      `Revoke “${apiKey.name}”? This cannot be undone and integrations using it will stop working immediately.`,
+      `「${apiKey.name}」を無効化しますか？ この操作は取り消せず、この API キーを使用している連携は直ちに動作しなくなります。`,
     )) return;
     try {
       await responseJson<Record<string, never>>(
         await fetch(ADMIN_URLS.ajaxApiKey(apiKey.id), {method: "DELETE"}),
       );
       setApiKeys((current) => current.filter(({id}) => id !== apiKey.id));
-      showToast("API key revoked.", "success");
+      showToast("API キーを無効化しました。", "success");
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Failed to revoke API key.", "error");
+      showToast(error instanceof Error ? error.message : "API キーの無効化に失敗しました。", "error");
     }
   };
 
   const copy = async (apiKey: string) => {
     await navigator.clipboard.writeText(apiKey);
-    showToast("API key copied.", "success");
+    showToast("API キーをコピーしました。", "success");
   };
 
   return (
@@ -173,15 +173,14 @@ export default function ApiAuthenticationApp({
         <CardHeader className="border-b">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <CardTitle>API keys</CardTitle>
+              <CardTitle>API キー</CardTitle>
               <CardDescription className="mt-1">
-                Use a separate named API key for each integration so it can be
-                rotated or revoked independently.
+                連携ごとに名前付きの API キーを個別に作成すると、それぞれを独立してローテーションまたは無効化できます。
               </CardDescription>
             </div>
             <Button onClick={openCreate} type="button">
               <PlusIcon aria-hidden="true" />
-              Create API key
+              API キーを作成
             </Button>
           </div>
         </CardHeader>
@@ -202,7 +201,7 @@ export default function ApiAuthenticationApp({
                           {visible ? apiKey.apiKey : maskedApiKey(apiKey.apiKey)}
                         </code>
                         <Button
-                          aria-label={visible ? "Hide API key" : "Reveal API key"}
+                          aria-label={visible ? "API キーを非表示" : "API キーを表示"}
                           onClick={() => setRevealed((current) => {
                             const next = new Set(current);
                             if (next.has(apiKey.id)) next.delete(apiKey.id);
@@ -215,19 +214,19 @@ export default function ApiAuthenticationApp({
                         >
                           {visible ? <EyeOffIcon /> : <EyeIcon />}
                         </Button>
-                        <Button aria-label="Copy API key" onClick={() => copy(apiKey.apiKey)} size="icon-sm" type="button" variant="ghost">
+                        <Button aria-label="API キーをコピー" onClick={() => copy(apiKey.apiKey)} size="icon-sm" type="button" variant="ghost">
                           <CopyIcon />
                         </Button>
                       </div>
                       <p className="mt-2 text-xs text-muted-foreground">
-                        {apiKey.scopes.includes("content:write") ? "Read and write" : "Read only"}
-                        {" · "}Created {new Date(apiKey.createdAtMs).toLocaleString()}
+                        {apiKey.scopes.includes("content:write") ? "読み取りと書き込み" : "読み取りのみ"}
+                        {" · "}作成日時 {new Date(apiKey.createdAtMs).toLocaleString()}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      <Button onClick={() => rename(apiKey)} size="sm" type="button" variant="outline"><PencilIcon />Rename</Button>
-                      <Button onClick={() => rotate(apiKey)} size="sm" type="button" variant="outline"><RefreshCwIcon />Rotate</Button>
-                      <Button className="text-destructive hover:text-destructive" onClick={() => revoke(apiKey)} size="sm" type="button" variant="outline"><Trash2Icon />Revoke</Button>
+                      <Button onClick={() => rename(apiKey)} size="sm" type="button" variant="outline"><PencilIcon />名前変更</Button>
+                      <Button onClick={() => rotate(apiKey)} size="sm" type="button" variant="outline"><RefreshCwIcon />ローテーション</Button>
+                      <Button className="text-destructive hover:text-destructive" onClick={() => revoke(apiKey)} size="sm" type="button" variant="outline"><Trash2Icon />無効化</Button>
                     </div>
                   </li>
                 );
@@ -236,8 +235,8 @@ export default function ApiAuthenticationApp({
           ) : (
             <div className="p-10 text-center">
               <KeyRoundIcon aria-hidden="true" className="mx-auto size-8 text-muted-foreground" />
-              <p className="mt-3 font-medium">No API keys yet.</p>
-              <p className="mt-1 text-sm text-muted-foreground">Create one to connect an integration or use API Explorer.</p>
+              <p className="mt-3 font-medium">API キーはまだありません。</p>
+              <p className="mt-1 text-sm text-muted-foreground">連携を接続したり API Explorer を使用したりするには、API キーを作成してください。</p>
             </div>
           )}
         </CardContent>
@@ -246,20 +245,20 @@ export default function ApiAuthenticationApp({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Create API key</DialogTitle>
+            <DialogTitle>API キーを作成</DialogTitle>
             <DialogDescription>
-              Give this API key a name that identifies the integration using it.
+              この API キーを使用する連携が分かる名前を付けください。
             </DialogDescription>
           </DialogHeader>
           <div>
-            <Label htmlFor="api-key-name">Name</Label>
+            <Label htmlFor="api-key-name">名前</Label>
             <Input
               aria-describedby="api-key-name-examples"
               autoFocus
               className="mt-2"
               id="api-key-name"
               maxLength={80}
-              placeholder="e.g. Publishing automation"
+              placeholder="例: 公開の自動化"
               value={name}
               onChange={(event) => setName(event.target.value)}
             />
@@ -267,12 +266,11 @@ export default function ApiAuthenticationApp({
               className="mt-2 text-xs text-muted-foreground"
               id="api-key-name-examples"
             >
-              Examples: publishing automation, an AI coding agent, a mobile
-              app, or content backup.
+              例: 公開の自動化、AI コーディングエージェント、モバイルアプリ、コンテンツのバックアップなど。
             </p>
           </div>
           <fieldset>
-            <legend className="text-sm font-medium">Permissions</legend>
+            <legend className="text-sm font-medium">権限</legend>
             <div className="mt-2 grid gap-2 rounded-lg border p-3">
               {API_KEY_SCOPES.map((scope) => (
                 <label className="flex items-start gap-3" key={scope}>
@@ -288,12 +286,12 @@ export default function ApiAuthenticationApp({
                   />
                   <span>
                     <span className="block text-sm font-medium">
-                      {scope === "content:read" ? "Read content" : "Write content"}
+                      {scope === "content:read" ? "コンテンツの読み取り" : "コンテンツの書き込み"}
                     </span>
                     <span className="block text-xs text-muted-foreground">
                       {scope === "content:read"
-                        ? "Read feeds, items, Pages, Site Files, and search."
-                        : "Create, update, publish, and delete content and prepare uploads."}
+                        ? "フィード、記事、Pages、Site Files、検索を読み取ります。"
+                        : "コンテンツの作成、更新、公開、削除、およびアップロードの準備を行います。"}
                     </span>
                   </span>
                 </label>
@@ -301,7 +299,7 @@ export default function ApiAuthenticationApp({
             </div>
             {!scopes.length && (
               <p className="mt-2 text-xs text-destructive">
-                Choose at least one permission.
+                権限を少なくとも 1 つ選択してください。
               </p>
             )}
           </fieldset>
@@ -311,14 +309,14 @@ export default function ApiAuthenticationApp({
                 <AdminSwitch
                   checked={createSettings.enabled}
                   disabled={saving}
-                  label="Enable API access"
+                  label="API アクセスを有効化"
                   onCheckedChange={(enabled) => setCreateSettings((current) =>
                     updateApiAccessEnabled(current, enabled)
                   )}
                 />
                 {!createSettings.enabled && (
                   <p className="mt-2 text-xs text-destructive">
-                    API access must be enabled before an API key can be created.
+                    API キーを作成するには、まず API アクセスを有効化する必要があります。
                   </p>
                 )}
               </div>
@@ -326,23 +324,23 @@ export default function ApiAuthenticationApp({
                 <AdminSwitch
                   checked={createSettings.publicDocsEnabled}
                   disabled={saving}
-                  label="Publish API docs"
+                  label="API ドキュメントを公開"
                   onCheckedChange={(publicDocsEnabled) =>
                     setCreateSettings((current) =>
                       ({...current, publicDocsEnabled})
                     )}
                 />
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Optional, but recommended for AI-agent workflows using
-                  {" "}<code>{API_BASE_PATH}llms-full.txt</code>.
+                  任意ですが、AI エージェントのワークフローで
+                  {" "}<code>{API_BASE_PATH}llms-full.txt</code> を使用する場合は有効にすることをおすすめします。
                 </p>
               </div>
             </div>
           )}
           <DialogFooter>
-            <Button disabled={saving} onClick={() => setCreateOpen(false)} type="button" variant="outline">Cancel</Button>
+            <Button disabled={saving} onClick={() => setCreateOpen(false)} type="button" variant="outline">キャンセル</Button>
             <Button disabled={saving || !createSettings.enabled || !name.trim() || !scopes.length} onClick={create} type="button">
-              Create API key
+              API キーを作成
             </Button>
           </DialogFooter>
         </DialogContent>

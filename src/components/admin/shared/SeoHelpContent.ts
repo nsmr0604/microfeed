@@ -8,14 +8,14 @@ const jsonLd = (type: string, properties: Record<string, unknown>) =>
   }, null, 2)}\n</script>`;
 
 export function getSeoHelpContent(isItem: boolean) {
-  const scope = isItem ? "Item" : "Channel";
+  const scope = isItem ? "アイテム" : "チャンネル";
   const json = (fields: Record<string, unknown>) => JSON.stringify(isItem ? {items: [fields]} : fields, null, 2);
   const help = (linkName: string, content: Omit<AdminHelpContent, "linkName" | "modalTitle">): AdminHelpContent => ({
     linkName,
     modalTitle: `${scope} / ${linkName}`,
     jsonNote: isItem
-      ? "JSON Feed excerpt: these fields belong to an entry in items. The item API uses the same fields on the item object."
-      : "JSON Feed excerpt: these fields belong to the feed root. The channel API uses the same fields on the channel object.",
+      ? "JSON Feed の抜粋: これらのフィールドは items 内のエントリに属します。アイテム API でもアイテム オブジェクトに同じフィールドが使用されます。"
+      : "JSON Feed の抜粋: これらのフィールドはフィードのルートに属します。チャンネル API でもチャンネル オブジェクトに同じフィールドが使用されます。",
     ...content,
   });
   const publisherHelp = (linkName: string, text: string, publisher: Record<string, unknown>) => help(linkName, {
@@ -23,7 +23,7 @@ export function getSeoHelpContent(isItem: boolean) {
     html: jsonLd("WebSite", {publisher: {name: "Example publisher", ...Object.fromEntries(
       Object.entries(publisher).map(([key, value]) => [key === "type" ? "@type" : key === "same_as" ? "sameAs" : key, value]),
     )}}),
-    htmlNote: "Excerpt from the generated JSON-LD graph. Publisher details also appear on item pages. The name comes from Publisher above.",
+    htmlNote: "生成される JSON-LD グラフからの抜粋です。発行元の詳細はアイテム ページにも表示されます。名前は上の発行元から取得されます。",
     json: json({_microfeed: {publisher: {name: "Example publisher", ...publisher}}}),
   });
   const socialImage = {
@@ -32,88 +32,88 @@ export function getSeoHelpContent(isItem: boolean) {
   const author = {name: "Alex Smith", type: "Person", url: "https://example.com/alex/"};
 
   return {
-    title: help("SEO title", {
-      text: "The title suggested to search engines and social networks, also used in the browser tab. " +
-        `Leave it blank to use the ${scope.toLowerCase()}'s title. This does not rename the ${scope.toLowerCase()} or change its RSS title.`,
+    title: help("SEO タイトル", {
+      text: "検索エンジンやソーシャル ネットワークに提案されるタイトルで、ブラウザーのタブにも表示されます。" +
+        `空欄にすると${scope}のタイトルが使用されます。${scope}の名前や RSS のタイトルは変更されません。`,
       html: '<title>A title for search and sharing</title>\n' +
         '<meta property="og:title" content="A title for search and sharing">\n' +
         '<meta name="twitter:title" content="A title for search and sharing">',
-      htmlNote: "An explicit SEO title replaces these theme tags. Without an override, existing custom theme metadata takes precedence over the fallback.",
+      htmlNote: "明示的に SEO タイトルを設定すると、これらのテーマ タグは置き換えられます。上書きがない場合、既存のカスタム テーマのメタデータが既定値より優先されます。",
       json: json({_microfeed: {seo: {title: "A title for search and sharing"}}}),
     }),
-    description: help("SEO description", {
-      text: "A short summary suggested to search engines and social networks. Leave it blank to use a plain-text summary " +
-        `of the ${scope.toLowerCase()}'s description. It does not change the full description or RSS feed.`,
+    description: help("SEO 説明", {
+      text: "検索エンジンやソーシャル ネットワークに提案される短い要約です。空欄にすると" +
+        `${scope}の説明文から抽出したプレーンテキストの要約が使用されます。本文の説明や RSS フィードは変更されません。`,
       html: '<meta name="description" content="A short summary of this content.">\n' +
         '<meta property="og:description" content="A short summary of this content.">\n' +
         '<meta name="twitter:description" content="A short summary of this content.">',
-      htmlNote: "An explicit SEO description replaces these theme tags. Search engines and social networks may choose a different excerpt.",
+      htmlNote: "明示的に SEO 説明を設定すると、これらのテーマ タグは置き換えられます。検索エンジンやソーシャル ネットワークが別の抜粋を選択する場合があります。",
       json: json({_microfeed: {seo: {description: "A short summary of this content."}}}),
     }),
-    slug: help("Item URL", {
-      text: "The address of this item's page on your site. Enter the part after <code>/i/</code> and choose Apply URL to save it. " +
-        "Previous page addresses redirect to the new one; later title edits keep the saved address.<br><br>" +
-        "When Link is blank, this address is also the canonical URL suggested to search engines. " +
-        "A valid Link set above takes precedence for the canonical URL and <code>og:url</code>.",
+    slug: help("アイテム URL", {
+      text: "サイト上でのこのアイテム ページのアドレスです。<code>/i/</code> 以降の部分を入力し、[URL を適用] を選択して保存します。" +
+        "以前のページ アドレスは新しいアドレスへリダイレクトされ、その後のタイトル編集では保存済みのアドレスが維持されます。<br><br>" +
+        "リンクが空欄の場合、このアドレスは検索エンジンに提案される正規 URL にもなります。" +
+        "上で有効なリンクが設定されている場合は、正規 URL と <code>og:url</code> でそちらが優先されます。",
       html: '<link rel="canonical" href="https://example.com/i/my-story/">\n' +
         '<meta property="og:url" content="https://example.com/i/my-story/">',
-      htmlNote: "Example with Link left blank. The canonical URL also supplies url in the generated JSON-LD graph.",
+      htmlNote: "リンクを空欄にした例です。正規 URL は生成される JSON-LD グラフの url にも使用されます。",
       json: json({url: "https://example.com/i/my-story/", _microfeed: {slug: "my-story", web_url: "https://example.com/i/my-story/"}}),
-      jsonNote: "JSON Feed item excerpt. Set _microfeed.slug through the item API to change the local address. _microfeed.web_url is a generated, read-only field; url corresponds to Link.",
+      jsonNote: "JSON Feed アイテムの抜粋です。ローカル アドレスを変更するには、アイテム API で _microfeed.slug を設定します。_microfeed.web_url は生成される読み取り専用フィールドです。url はリンク欄に対応します。",
     }),
-    language: help("Item language", {
-      text: "The language of this item, using a language tag such as <code>en</code> or <code>en-US</code>. " +
-        "Choose Inherit from channel to use the channel's language. This describes the content; it does not translate it.",
+    language: help("アイテムの言語", {
+      text: "このアイテムの言語を、<code>en</code> や <code>en-US</code> などの言語タグで指定します。" +
+        "チャンネルから継承を選択するとチャンネルの言語が使用されます。これはコンテンツの言語を示すもので、翻訳は行われません。",
       html: '<html lang="en-US">\n\n' + jsonLd("WebPage", {inLanguage: "en-US"}),
-      htmlNote: "Excerpts from the page's root element and JSON-LD graph. Other generated item graph entries use the same language.",
+      htmlNote: "ページのルート要素と JSON-LD グラフからの抜粋です。生成される他のアイテムのグラフ項目も同じ言語が使用されます。",
       json: json({language: "en-US"}),
-      jsonNote: "JSON Feed item excerpt. language is a top-level item field. With inheritance, the item field is omitted and the feed's language supplies the default.",
+      jsonNote: "JSON Feed アイテムの抜粋です。language はアイテムのトップレベル フィールドです。継承の場合、アイテムのフィールドは省略され、フィードの language が既定値として使用されます。",
     }),
-    image: help("Social image", {
-      text: "The image suggested when a link is shared. Upload a JPEG or PNG and crop it to 1200 × 630. " +
-        (isItem ? "The fallback order is: this item's social image, this item's cover image, the channel's social image, then the channel image."
-          : "Removing the social image restores the channel image as the fallback.") +
-        " This does not replace cover art in the RSS feed.",
+    image: help("ソーシャル画像", {
+      text: "リンクが共有されたときに提案される画像です。JPEG または PNG をアップロードし、1200 × 630 に切り抜きます。" +
+        (isItem ? "フォールバックの順序は、このアイテムのソーシャル画像、このアイテムのカバー画像、チャンネルのソーシャル画像、チャンネル画像の順です。"
+          : "ソーシャル画像を削除すると、チャンネル画像がフォールバックとして復元されます。") +
+        " RSS フィードのカバー画像は置き換えられません。",
       html: '<meta property="og:image" content="https://example.com/social.jpg">\n' +
         '<meta property="og:image:width" content="1200">\n' +
         '<meta property="og:image:height" content="630">\n' +
         '<meta property="og:image:type" content="image/jpeg">\n' +
         '<meta name="twitter:card" content="summary_large_image">\n' +
         '<meta name="twitter:image" content="https://example.com/social.jpg">',
-      htmlNote: "The effective image URL also supplies image in the generated JSON-LD graph. Existing custom theme image tags may apply when no explicit social image is set.",
+      htmlNote: "実際に使用される画像 URL は、生成される JSON-LD グラフの image にも使用されます。明示的なソーシャル画像が設定されていない場合、既存のカスタム テーマの画像タグが適用されることがあります。",
       json: json({_microfeed: {seo: {social_image: socialImage}}}),
     }),
-    alt: help("Social image alt text", {
-      text: "A brief description of the custom social image for people who cannot see it. " +
-        "Describe the image's useful content. This text belongs to the social image; it does not change the main description.",
+    alt: help("ソーシャル画像の代替テキスト", {
+      text: "画像を見ることができない人のために、カスタムのソーシャル画像を簡潔に説明します。" +
+        "画像の重要な内容を説明してください。このテキストはソーシャル画像に属し、本文の説明は変更されません。",
       html: '<meta property="og:image:alt" content="A mountain reflected in a lake">\n' +
         '<meta name="twitter:image:alt" content="A mountain reflected in a lake">',
-      htmlNote: "These tags are generated when the effective social image has nonempty alt text.",
+      htmlNote: "実際に使用されるソーシャル画像に空でない代替テキストがある場合、これらのタグが生成されます。",
       json: json({_microfeed: {seo: {social_image: {...socialImage, alt: "A mountain reflected in a lake"}}}}),
     }),
-    "publisher-type": publisherHelp("Publisher type",
-      "Identifies the publisher as a Person or Organization in structured data. Unspecified leaves the type out. " +
-      "This does not change the publisher's name or podcast attribution.", {type: "Organization"}),
-    "publisher-url": publisherHelp("Publisher profile URL",
-      "An official page about the publisher, such as an About page or personal profile. " +
-      "It identifies the publisher in structured data; it does not change the channel's website or canonical URL.",
+    "publisher-type": publisherHelp("発行元の種類",
+      "構造化データで発行元を個人または組織として示します。未指定の場合は種類が省略されます。" +
+      "発行元の名前やポッドキャストのクレジットは変更されません。", {type: "Organization"}),
+    "publisher-url": publisherHelp("発行元のプロフィール URL",
+      "発行元に関する公式ページ（概要ページや個人プロフィールなど）です。" +
+      "構造化データで発行元を特定します。チャンネルのウェブサイトや正規 URL は変更されません。",
       {url: "https://example.com/about/"}),
-    profiles: publisherHelp("Official profile links",
-      "Other official pages for the same publisher, such as verified social profiles. Enter one full HTTP or HTTPS URL per line. " +
-      "They become <code>sameAs</code> links in structured data, helping search engines connect these profiles to the publisher.",
+    profiles: publisherHelp("公式プロフィール リンク",
+      "同一発行元の他の公式ページ（認証済みソーシャル プロフィールなど）です。HTTP または HTTPS の完全な URL を1行に1つ入力してください。" +
+      "構造化データでは <code>sameAs</code> リンクとなり、検索エンジンがこれらのプロフィールと発行元を関連付けるのに役立ちます。",
       {same_as: ["https://social.example.com/publisher"]}),
-    authors: help(isItem ? "Item authors" : "Default authors", {
+    authors: help(isItem ? "アイテムの著者" : "既定の著者", {
       text: (isItem
-        ? "People or organizations credited for this item. A nonempty list replaces the channel's default authors. Remove all item authors to inherit the defaults."
-        : "People or organizations credited by default on items. An item's own authors replace this list when configured.") +
-        " Each author has a name, an optional Person or Organization type, and an optional profile URL. " +
-        "These authors do not change the podcast publisher or <code>itunes:author</code>.",
+        ? "このアイテムのクレジットに表示する个人或組織です。空でないリストはチャンネルの既定の著者に代わって使用されます。アイテムの著者をすべて削除すると既定値が継承されます。"
+        : "アイテムに既定でクレジット表示される个人或組織です。アイテム独自の著者が設定されている場合、このリストは置き換えられます。") +
+        " 各著者には名前、任意の個人または組織の種類、任意のプロフィール URL を設定できます。" +
+        "これらの著者はポッドキャストの発行元や <code>itunes:author</code> を変更しません。",
       html: jsonLd("WebPage", {author: [{"@type": author.type, name: author.name, url: author.url}]}),
-      htmlNote: "Excerpt from an item page's JSON-LD graph. The effective authors also appear on other generated item graph entries. The generated channel graph does not include authors.",
+      htmlNote: "アイテム ページの JSON-LD グラフからの抜粋です。実際に使用される著者は生成される他のアイテムのグラフ項目にも表示されます。生成されるチャンネルのグラフには著者は含まれません。",
       json: json({authors: [{name: author.name, url: author.url}], _microfeed: {authors: [author]}}),
-      jsonNote: "JSON Feed exposes name and url in authors. The _microfeed.authors extension also stores type. " +
-        (isItem ? "Inherited authors appear in the item's authors; _microfeed.authors is present only for item-specific authors."
-          : "Set _microfeed.authors through the channel API to manage default authors separately from the podcast publisher."),
+      jsonNote: "JSON Feed では authors に name と url が含まれます。_microfeed.authors 拡張には type も保存されます。" +
+        (isItem ? "継承された著者はアイテムの authors に表示されます。_microfeed.authors はアイテム固有の著者に対してのみ存在します。"
+          : "チャンネル API で _microfeed.authors を設定すると、ポッドキャストの発行元とは別に既定の著者を管理できます。"),
     }),
   };
 }

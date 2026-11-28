@@ -9,7 +9,7 @@ const {feedContent, onboardingResult} = Astro.locals;
 if (!feedContent || !onboardingResult) throw new Error("Admin feed context was not initialized.");
 ---
 
-<AdminShell activeNavItem={NAV_ITEMS.SITE_FILES} documentTitle="New Site File | microfeed.org" {feedContent} {onboardingResult} pageTitle="Add Site File" breadcrumb={{kind: "back", name: NAV_ITEMS_DICT[NAV_ITEMS.SITE_FILES].name, url: adminUrl("site-files", Astro.params.adminPath)}}>
+<AdminShell activeNavItem={NAV_ITEMS.SITE_FILES} documentTitle="新しいサイトファイル | microfeed.org" {feedContent} {onboardingResult} pageTitle="サイトファイルを追加" breadcrumb={{kind: "back", name: NAV_ITEMS_DICT[NAV_ITEMS.SITE_FILES].name, url: adminUrl("site-files", Astro.params.adminPath)}}>
   <SiteFileEditorApp client:load>
     <AdminPageFallback slot="fallback" kind="form" />
   </SiteFileEditorApp>

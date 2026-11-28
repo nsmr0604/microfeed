@@ -25,30 +25,30 @@ interface SharedCodeFileDetails {
 
 const CODE_FILES_DICT: Record<SharedCodeFile, SharedCodeFileDetails> = {
   webHeader: {
-    name: 'Web Header',
+    name: 'ウェブヘッダー',
     language: 'html',
     viewUrl: () => PUBLIC_URLS.webFeed(),
     description: (<div>
-      The code is inserted right before the <span
-        dangerouslySetInnerHTML={{__html: escapeHtml('</head>')}} /> tag. You can put custom CSS or JavaScript code here.
+      このコードは <span
+        dangerouslySetInnerHTML={{__html: escapeHtml('</head>')}} /> タグの直前に挿入されます。カスタムの CSS や JavaScript コードをここに記述できます。
     </div>),
   },
   webBodyStart: {
-    name: 'Web Body Start',
+    name: 'ウェブ本文開始',
     language: 'html',
     viewUrl: () => PUBLIC_URLS.webFeed(),
     description: (<div>
-      The code is inserted right after the <span
-        dangerouslySetInnerHTML={{__html: escapeHtml('<body>')}} /> tag. You can put navigation menus or branding here.
+      このコードは <span
+        dangerouslySetInnerHTML={{__html: escapeHtml('<body>')}} /> タグの直後に挿入されます。ナビゲーションメニューやブランディングをここに記述できます。
     </div>),
   },
   webBodyEnd: {
-    name: 'Web Body End',
+    name: 'ウェブ本文終了',
     language: 'html',
     viewUrl: () => PUBLIC_URLS.webFeed(),
     description: (<div>
-      The code is inserted right before the <span
-        dangerouslySetInnerHTML={{__html: escapeHtml('</body>')}} /> tag. You can put links, a footer, or copyright here.
+      このコードは <span
+        dangerouslySetInnerHTML={{__html: escapeHtml('</body>')}} /> タグの直前に挿入されます。リンク、フッター、著作権表示などをここに記述できます。
     </div>),
   },
 };
@@ -208,14 +208,14 @@ export default class CustomCodeEditorApp extends React.Component<Props, State> {
         [SETTINGS_CATEGORIES.CUSTOM_CODE]: settings[SETTINGS_CATEGORIES.CUSTOM_CODE],
       }}).then(() => {
         this.setState({submitStatus: null, changed: false}, () => {
-          showToast('Updated!', 'success');
+          showToast('更新しました！', 'success');
         });
       }).catch((error: any) => {
         this.setState({submitStatus: null}, () => {
           if (!error.response) {
-            showToast('Network error. Please refresh the page and try again.', 'error');
+            showToast('ネットワークエラーです。ページを更新して再度お試しください。', 'error');
           } else {
-            showToast('Failed. Please try again.', 'error');
+            showToast('失敗しました。再度お試しください。', 'error');
           }
         });
       });
@@ -258,19 +258,19 @@ export default class CustomCodeEditorApp extends React.Component<Props, State> {
                 size="lg"
                 disabled={submitting || !changed}
               >
-                {submitting ? 'Updating...' : 'Update'}
+                {submitting ? '更新中...' : '更新'}
               </Button>
             </div>
             <div className="flex flex-col items-center rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs">
-              <ExternalLink url={viewUrl} text="View live page" />
+              <ExternalLink url={viewUrl} text="公開ページを見る" />
               <div className="break-all text-center text-xs text-muted-foreground">{viewUrl}</div>
             </div>
             <div className="rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs">
-              <div className="mb-2 text-sm font-semibold">Pro-tips:</div>
+              <div className="mb-2 text-sm font-semibold">ヒント:</div>
               <ul className="text-xs text-muted-foreground">
-                <li className="mb-2">Shared code wraps every installed theme.</li>
-                <li className="mb-2">Save here only changes the three shared HTML slots.</li>
-                <li>Manage page templates and RSS styling in Settings → Themes.</li>
+                <li className="mb-2">共有コードはすべてのインストール済みテーマに適用されます。</li>
+                <li className="mb-2">ここでの保存は 3 つの共有 HTML スロットのみに影響します。</li>
+                <li>ページテンプレートと RSS のスタイルは「設定 → テーマ」で管理します。</li>
               </ul>
             </div>
           </div>

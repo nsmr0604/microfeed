@@ -32,9 +32,9 @@ interface Props {
 }
 
 const TYPES = [
-  {value: "", label: "Unspecified"},
-  {value: "Person", label: "Person"},
-  {value: "Organization", label: "Organization"},
+  {value: "", label: "未指定"},
+  {value: "Person", label: "個人"},
+  {value: "Organization", label: "組織"},
 ];
 
 export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl, mediaStorage, error, onChange, onApplySlug}: Props) {
@@ -53,7 +53,7 @@ export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl
   const currentSlug = value.publicPath?.slice(3, -1) ?? automaticItemSlug(value.title || "");
   const savedUrl = isItem ? itemUrl({...value, id: itemId,
     publicPath: value.publicPath || `/i/${currentSlug}/`}, window.location.origin) : `${window.location.origin}/`;
-  const title = seo.title || value.title || "Untitled";
+  const title = seo.title || value.title || "無題";
   const fallbackDescription = defaultSeoDescription(htmlToPlainText(value.description || ""));
   const description = seo.description || fallbackDescription;
   const previewUrl = (isItem && canonicalItemLink(value.link, savedUrl)) || savedUrl;
@@ -64,11 +64,11 @@ export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl
   const faviconUrl = favicon?.url ? urlJoinWithRelative(publicBucketUrl, favicon.url, window.location.origin) : undefined;
   const image = seo.social_image?.url || value.image || channel?.seo?.social_image?.url || channel?.image;
   const imageUrl = image ? urlJoinWithRelative(publicBucketUrl, image, window.location.origin) : undefined;
-  const imageSource = seo.social_image?.url ? "Using a custom social image."
-    : value.image ? (isItem ? "Default: Using this item's cover image." : "Default: Using the channel image.")
-    : channel?.seo?.social_image?.url ? "Using the channel's social image."
-    : channel?.image ? "Default: Using the channel image."
-    : "No image set. The social preview will use text only.";
+  const imageSource = seo.social_image?.url ? "カスタムのソーシャル画像を使用しています。"
+    : value.image ? (isItem ? "既定: このアイテムのカバー画像を使用しています。" : "既定: チャンネル画像を使用しています。")
+    : channel?.seo?.social_image?.url ? "チャンネルのソーシャル画像を使用しています。"
+    : channel?.image ? "既定: チャンネル画像を使用しています。"
+    : "画像が設定されていません。ソーシャル プレビューはテキストのみで表示されます。";
   const authors: Identity[] = value.authorIdentities ?? [];
   const inheritedAuthors: Identity[] = channel?.authorIdentities ?? [];
   const field = (key: SeoHelpField, input: React.ReactNode, hint?: React.ReactNode) => (
@@ -85,22 +85,22 @@ export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl
     <summary className="m-page-summary">SEO / GEO</summary>
     <div className="@container/seo mt-5 space-y-7">
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      <p className="text-sm text-muted-foreground">Manage how this content appears in search and when shared.</p>
+      <p className="text-sm text-muted-foreground">このコンテンツが検索結果や共有時にどのように表示されるかを管理します。</p>
       <section aria-labelledby={`${id}-search-heading`} className="space-y-5">
         <div className="space-y-1">
-          <h3 id={`${id}-search-heading`} className="text-base font-semibold">Search appearance</h3>
-          <p className="text-sm text-muted-foreground">Leave overrides blank to use the title and description.</p>
+          <h3 id={`${id}-search-heading`} className="text-base font-semibold">検索結果での表示</h3>
+          <p className="text-sm text-muted-foreground">上書きを空欄にすると、タイトルと説明が使用されます。</p>
         </div>
         <div className="grid min-w-0 items-start gap-6 @[52rem]/seo:grid-cols-[minmax(0,1fr)_28rem]">
           <div className="min-w-0 space-y-5">
             {field("title", <Input id={`${id}-title`} value={seo.title ?? ""}
               aria-describedby={`${id}-title-hint`}
-              placeholder={value.title || "Untitled"} onChange={(event) => setSeo("title", event.target.value)} />,
-            `${Array.from(seo.title || value.title || "").length} characters · Around 60 recommended`)}
+              placeholder={value.title || "無題"} onChange={(event) => setSeo("title", event.target.value)} />,
+            `${Array.from(seo.title || value.title || "").length} 文字 · 目安は 60 文字`)}
             {field("description", <Textarea id={`${id}-description`} rows={3} value={seo.description ?? ""}
               aria-describedby={`${id}-description-hint`}
               placeholder={fallbackDescription} onChange={(event) => setSeo("description", event.target.value)} />,
-            `${Array.from(description).length} characters · Around 160 recommended`)}
+            `${Array.from(description).length} 文字 · 目安は 160 文字`)}
             {isItem && <div className="space-y-5">
               <div className="space-y-3">
                 {field("slug", <div className="flex flex-wrap gap-2">
@@ -119,22 +119,22 @@ export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl
                         if (await onApplySlug?.(normalized)) { setSlug(undefined); setSlugError(""); }
                       } catch (cause) { setSlugError(cause instanceof Error ? cause.message : String(cause)); }
                       finally { setApplying(false); }
-                    }}>{applying ? "Applying…" : "Apply URL"}</Button>
-                </div>, "Apply to save this address. Previous links redirect; title edits keep the saved URL.")}
+                    }}>{applying ? "適用中…" : "URL を適用"}</Button>
+                </div>, "適用するとこのアドレスが保存されます。以前のリンクはリダイレクトされ、タイトルの編集では保存済みの URL は維持されます。")}
                 {slugError && <p role="alert" className="text-sm text-destructive">{slugError}</p>}
                 <div className="flex flex-wrap items-start gap-2">
                   <span className="min-w-0 flex-1 break-all text-xs leading-5 text-muted-foreground">{savedUrl}</span>
                   <Button type="button" variant="outline" size="sm" onClick={() => {
-                    void navigator.clipboard.writeText(savedUrl).then(() => showToast("Link copied.", "success"), () => showToast("Could not copy. Select the URL to copy it.", "error"));
-                  }}>Copy link</Button>
+                    void navigator.clipboard.writeText(savedUrl).then(() => showToast("リンクをコピーしました。", "success"), () => showToast("コピーできませんでした。URL を選択してコピーしてください。", "error"));
+                  }}>リンクをコピー</Button>
                 </div>
               </div>
-              <AdminLanguageSelect labelComponent={<AdminHelpLabel help={help.language} />} ariaLabel="Item language" value={value.language}
+              <AdminLanguageSelect labelComponent={<AdminHelpLabel help={help.language} />} ariaLabel="アイテムの言語" value={value.language}
                 inheritedLanguage={channel?.language || "en"} onChange={(language) => onChange({language: language || null})} />
             </div>}
           </div>
           <figure className="min-w-0 w-full max-w-md space-y-2">
-            <figcaption className="text-sm font-medium text-muted-foreground">Search preview</figcaption>
+            <figcaption className="text-sm font-medium text-muted-foreground">検索プレビュー</figcaption>
             <div className="space-y-2 rounded-lg border border-[#dadce0] bg-white p-4 font-[Arial,sans-serif] text-[#202124] dark:border-[#3c4043] dark:bg-[#202124] dark:text-[#dadce0]">
               <div className="mb-3 flex min-w-0 items-center gap-3">
                 <span aria-hidden="true" className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[#dadce0] bg-[#f1f3f4] dark:border-[#5f6368] dark:bg-[#303134]">
@@ -158,8 +158,8 @@ export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl
       <Separator />
       <section aria-labelledby={`${id}-social-heading`} className="space-y-5">
         <div className="space-y-1">
-          <h3 id={`${id}-social-heading`} className="text-base font-semibold">Social sharing</h3>
-          <p className="text-sm text-muted-foreground">Choose the image shown when this {isItem ? "item" : "channel"} is shared.</p>
+          <h3 id={`${id}-social-heading`} className="text-base font-semibold">ソーシャル共有</h3>
+          <p className="text-sm text-muted-foreground">この{isItem ? "アイテム" : "チャンネル"}が共有されたときに表示される画像を選択します。</p>
         </div>
         <div className="grid min-w-0 items-start gap-6 @[52rem]/seo:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0 space-y-5">
@@ -169,21 +169,21 @@ export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl
                 feed={feed} mediaStorage={mediaStorage} mediaStorageReady={mediaStorage?.ready !== false}
                 publicBucketUrl={publicBucketUrl} currentImageUrl={seo.social_image?.url}
                 imageSizeNotOkayFunc={(width: number, height: number) => width < 1200 || height < 630}
-                imageSizeNotOkayMsgFunc={() => "This crop will be enlarged to 1200 × 630 and may look soft. A larger source will be sharper."}
+                imageSizeNotOkayMsgFunc={() => "この切り抜きは 1200 × 630 に拡大され、画像がぼやける可能性があります。元画像が大きいほど鮮明になります。"}
                 onImageUploaded={(url: string, mime_type: string, previous: string) => onChange({seo: {...seo,
                   social_image: {url, mime_type, width: 1200, height: 630, alt: seo.social_image?.alt ?? ""},
                 }}, previous)}
                 onImageDeleted={() => onChange({seo: {...seo, social_image: null}}, seo.social_image?.url)} />
-              <p className="text-xs text-muted-foreground">Upload an image to crop to 1200 × 630.</p>
+              <p className="text-xs text-muted-foreground">画像をアップロードすると 1200 × 630 に切り抜けます。</p>
               <p className="text-xs text-muted-foreground">{imageSource}</p>
             </div>
             {seo.social_image && field("alt", <Input id={`${id}-alt`} value={seo.social_image.alt ?? ""}
               onChange={(event) => setSeo("social_image", {...seo.social_image, alt: event.target.value})} />)}
           </div>
           <figure className="min-w-0 w-full max-w-80 space-y-2">
-            <figcaption className="text-sm font-medium text-muted-foreground">Social preview</figcaption>
+            <figcaption className="text-sm font-medium text-muted-foreground">ソーシャル プレビュー</figcaption>
             <div className="overflow-hidden rounded-lg border border-[#dadde1] bg-[#f0f2f5] font-[Arial,sans-serif] text-[#050505] dark:border-[#3e4042] dark:bg-[#3a3b3c] dark:text-[#e4e6eb]">
-              {imageUrl && <img className="aspect-[1200/630] w-full object-cover" src={imageUrl} alt={seo.social_image?.alt || "Social preview"} />}
+              {imageUrl && <img className="aspect-[1200/630] w-full object-cover" src={imageUrl} alt={seo.social_image?.alt || "ソーシャル プレビュー"} />}
               <div className="space-y-1 border-t border-black/5 px-3 py-3 dark:border-white/5">
                 <p className="truncate text-xs leading-4 text-[#65676b] uppercase dark:text-[#b0b3b8]" title={previewUrl}>{previewDomain}</p>
                 <p className="line-clamp-2 break-words text-base leading-5 font-semibold">{title}</p>
@@ -195,31 +195,31 @@ export default function SeoEditor({value, channel, itemId, feed, publicBucketUrl
       <Separator />
       <section aria-labelledby={`${id}-identity-heading`} className="space-y-5">
         <div className="space-y-1">
-          <h3 id={`${id}-identity-heading`} className="text-base font-semibold">Identity and authors</h3>
-          {!isItem && <p className="text-sm text-muted-foreground">Publisher: {value.publisher || "Set Publisher above"}</p>}
+          <h3 id={`${id}-identity-heading`} className="text-base font-semibold">識別情報と著者</h3>
+          {!isItem && <p className="text-sm text-muted-foreground">発行元: {value.publisher || "上の項目で発行元を設定してください"}</p>}
         </div>
         {!isItem && <div className="space-y-5">
           <div className="grid items-start gap-5 @[40rem]/seo:grid-cols-2">
-            {field("publisher-type", <AdminSelect compact id={`${id}-publisher-type`} ariaLabel="Publisher type" value={TYPES.find((type) => type.value === (value.publisherIdentity?.type || ""))}
+            {field("publisher-type", <AdminSelect compact id={`${id}-publisher-type`} ariaLabel="発行元の種類" value={TYPES.find((type) => type.value === (value.publisherIdentity?.type || ""))}
               options={TYPES} onChange={(option) => onChange({publisherIdentity: {...value.publisherIdentity, type: option.value || undefined}})} />)}
             {field("publisher-url", <Input id={`${id}-publisher-url`} type="url" value={value.publisherIdentity?.url ?? ""}
               onChange={(event) => onChange({publisherIdentity: {...value.publisherIdentity, url: event.target.value || null}})} />)}
           </div>
           {field("profiles", <Textarea id={`${id}-profiles`} rows={3} placeholder="https://..."
             aria-describedby={`${id}-profiles-hint`} value={profiles ?? (value.publisherIdentity?.same_as ?? []).join("\n")}
-            onChange={(event) => { setProfiles(event.target.value); onChange({publisherIdentity: {...value.publisherIdentity, same_as: event.target.value.split("\n").map((line) => line.trim()).filter(Boolean)}}); }} />, "One official profile URL per line.")}
+            onChange={(event) => { setProfiles(event.target.value); onChange({publisherIdentity: {...value.publisherIdentity, same_as: event.target.value.split("\n").map((line) => line.trim()).filter(Boolean)}}); }} />, "公式プロフィール URL を1行に1つ入力してください。")}
         </div>}
         <div className="space-y-3">
           <div className="space-y-1">
             <h4><AdminHelpLabel className="mb-0" help={help.authors} /></h4>
             <p className="text-sm text-muted-foreground">{isItem
-              ? `Replaces default authors when configured. Inherited: ${inheritedAuthors.map((author) => author.name).join(", ") || "none"}.`
-              : "Optional attribution for items. This does not change the podcast publisher."}</p>
+              ? `設定されている場合は既定の著者に代わって使用されます。継承: ${inheritedAuthors.map((author) => author.name).join(", ") || "なし"}。`
+              : "アイテムの任意のクレジット表記です。ポッドキャストの発行元は変更されません。"}</p>
           </div>
           <AuthorEditor authors={authors} onChange={(authorIdentities) => onChange({authorIdentities})} />
         </div>
       </section>
-      <p className="text-xs text-muted-foreground">Previews are approximate. Platforms may display them differently.</p>
+      <p className="text-xs text-muted-foreground">プレビューはおおよそのものです。プラットフォームによって表示が異なる場合があります。</p>
     </div>
   </details>;
 }

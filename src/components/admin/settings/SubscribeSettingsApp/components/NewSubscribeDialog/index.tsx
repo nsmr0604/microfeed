@@ -43,14 +43,14 @@ export default class NewSubscribeDialog extends React.Component<any, any> {
     const {selectedMethod, name, url} = this.state;
     const method = (PREDEFINED_SUBSCRIBE_METHODS as any)[selectedMethod];
     return (<AdminDialog
-      title="Add new subscribe method"
+      title="購読方法を追加"
       open={isOpen}
       onOpenChange={setIsOpen}
     >
       <form>
         <div>
           <AdminSelect
-            label="Please choose a subscribe method:"
+            label="購読方法を選択してください:"
             value={METHODS_OPTIONS.find((option) => option.value === selectedMethod) ?? null}
             options={METHODS_OPTIONS}
             onChange={({value}: any) => {
@@ -65,7 +65,7 @@ export default class NewSubscribeDialog extends React.Component<any, any> {
           </div>
           <div className="w-full grid grid-cols-1 gap-4">
             <AdminInput
-              label="Name"
+              label="名前"
               value={name}
               customLabelClass="m-input-label-small"
               customClass="text-xs"
@@ -96,7 +96,7 @@ export default class NewSubscribeDialog extends React.Component<any, any> {
               this.setState({...this.initState});
             }}
           >
-            Add new subscribe method
+            購読方法を追加
           </Button>
         </div>
       </form>

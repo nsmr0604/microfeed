@@ -26,9 +26,8 @@ import {MICROFEED_VERSION} from "@/shared/Version";
 import type {AdminDeploymentSummary} from "./admin-shell-types";
 
 export const ADMIN_UPDATE_PROMPT =
-  `Run \`${MICROFEED_MANAGE_COMMAND}\` and follow every instruction it prints ` +
-  "to update this microfeed site to the latest version. Continue until " +
-  "`status` verifies it.";
+  `\`${MICROFEED_MANAGE_COMMAND}\` を実行し、表示される指示にすべて従って、この microfeed サイトを最新版に更新してください。` +
+  "`status` で確認できるまで続けてください。";
 const CLOUDFLARE_WORKER_NAME_PATTERN =
   /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/iu;
 
@@ -45,11 +44,8 @@ export function adminUpdatePrompt(
   }
 
   return [
-    `Run \`${MICROFEED_MANAGE_COMMAND}\` and follow every instruction it ` +
-      `prints to update the existing Cloudflare Worker \`${workerName}\` to ` +
-      "the latest version.",
-    "Do not initialize a new site or target another Worker. Continue until " +
-      "`status` verifies it.",
+    `\`${MICROFEED_MANAGE_COMMAND}\` を実行し、表示される指示にすべて従って、既存の Cloudflare Worker \`${workerName}\` を最新版に更新してください。`,
+    "新しいサイトを初期化したり、別の Worker を対象にしたりしないでください。`status` で確認できるまで続けてください。",
   ].join("\n\n");
 }
 
@@ -99,19 +95,19 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
         }
       >
         <img
-          alt="microfeed by Listen Notes"
+          alt="Listen Notes による microfeed"
           className="h-auto w-full max-w-48 object-contain dark:hidden"
           src="/assets/brands/microfeed/horizontal-logo.png"
         />
         <img
-          alt="microfeed by Listen Notes"
+          alt="Listen Notes による microfeed"
           className="hidden h-auto w-full max-w-48 object-contain dark:block"
           src="/assets/brands/microfeed/horizontal-logo-dark.png"
         />
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle className="text-xl">About this microfeed</DialogTitle>
+          <DialogTitle className="text-xl">この microfeed について</DialogTitle>
         </DialogHeader>
 
         <div className="grid gap-3 sm:grid-cols-3">
@@ -123,7 +119,7 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
           >
             <GlobeIcon aria-hidden="true" className="size-5 text-brand-light" />
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold">Project website</span>
+              <span className="block text-sm font-semibold">プロジェクトサイト</span>
               <span className="block text-xs font-normal text-muted-foreground">www.microfeed.org</span>
             </span>
             <ExternalLinkIcon aria-hidden="true" className="size-4 text-muted-foreground" />
@@ -136,7 +132,7 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
           >
             <BookOpenIcon aria-hidden="true" className="size-5 text-brand-light" />
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold">Documentation</span>
+              <span className="block text-sm font-semibold">ドキュメント</span>
               <span className="block text-xs font-normal text-muted-foreground">docs.microfeed.org</span>
             </span>
             <ExternalLinkIcon aria-hidden="true" className="size-4 text-muted-foreground" />
@@ -149,7 +145,7 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
           >
             <GitForkIcon aria-hidden="true" className="size-5 text-brand-light" />
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-semibold">Github repo</span>
+              <span className="block text-sm font-semibold">GitHub リポジトリ</span>
               <span className="block text-xs font-normal text-muted-foreground">github.com/microfeed</span>
             </span>
             <ExternalLinkIcon aria-hidden="true" className="size-4 text-muted-foreground" />
@@ -157,14 +153,14 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
         </div>
 
         <section className="rounded-xl border bg-muted/30 p-4" aria-labelledby="deployment-details-title">
-          <h3 className="text-sm font-semibold" id="deployment-details-title">Deployment details</h3>
+          <h3 className="text-sm font-semibold" id="deployment-details-title">デプロイ情報</h3>
           <dl className="mt-3 grid gap-3 text-sm">
             <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
-              <dt className="text-muted-foreground">Version</dt>
+              <dt className="text-muted-foreground">バージョン</dt>
               <dd><code>{MICROFEED_VERSION}</code></dd>
             </div>
             <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
-              <dt className="text-muted-foreground">Deployed</dt>
+              <dt className="text-muted-foreground">デプロイ日時</dt>
               <dd>
                 <time dateTime={deployment.deployedAt} suppressHydrationWarning>
                   {new Intl.DateTimeFormat(undefined, {dateStyle: "medium", timeStyle: "short"}).format(new Date(deployment.deployedAt))}
@@ -172,16 +168,16 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
               </dd>
             </div>
             <div className="grid gap-1 sm:grid-cols-[8rem_1fr] sm:items-center">
-              <dt className="text-muted-foreground">Source commit</dt>
+              <dt className="text-muted-foreground">ソースコミット</dt>
               <dd className="min-w-0">
                 {sourceCommit.kind === "authenticated-required" ? (
-                  <span className="text-muted-foreground">Enable dashboard authentication to view</span>
+                  <span className="text-muted-foreground">表示にはダッシュボードの認証を有効にしてください</span>
                 ) : sourceCommit.kind === "commit" ? (
                   <span className="flex items-center gap-2">
                     <GitCommitHorizontalIcon aria-hidden="true" className="size-4 shrink-0 text-brand-light" />
                     <code className="truncate text-xs">{sourceCommit.short}</code>
                     <Button
-                      aria-label="Copy full source commit"
+                      aria-label="完全なソースコミットをコピー"
                       className="ml-auto"
                       onClick={() => void copy(sourceCommit.full, "commit")}
                       size="icon-sm"
@@ -191,7 +187,7 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
                     </Button>
                   </span>
                 ) : (
-                  <span className="text-muted-foreground">Available after the next <code>{managementCommand("deploy")}</code>.</span>
+                  <span className="text-muted-foreground">次回の <code>{managementCommand("deploy")}</code> 後に利用可能になります。</span>
                 )}
               </dd>
             </div>
@@ -199,16 +195,16 @@ export default function AdminAboutDialog({defaultOpen = false, deployment}: Prop
         </section>
 
         <section aria-labelledby="update-title">
-          <h3 className="text-sm font-semibold" id="update-title">Update to the latest version</h3>
+          <h3 className="text-sm font-semibold" id="update-title">最新版への更新</h3>
           <ol className="mt-3 grid gap-2 text-sm text-muted-foreground">
-            <li className="flex gap-3"><span className="font-semibold text-brand-light">1</span><span>Open a local AI coding agent in any folder.</span></li>
-            <li className="flex gap-3"><span className="font-semibold text-brand-light">2</span><span>Paste the prompt below.</span></li>
-            <li className="flex gap-3"><span className="font-semibold text-brand-light">3</span><span>Complete any requested Cloudflare browser authorization or choices while the agent deploys and verifies the site.</span></li>
+            <li className="flex gap-3"><span className="font-semibold text-brand-light">1</span><span>任意のフォルダーでローカルの AI コーディングエージェントを開きます。</span></li>
+            <li className="flex gap-3"><span className="font-semibold text-brand-light">2</span><span>以下のプロンプトを貼り付けます。</span></li>
+            <li className="flex gap-3"><span className="font-semibold text-brand-light">3</span><span>エージェントがサイトのデプロイと確認を行う間、求められた Cloudflare のブラウザー認証や選択を完了してください。</span></li>
           </ol>
           <div className="mt-3 flex items-start gap-2 rounded-xl bg-brand-dark p-3 text-white dark:bg-background dark:ring-1 dark:ring-border">
             <code className="min-w-0 flex-1 whitespace-pre-wrap text-xs leading-relaxed">{updatePrompt}</code>
             <Button
-              aria-label="Copy update prompt"
+              aria-label="更新用プロンプトをコピー"
               className="shrink-0 text-white hover:bg-white/10 hover:text-white"
               onClick={() => void copy(updatePrompt, "prompt")}
               size="icon-sm"

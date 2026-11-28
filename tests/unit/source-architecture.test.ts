@@ -95,9 +95,9 @@ describe("source architecture", () => {
     expect(settingsSource).toContain("itemsOrder,");
     expect(settingsSource).toContain("itemsSort,");
     expect(settingsSource).not.toContain("itemsSortOrder");
-    expect(settingsSource).toContain("Published at");
-    expect(settingsSource).toContain("Created at");
-    expect(settingsSource).toContain("Updated at");
+    expect(settingsSource).toContain("公開日時");
+    expect(settingsSource).toContain("作成日時");
+    expect(settingsSource).toContain("更新日時");
   });
 
   it("has no legacy source roots or references", async () => {
@@ -263,7 +263,7 @@ describe("source architecture", () => {
     expect(apiRoute).toContain("<ApiSettingsApp");
     expect(apiRoute).toContain("apiNavigation");
     expect(apiSettings).toContain("onChange={(enabled) => save");
-    expect(apiSettings).toContain("Publish API docs");
+    expect(apiSettings).toContain("API ドキュメントを公開");
     expect(settingsPage).not.toContain("ApiSettingsApp");
   });
 
@@ -318,10 +318,10 @@ describe("source architecture", () => {
     expect(settingsPage).toContain('id="items-settings"');
     expect(settingsPage).toContain('id="favicon"');
     expect(settingsPage).toContain('className="h-[50vh]"');
-    expect(mediaStorage).toContain('title="Media file storage"');
-    expect(mediaStorage).toContain('label="R2 public bucket URL"');
-    expect(itemsSettings).toContain('title="Items settings"');
-    expect(faviconSettings).toContain('title="Favicon"');
+    expect(mediaStorage).toContain('title="メディアファイルの保存先"');
+    expect(mediaStorage).toContain('label="R2 公開バケット URL"');
+    expect(itemsSettings).toContain('title="アイテム設定"');
+    expect(faviconSettings).toContain('title="ファビコン"');
     expect([mediaStorage, itemsSettings, faviconSettings].join("\n"))
       .not.toContain("<details");
   });
@@ -375,10 +375,10 @@ describe("source architecture", () => {
     expect(itemEditor).toContain("new AutosaveCoordinator");
     expect(channelEditor).toContain("delayMs: null");
     expect(channelEditor).toContain("<AdminSaveAction");
-    expect(channelEditor).toContain('buttonLabel="Save changes"');
+    expect(channelEditor).toContain('buttonLabel="変更を保存"');
     expect(itemEditor).toContain("<AdminSaveAction");
     expect(itemEditor).toContain("status: STATUSES.UNPUBLISHED");
-    expect(itemEditor).toContain("Start editing to create an unpublished draft.");
+    expect(itemEditor).toContain("編集を開始すると未公開の下書きが作成されます。");
     expect(adminPageApp).not.toContain("<Toaster");
     expect(adminShell).toContain('transition:persist="admin-toaster"');
     expect(adminShell).toContain('position="top-right"');
@@ -409,7 +409,7 @@ describe("source architecture", () => {
       topBar.indexOf("lg:hidden\">{pageTitle}"),
     );
     expect(headerActions).not.toContain("MenuIcon");
-    expect(mobileNavigation).toContain('aria-label="Open admin navigation"');
+    expect(mobileNavigation).toContain('aria-label="管理画面のナビゲーションを開く"');
   });
 
   it("uses a single back link instead of a breadcrumb trail for item editing", async () => {

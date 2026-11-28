@@ -123,13 +123,13 @@ export default function AdminSettingsSidebar({data, onNavigate}: Props) {
   return (
     <div className="flex h-full min-h-0 flex-col bg-sidebar p-3 text-sidebar-foreground">
       <a
-        aria-label="Go to Home"
+        aria-label="ホームに戻る"
         className="mb-5 inline-flex h-11 items-center gap-2 self-start rounded-xl px-3 text-base font-medium text-sidebar-foreground outline-none transition hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-sidebar-ring/40"
         href={data.backUrl}
         onClick={onNavigate}
       >
         <ArrowLeftIcon aria-hidden="true" className="size-5" />
-        <span>Home</span>
+        <span>ホーム</span>
       </a>
 
       <label className="relative mb-5 block">
@@ -137,10 +137,10 @@ export default function AdminSettingsSidebar({data, onNavigate}: Props) {
           aria-hidden="true"
           className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
         />
-        <span className="sr-only">Search settings</span>
+        <span className="sr-only">設定を検索</span>
         <Input
           className="h-11 bg-background pl-10"
-          placeholder="Search settings..."
+          placeholder="設定を検索..."
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -153,7 +153,7 @@ export default function AdminSettingsSidebar({data, onNavigate}: Props) {
         />
       </label>
 
-      <nav className="min-h-0 flex-1 overflow-y-auto" aria-label="Settings sections">
+      <nav className="min-h-0 flex-1 overflow-y-auto" aria-label="設定セクション">
         {visibleSections.length ? (
           <ul className="grid gap-1">
             {visibleSections.map((section) => {
@@ -189,7 +189,7 @@ export default function AdminSettingsSidebar({data, onNavigate}: Props) {
           </ul>
         ) : (
           <p className="px-3 py-2 text-sm text-muted-foreground">
-            No settings sections found.
+            設定セクションが見つかりません。
           </p>
         )}
       </nav>

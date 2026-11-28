@@ -51,17 +51,17 @@ describe("App access", () => {
       passkeys: [],
       sessions: [],
     }));
-    expect(output).toContain("App access");
+    expect(output).toContain("アプリのアクセス");
     expect(output).toContain("microfeed CLI");
     expect(output).toContain("Home Mac");
     expect(output).toContain("Work laptop");
-    expect(output).toContain("Suspended");
-    expect(output).toContain("Inactive");
-    expect(output).toContain("Revoke all connections");
-    expect(output).toContain("Built-in login");
+    expect(output).toContain("停止中");
+    expect(output).toContain("無効");
+    expect(output).toContain("すべての接続を取り消す");
+    expect(output).toContain("組み込みログイン");
     expect(output).toContain("owner@example.com");
-    expect(output).toContain("Change password");
-    expect(output).toContain("Change email");
+    expect(output).toContain("パスワードを変更");
+    expect(output).toContain("メールアドレスを変更");
     expect(output).not.toContain('id="account-current-password"');
     expect(output).not.toContain('id="account-new-email"');
     expect(output).not.toContain("Registered OAuth apps");
@@ -75,13 +75,13 @@ describe("App access", () => {
       instanceOrigin: "https://feed.example",
       requestedScopes: ["content:read", "content:write", "offline_access"],
     }));
-    expect(output).toContain("Allow Publishing tool");
+    expect(output).toContain("Publishing tool にこの microfeed へのアクセスを許可しますか？");
     expect(output).toContain("https://feed.example");
-    expect(output).toContain("Write access includes permission to delete items");
+    expect(output).toContain("書き込み権限には、記事の削除、コンテンツの作成と公開、チャンネルコンテンツの置き換え、Pages と Site Files の管理が含まれます。");
     expect(output).toContain("Home Mac");
-    expect(output).toContain("Account settings");
-    expect(output).toContain("Deny");
-    expect(output).toContain("Allow");
+    expect(output).toContain("アカウント設定");
+    expect(output).toContain("拒否");
+    expect(output).toContain("許可");
   });
 
   it("separates Cloudflare Access identity from built-in controls", () => {
@@ -95,12 +95,12 @@ describe("App access", () => {
       sessions: [],
     }));
     expect(output).toContain("Cloudflare Access");
-    expect(output).toContain("managed externally");
-    expect(output.match(/Learn how to enable the built-in login\./gu)).toHaveLength(2);
+    expect(output).toContain("外部で管理されています");
+    expect(output.match(/組み込みログインの有効化方法を確認する。/gu)).toHaveLength(2);
     expect(output).toContain(
       'href="https://docs.microfeed.org/manage/domains-and-access/#built-in-login"',
     );
-    expect(output).not.toContain("Change password");
+    expect(output).not.toContain("パスワードを変更");
   });
 
   it("continues a signed application request after administrator login", async () => {

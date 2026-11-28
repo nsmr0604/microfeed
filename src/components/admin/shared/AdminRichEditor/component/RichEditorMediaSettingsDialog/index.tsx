@@ -38,47 +38,47 @@ export default function RichEditorMediaSettingsDialog({
     field: keyof RichEditorMediaSettings,
     value: string,
   ) => onChange({...settings, [field]: value});
+  const mediaTypeLabel = mediaType === "video" ? "動画" : "画像";
 
   return (
     <AdminDialog
       onOpenChange={onOpenChange}
       open={open}
-      title={`Edit ${mediaType}`}
+      title={`${mediaTypeLabel}を編集`}
     >
       <div className="space-y-5">
         <p className="text-sm text-muted-foreground">
-          Control how this {mediaType} is displayed. Leave a value blank to use
-          its natural size.
+          この{mediaTypeLabel}の表示方法を制御します。値を空にすると自然なサイズを使用します。
         </p>
         <FieldGroup className="gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field data-invalid={Boolean(errors.width)}>
-              <FieldLabel htmlFor="rich-editor-media-width">Width</FieldLabel>
+              <FieldLabel htmlFor="rich-editor-media-width">幅</FieldLabel>
               <Input
                 aria-invalid={Boolean(errors.width)}
                 id="rich-editor-media-width"
                 onChange={(event) => update("width", event.target.value)}
-                placeholder="e.g., 100% or 640px"
+                placeholder="例: 100% または 640px"
                 value={settings.width}
               />
               <FieldDescription>
-                CSS sizes such as 100%, 640px, or auto.
+                100%、640px、auto などの CSS サイズ。
               </FieldDescription>
               <FieldError>{errors.width}</FieldError>
             </Field>
             <Field data-invalid={Boolean(errors.height)}>
-              <FieldLabel htmlFor="rich-editor-media-height">Height</FieldLabel>
+              <FieldLabel htmlFor="rich-editor-media-height">高さ</FieldLabel>
               <Input
                 aria-invalid={Boolean(errors.height)}
                 id="rich-editor-media-height"
                 onChange={(event) => update("height", event.target.value)}
-                placeholder="e.g., auto or 360px"
+                placeholder="例: auto または 360px"
                 value={settings.height}
               />
               <FieldDescription>
                 {mediaType === "video"
-                  ? "Auto preserves an uploaded video's natural aspect ratio. Legacy embeds use a responsive 16:9 frame."
-                  : "Use auto to preserve the image's aspect ratio."}
+                  ? "auto にするとアップロードされた動画の元のアスペクト比を保持します。古い埋め込みはレスポンシブな 16:9 フレームを使用します。"
+                  : "画像のアスペクト比を保持するには auto を使用してください。"}
               </FieldDescription>
               <FieldError>{errors.height}</FieldError>
             </Field>
@@ -86,57 +86,56 @@ export default function RichEditorMediaSettingsDialog({
           <div className="grid gap-4 sm:grid-cols-2">
             {mediaType === "image" && (
               <Field>
-                <FieldLabel htmlFor="rich-editor-media-alt">Alt text</FieldLabel>
+                <FieldLabel htmlFor="rich-editor-media-alt">代替テキスト</FieldLabel>
                 <Input
                   id="rich-editor-media-alt"
                   onChange={(event) => update("alt", event.target.value)}
-                  placeholder="Describe the image"
+                  placeholder="画像を説明してください"
                   value={settings.alt}
                 />
                 <FieldDescription>
-                  Helps people who use screen readers.
+                  スクリーンリーダーを使用する方の役に立ちます。
                 </FieldDescription>
               </Field>
             )}
             <Field>
-              <FieldLabel htmlFor="rich-editor-media-title">Title</FieldLabel>
+              <FieldLabel htmlFor="rich-editor-media-title">タイトル</FieldLabel>
               <Input
                 id="rich-editor-media-title"
                 onChange={(event) => update("title", event.target.value)}
-                placeholder="Optional title"
+                placeholder="任意のタイトル"
                 value={settings.title}
               />
               {mediaType === "video" && (
                 <FieldDescription>
-                  Describes the embedded video for screen readers.
+                  スクリーンリーダー向けに埋め込み動画を説明します。
                 </FieldDescription>
               )}
             </Field>
           </div>
           <Field>
             <FieldLabel htmlFor="rich-editor-media-style">
-              Additional inline style
+              追加のインラインスタイル
             </FieldLabel>
             <Textarea
               id="rich-editor-media-style"
               onChange={(event) => update("style", event.target.value)}
               placeholder={mediaType === "video"
-                ? "e.g., aspect-ratio: 9 / 16; border-radius: 12px;"
-                : "e.g., border-radius: 12px; object-fit: cover;"}
+                ? "例: aspect-ratio: 9 / 16; border-radius: 12px;"
+                : "例: border-radius: 12px; object-fit: cover;"}
               rows={3}
               value={settings.style}
             />
             <FieldDescription>
-              Optional CSS declarations. Set width and height in the fields
-              above so the visual editor can keep its resize controls in sync.
+              任意の CSS 宣言です。幅と高さは上のフィールドで設定してください。ビジュアルエディターのリサイズ操作と同期できます。
             </FieldDescription>
           </Field>
         </FieldGroup>
         <DialogFooter>
           <DialogClose render={<Button type="button" variant="outline" />}>
-            Cancel
+            キャンセル
           </DialogClose>
-          <Button onClick={onSave} type="button">Apply</Button>
+          <Button onClick={onSave} type="button">適用</Button>
         </DialogFooter>
       </div>
     </AdminDialog>

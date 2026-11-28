@@ -29,9 +29,9 @@ const themeOptions: Array<{
   label: string;
   value: AdminTheme;
 }> = [
-  {icon: MonitorIcon, label: "System", value: "system"},
-  {icon: SunIcon, label: "Light", value: "light"},
-  {icon: MoonIcon, label: "Dark", value: "dark"},
+  {icon: MonitorIcon, label: "システム", value: "system"},
+  {icon: SunIcon, label: "ライト", value: "light"},
+  {icon: MoonIcon, label: "ダーク", value: "dark"},
 ];
 
 export default function AdminThemeMenu() {
@@ -55,7 +55,7 @@ export default function AdminThemeMenu() {
       <DropdownMenuTrigger
         render={
           <Button
-            aria-label={`Color theme: ${theme}`}
+            aria-label={`カラーテーマ: ${theme}`}
             className="rounded-full"
             size="icon"
             variant="ghost"
@@ -65,7 +65,7 @@ export default function AdminThemeMenu() {
         <ActiveIcon aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuLabel>Color theme</DropdownMenuLabel>
+        <DropdownMenuLabel>カラーテーマ</DropdownMenuLabel>
         <DropdownMenuRadioGroup
           value={theme}
           onValueChange={(value) => {

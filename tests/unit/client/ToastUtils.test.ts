@@ -19,13 +19,13 @@ describe("showToast", () => {
   it("keeps success feedback visible long enough to notice", () => {
     showToast("Updated!", "success");
 
-    expect(toast.success).toHaveBeenCalledWith("Updated!", {duration: 3000});
+    expect(toast.success).toHaveBeenCalledWith("更新しました！", {duration: 3000});
   });
 
   it("keeps error feedback visible longer than success feedback", () => {
     showToast("Failed. Please try again.", "error");
 
-    expect(toast.error).toHaveBeenCalledWith("Failed. Please try again.", {
+    expect(toast.error).toHaveBeenCalledWith("失敗しました。もう一度お試しください。", {
       duration: 6000,
     });
   });

@@ -15,45 +15,45 @@ export function publicAccessItems(links: AdminPublicLinks) {
   return [
     {
       icon: GlobeIcon,
-      label: "web feed",
+      label: "ウェブフィード",
       url: links.website,
-      summary: "Share this web link to your audience via social media / email.",
+      summary: "このウェブリンクを SNS やメールで読者に共有できます。",
       details: (<div className="grid grid-cols-1 gap-4 py-2">
         <div>
-          You can customize the styling and add shared website code in <a href={ADMIN_URLS.settings()}>Settings / Website appearance &amp; code</a>.
+          スタイルのカスタマイズと共有ウェブサイトコードの追加は <a href={ADMIN_URLS.settings()}>設定 / ウェブサイトの外観とコード</a> で行えます。
         </div>
         <div>
-          You can disable the entire website in <a href={ADMIN_URLS.settings()}>Settings / Access control</a>.
+          ウェブサイト全体の無効化は <a href={ADMIN_URLS.settings()}>設定 / アクセス制御</a> で行えます。
         </div>
       </div>),
     },
     {
       icon: RssIcon,
-      label: "rss feed",
+      label: "RSS フィード",
       url: links.rss,
-      summary: "Submit this rss link to podcast apps / websites.",
+      summary: "この RSS リンクをポッドキャストアプリやウェブサイトに登録してください。",
       details: (<div className="grid grid-cols-1 gap-4 py-2">
         <div>
-          The schema of this rss feed is following the <a href="https://help.apple.com/itc/podcasts_connect/#/itcb54353390">Apple Podcasts rss spec</a>.
+          この RSS フィードのスキーマは <a href="https://help.apple.com/itc/podcasts_connect/#/itcb54353390">Apple Podcasts の RSS 仕様</a> に準拠しています。
         </div>
         <div>
-          You can disable the rss feed in <a href={ADMIN_URLS.settings()}>Settings / Subscribe Methods</a>.
+          RSS フィードの無効化は <a href={ADMIN_URLS.settings()}>設定 / 登録方法</a> で行えます。
         </div>
       </div>),
     },
     {
       icon: BracesIcon,
-      label: "json feed",
+      label: "JSON フィード",
       url: links.json,
-      summary: "Write code to fetch structured data and set up automation.",
+      summary: "コードを書いて構造化データを取得し、自動化を設定できます。",
       details: (<div className="grid grid-cols-1 gap-4 py-2">
         <div>
-          The schema of this json feed is following the <a href="https://www.jsonfeed.org/">
-          jsonfeed.org</a> spec. See the generated schema and examples in <a href={ADMIN_URLS.apiExplorer()}>
-          API Explorer</a>.
+          この JSON フィードのスキーマは <a href="https://www.jsonfeed.org/">
+          jsonfeed.org</a> の仕様に準拠しています。生成されたスキーマと例は <a href={ADMIN_URLS.apiExplorer()}>
+          API エクスプローラー</a> で確認できます。
         </div>
         <div>
-          You can disable the json feed in <a href={ADMIN_URLS.settings()}>Settings / Subscribe methods</a>.
+          JSON フィードの無効化は <a href={ADMIN_URLS.settings()}>設定 / 登録方法</a> で行えます。
         </div>
       </div>),
     },
@@ -73,7 +73,7 @@ export default function AdminPublicAccess({className, links}: Props) {
       )}
     >
       <h2 className="mb-4 text-lg font-semibold tracking-tight" id={titleId}>
-        Public access
+        公開アクセス
       </h2>
       <div className="mt-8 grid grid-cols-1 gap-8">
         {items.map(({details, icon: Icon, label, summary, url}) => (

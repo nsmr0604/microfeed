@@ -67,11 +67,11 @@ describe("admin dashboard shell models", () => {
     expect(output).toContain(
       "/assets/brands/microfeed/horizontal-logo-dark.png",
     );
-    expect(output).toContain('alt="microfeed by Listen Notes"');
+    expect(output).toContain('alt="Listen Notes による microfeed"');
     expect(output).toContain(
       "gap-3 rounded-xl px-3 py-2 text-base font-medium",
     );
-    expect(output).toContain("Add new item");
+    expect(output).toContain("新しい記事を追加");
     expect(output).toContain('href="/admin/items/new/"');
   });
 
@@ -81,7 +81,7 @@ describe("admin dashboard shell models", () => {
     );
 
     expect(output).toContain(
-      'aria-label="Open public access links for Untitled channel"',
+      'aria-label="Untitled channel の公開アクセスリンクを開く"',
     );
     expect(output).toContain('data-slot="dialog-trigger"');
     expect(output).not.toContain('data-slot="dropdown-menu-trigger"');
@@ -92,7 +92,7 @@ describe("admin dashboard shell models", () => {
       React.createElement(AdminMobileNavigation, {sidebar: sidebarData()}),
     );
 
-    expect(output).toContain('aria-label="Open admin navigation"');
+    expect(output).toContain('aria-label="管理画面のナビゲーションを開く"');
     expect(output).toContain("lg:hidden");
   });
 
@@ -102,7 +102,7 @@ describe("admin dashboard shell models", () => {
       cloudflareAccessDetected: true,
       cloudflareAccessEmail: "access@example.com",
     })).toEqual([
-      {label: "Built-in login", value: "owner@example.com"},
+      {label: "組み込みログイン", value: "owner@example.com"},
       {label: "Cloudflare Access", value: "access@example.com"},
     ]);
     expect(adminLogoutDestination("admin", true)).toBe(
@@ -147,20 +147,16 @@ describe("admin dashboard shell models", () => {
       "https://github.com/microfeed/microfeed",
     );
     expect(ADMIN_UPDATE_PROMPT).toBe(
-      "Run `npx @microfeed/cli manage` and follow every instruction it prints " +
-        "to update this microfeed site to the latest version. Continue until " +
-        "`status` verifies it.",
+      "`npx @microfeed/cli manage` を実行し、表示される指示にすべて従って、この microfeed サイトを最新版に更新してください。" +
+        "`status` で確認できるまで続けてください。",
     );
     expect(adminUpdatePrompt({
       deployedAt: "2026-08-03T20:00:00.000Z",
       productionWorkerName: "my-microfeed",
       protected: true,
     })).toBe(
-      "Run `npx @microfeed/cli manage` and follow every instruction it " +
-        "prints to update the existing Cloudflare Worker `my-microfeed` to " +
-        "the latest version.\n\n" +
-        "Do not initialize a new site or target another Worker. Continue " +
-        "until `status` verifies it.",
+      "`npx @microfeed/cli manage` を実行し、表示される指示にすべて従って、既存の Cloudflare Worker `my-microfeed` を最新版に更新してください。\n\n" +
+        "新しいサイトを初期化したり、別の Worker を対象にしたりしないでください。`status` で確認できるまで続けてください。",
     );
     expect(adminUpdatePrompt({
       deployedAt: "2026-08-03T20:00:00.000Z",
@@ -189,7 +185,7 @@ describe("admin dashboard shell models", () => {
 
     expect(dialog).toContain('import {MICROFEED_VERSION} from "@/shared/Version"');
     expect(dialog).toContain(
-      '<dt className="text-muted-foreground">Version</dt>',
+      '<dt className="text-muted-foreground">バージョン</dt>',
     );
     expect(dialog).toContain("<dd><code>{MICROFEED_VERSION}</code></dd>");
   });
@@ -205,11 +201,11 @@ describe("admin dashboard shell models", () => {
 
     expect(dialog).toContain("sm:grid-cols-3");
     expect(dialog).toContain("href={OUR_BRAND.documentationWebsite}");
-    expect(dialog).toContain(">Project website</span>");
+    expect(dialog).toContain(">プロジェクトサイト</span>");
     expect(dialog).toContain(">www.microfeed.org</span>");
-    expect(dialog).toContain(">Documentation</span>");
+    expect(dialog).toContain(">ドキュメント</span>");
     expect(dialog).toContain(">docs.microfeed.org</span>");
-    expect(dialog).toContain(">Github repo</span>");
+    expect(dialog).toContain(">GitHub リポジトリ</span>");
     expect(dialog).toContain(">github.com/microfeed</span>");
     expect(dialog).not.toContain(
       "Product links, deployment details, and the shortest safe update path.",

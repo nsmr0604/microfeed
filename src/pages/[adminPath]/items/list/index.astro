@@ -20,10 +20,10 @@ const publicBucketUrl = resolvePublicBucketUrl(
 
 <AdminShell
   activeNavItem={NAV_ITEMS.ALL_ITEMS}
-  documentTitle="All items | microfeed.org"
+  documentTitle="すべての項目 | microfeed.org"
   {feedContent}
   {onboardingResult}
-  pageTitle="All items"
+  pageTitle="すべての項目"
 >
   <AllItemsApp client:only="react" {itemsPerPage} {publicBucketUrl}>
     <AdminPageFallback slot="fallback" kind="list" />

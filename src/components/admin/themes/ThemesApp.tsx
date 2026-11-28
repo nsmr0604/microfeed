@@ -43,18 +43,18 @@ async function requestJson(url: string, init?: RequestInit): Promise<any> {
     headers: {"content-type": "application/json", ...init?.headers},
   });
   const body = await response.json().catch(() => ({})) as Record<string, any>;
-  if (!response.ok) throw new Error(body.error ?? "Theme operation failed.");
+  if (!response.ok) throw new Error(body.error ?? "テーマの操作に失敗しました。");
   return body;
 }
 
 function Status({theme, state}: {state: ThemeState; theme: ThemeVersionSummary}) {
   if (state.activeThemeId === theme.id) {
-    return <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs text-emerald-800">Active</span>;
+    return <span className="rounded-full bg-emerald-100 px-2 py-1 text-xs text-emerald-800">有効</span>;
   }
   if (state.previousThemeId === theme.id) {
-    return <span className="rounded-full bg-amber-100 px-2 py-1 text-xs text-amber-800">Previous</span>;
+    return <span className="rounded-full bg-amber-100 px-2 py-1 text-xs text-amber-800">以前のバージョン</span>;
   }
-  return <span className="rounded-full bg-muted px-2 py-1 text-xs">Inactive</span>;
+  return <span className="rounded-full bg-muted px-2 py-1 text-xs">無効</span>;
 }
 
 function InstalledAt({value}: {value: string}) {
@@ -65,7 +65,7 @@ function InstalledAt({value}: {value: string}) {
   const valid = !Number.isNaN(date.getTime());
   return (
     <p className="mt-1 text-xs text-muted-foreground">
-      Installed at{" "}
+      インストール日時: {" "}
       <time dateTime={valid ? date.toISOString() : value}>
         {valid
           ? new Intl.DateTimeFormat(undefined, {
@@ -83,7 +83,7 @@ function originThemeLabel(theme: ThemeVersionSummary): string {
   if (theme.originThemeName && theme.originThemeVersion) {
     return `${theme.originThemeName} · ${theme.originThemeVersion}`;
   }
-  return "Source version is no longer available";
+  return "元のバージョンは利用できなくなりました";
 }
 
 interface VersionCardProps {
@@ -128,10 +128,10 @@ function VersionCard({
       `--output ~/microfeed-themes/${theme.packageId}-${theme.version} --git`,
   );
   const updatePrompt = builtIn
-    ? `Update the ${theme.packageId} theme on ${siteUrl} to the latest Built-in version. Use ${MICROFEED_MANAGE_COMMAND}, connect the existing site if needed, install the update inactive, ask before activation, then verify the site afterward.`
-    : `Update the theme on ${siteUrl} to the latest version from ${theme.sourceUrl ?? theme.sourcePath}. Use ${MICROFEED_MANAGE_COMMAND}, connect the existing site if needed, install the update inactive, ask before activation, then verify the site afterward.`;
+    ? `${siteUrl} の ${theme.packageId} テーマを最新の組み込みバージョンに更新してください。${MICROFEED_MANAGE_COMMAND} を使用し、必要なら既存のサイトに接続し、更新版は非アクティブでインストールし、有効化する前に確認を求め、その後サイトを確認してください。`
+    : `${siteUrl} のテーマを ${theme.sourceUrl ?? theme.sourcePath} の最新バージョンに更新してください。${MICROFEED_MANAGE_COMMAND} を使用し、必要なら既存のサイトに接続し、更新版は非アクティブでインストールし、有効化する前に確認を求め、その後サイトを確認してください。`;
   const exportPrompt =
-    `Export the exact installed theme ${theme.packageId}@${theme.version} (ID ${theme.id}) from ${siteUrl} into a standalone local theme repository for continued development. Use ${MICROFEED_MANAGE_COMMAND}, connect the existing site if needed, verify the export, and stop before committing or publishing anything.`;
+    `${siteUrl} からインストール済みのテーマ ${theme.packageId}@${theme.version}（ID ${theme.id}）を、開発を続けられる独立したローカルのテーマリポジトリに正確にエクスポートしてください。${MICROFEED_MANAGE_COMMAND} を使用し、必要なら既存のサイトに接続し、エクスポート結果を確認し、コミットや公開の前に停止してください。`;
   return (
     <article className="rounded-xl border p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -140,17 +140,17 @@ function VersionCard({
             <h3 className="font-medium">{theme.name}</h3>
             {builtIn && (
               <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">
-                Built-in
+                組み込み
               </span>
             )}
             {currentVersion === theme.version && (
               <span className="rounded-full bg-violet-100 px-2 py-1 text-xs text-violet-800">
-                Current release
+                現在のリリース
               </span>
             )}
             {builtIn && theme.manifest.previewFixture && (
               <span className="rounded-full bg-cyan-100 px-2 py-1 text-xs text-cyan-800">
-                Demo content
+                デモコンテンツ
               </span>
             )}
             <Status state={state} theme={theme} />
@@ -162,14 +162,14 @@ function VersionCard({
         </div>
         <div className="flex flex-wrap gap-2">
           <Button disabled={busy} onClick={() => onCreateVersion(theme.id)} variant="outline">
-            Create new version
+            新しいバージョンを作成
           </Button>
-          <Button onClick={() => onPreview(theme)} variant="outline">Preview</Button>
+          <Button onClick={() => onPreview(theme)} variant="outline">プレビュー</Button>
           <Button
             disabled={busy || state.activeThemeId === theme.id}
             onClick={() => onActivate(theme)}
           >
-            Activate
+            有効化
           </Button>
           {!builtIn && (
             <Button
@@ -177,7 +177,7 @@ function VersionCard({
               onClick={() => onDelete(theme)}
               variant="destructive"
             >
-              Delete
+              削除
             </Button>
           )}
         </div>
@@ -191,44 +191,43 @@ function VersionCard({
 
       {builtIn && (
         <p className="mt-3 rounded-lg bg-muted/60 p-3 text-xs leading-5 text-muted-foreground">
-          This Built-in theme is maintained by the current microfeed release and
-          synchronized during deployment. Create a Custom version to change it.
+          この組み込みテーマは現在の microfeed リリースによって管理され、デプロイ時に同期されます。変更するにはカスタムバージョンを作成してください。
         </p>
       )}
 
       <details className="mt-3 border-t pt-3 text-xs">
-        <summary className="cursor-pointer font-medium text-muted-foreground">Details</summary>
+        <summary className="cursor-pointer font-medium text-muted-foreground">詳細</summary>
         <dl className="mt-3 grid gap-1 text-muted-foreground md:grid-cols-2">
-          <div><dt className="inline font-medium text-foreground">Author: </dt><dd className="inline">{theme.manifest.author}</dd></div>
-          <div><dt className="inline font-medium text-foreground">License: </dt><dd className="inline">{theme.manifest.license}</dd></div>
-          <div><dt className="inline font-medium text-foreground">Compatibility: </dt><dd className="inline">{theme.manifest.microfeed}</dd></div>
-          <div><dt className="inline font-medium text-foreground">Assets: </dt><dd className="inline">{theme.assetCount}</dd></div>
-          <div><dt className="inline font-medium text-foreground">Demo content: </dt><dd className="inline">{theme.manifest.previewFixture ? "Included" : "Not provided"}</dd></div>
-          <div><dt className="inline font-medium text-foreground">Source: </dt><dd className="inline break-all">{theme.sourceUrl ?? theme.sourcePath ?? theme.sourceKind}</dd></div>
-          <div><dt className="inline font-medium text-foreground">Commit: </dt><dd className="inline break-all">{theme.sourceCommit ?? "—"}</dd></div>
-          <div><dt className="inline font-medium text-foreground">Origin theme: </dt><dd className="inline">{originThemeLabel(theme)}</dd></div>
-          <div className="md:col-span-2"><dt className="inline font-medium text-foreground">Checksum: </dt><dd className="inline break-all">{theme.checksumSha256}</dd></div>
+          <div><dt className="inline font-medium text-foreground">作者: </dt><dd className="inline">{theme.manifest.author}</dd></div>
+          <div><dt className="inline font-medium text-foreground">ライセンス: </dt><dd className="inline">{theme.manifest.license}</dd></div>
+          <div><dt className="inline font-medium text-foreground">互換性: </dt><dd className="inline">{theme.manifest.microfeed}</dd></div>
+          <div><dt className="inline font-medium text-foreground">アセット: </dt><dd className="inline">{theme.assetCount}</dd></div>
+          <div><dt className="inline font-medium text-foreground">デモコンテンツ: </dt><dd className="inline">{theme.manifest.previewFixture ? "あり" : "なし"}</dd></div>
+          <div><dt className="inline font-medium text-foreground">ソース: </dt><dd className="inline break-all">{theme.sourceUrl ?? theme.sourcePath ?? theme.sourceKind}</dd></div>
+          <div><dt className="inline font-medium text-foreground">コミット: </dt><dd className="inline break-all">{theme.sourceCommit ?? "—"}</dd></div>
+          <div><dt className="inline font-medium text-foreground">元のテーマ: </dt><dd className="inline">{originThemeLabel(theme)}</dd></div>
+          <div className="md:col-span-2"><dt className="inline font-medium text-foreground">チェックサム: </dt><dd className="inline break-all">{theme.checksumSha256}</dd></div>
         </dl>
         <div className="mt-4 grid gap-3">
           {canUpdate && (
             <div className="rounded-lg border bg-muted/50 p-3">
               <p className="mb-2 text-muted-foreground">
-                <strong className="text-foreground">Update with an AI coding agent:</strong>{" "}
+                <strong className="text-foreground">AI コーディングエージェントで更新:</strong>{" "}
                 {builtIn
-                  ? "Install the current Built-in release as an inactive version. Preview it before activating."
-                  : "Check its original source and install a newer SemVer as another inactive version."}
+                  ? "現在の組み込みリリースを非アクティブなバージョンとしてインストールします。有効化する前にプレビューしてください。"
+                  : "元のソースを確認し、より新しい SemVer を別の非アクティブなバージョンとしてインストールします。"}
               </p>
               <div className="flex items-center gap-2 rounded-lg bg-muted p-2">
                 <p className="min-w-0 flex-1 font-mono text-xs leading-5">{updatePrompt}</p>
-                <Button aria-label="Copy update prompt" onClick={() => copy(updatePrompt)} size="icon-sm" variant="ghost">
+                <Button aria-label="更新プロンプトをコピー" onClick={() => copy(updatePrompt)} size="icon-sm" variant="ghost">
                   <CopyIcon />
                 </Button>
               </div>
               <details className="mt-2">
-                <summary className="cursor-pointer text-muted-foreground">Manual CLI command</summary>
+                <summary className="cursor-pointer text-muted-foreground">手動の CLI コマンド</summary>
                 <div className="mt-2 flex items-center gap-2 rounded-lg bg-muted p-2">
                   <code className="min-w-0 flex-1 overflow-x-auto">{updateCommand}</code>
-                  <Button aria-label="Copy update command" onClick={() => copy(updateCommand)} size="icon-sm" variant="ghost">
+                  <Button aria-label="更新コマンドをコピー" onClick={() => copy(updateCommand)} size="icon-sm" variant="ghost">
                     <CopyIcon />
                   </Button>
                 </div>
@@ -237,22 +236,20 @@ function VersionCard({
           )}
           <div className="rounded-lg border bg-muted/50 p-3">
             <p className="mb-2 text-muted-foreground">
-              <strong className="text-foreground">Export with an AI coding agent:</strong>{" "}
-              Write the installed package and inherited assets to a standalone
-              directory for backup or continued development. Exporting does not
-              change the live site.
+              <strong className="text-foreground">AI コーディングエージェントでエクスポート:</strong>{" "}
+              インストール済みのパッケージと継承されたアセットを、バックアップや開発継続のため独立したディレクトリに書き出します。エクスポートしても公開サイトは変更されません。
             </p>
             <div className="flex items-center gap-2 rounded-lg bg-muted p-2">
               <p className="min-w-0 flex-1 font-mono text-xs leading-5">{exportPrompt}</p>
-              <Button aria-label="Copy export prompt" onClick={() => copy(exportPrompt)} size="icon-sm" variant="ghost">
+              <Button aria-label="エクスポートプロンプトをコピー" onClick={() => copy(exportPrompt)} size="icon-sm" variant="ghost">
                 <CopyIcon />
               </Button>
             </div>
             <details className="mt-2">
-              <summary className="cursor-pointer text-muted-foreground">Manual CLI command</summary>
+              <summary className="cursor-pointer text-muted-foreground">手動の CLI コマンド</summary>
               <div className="mt-2 flex items-center gap-2 rounded-lg bg-muted p-2">
                 <code className="min-w-0 flex-1 overflow-x-auto">{exportCommand}</code>
-                <Button aria-label="Copy export command" onClick={() => copy(exportCommand)} size="icon-sm" variant="ghost">
+                <Button aria-label="エクスポートコマンドをコピー" onClick={() => copy(exportCommand)} size="icon-sm" variant="ghost">
                   <CopyIcon />
                 </Button>
               </div>
@@ -312,7 +309,7 @@ export default function ThemesApp({
         setListing(next);
       } catch (error) {
         if (!controller.signal.aborted) {
-          showToast(error instanceof Error ? error.message : "Could not load themes.", "error");
+          showToast(error instanceof Error ? error.message : "テーマを読み込めませんでした。", "error");
         }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
@@ -329,7 +326,7 @@ export default function ThemesApp({
     try {
       await operation();
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Theme operation failed.", "error");
+      showToast(error instanceof Error ? error.message : "テーマの操作に失敗しました。", "error");
       setBusy(false);
     }
   };
@@ -342,11 +339,11 @@ export default function ThemesApp({
   });
   const activate = (theme: ThemeVersionSummary) => {
     const details = [
-      `Activate ${theme.packageId}@${theme.version}?`,
-      `Origin: ${theme.sourceUrl ?? theme.sourceKind}`,
-      theme.originThemeId ? `Origin theme: ${originThemeLabel(theme)}` : null,
-      theme.sourceCommit ? `Commit: ${theme.sourceCommit}` : null,
-      `Checksum: ${theme.checksumSha256}`,
+      `${theme.packageId}@${theme.version} を有効化しますか？`,
+      `ソース: ${theme.sourceUrl ?? theme.sourceKind}`,
+      theme.originThemeId ? `元のテーマ: ${originThemeLabel(theme)}` : null,
+      theme.sourceCommit ? `コミット: ${theme.sourceCommit}` : null,
+      `チェックサム: ${theme.checksumSha256}`,
     ].filter(Boolean).join("\n");
     if (!window.confirm(details)) return;
     run(async () => {
@@ -358,7 +355,7 @@ export default function ThemesApp({
     });
   };
   const deleteTheme = (theme: ThemeVersionSummary) => {
-    if (!window.confirm(`Delete theme ${theme.id}?\n\n${theme.packageId}@${theme.version}`)) return;
+    if (!window.confirm(`テーマ ${theme.id} を削除しますか？\n\n${theme.packageId}@${theme.version}`)) return;
     run(async () => {
       await requestJson(ADMIN_URLS.ajaxTheme(theme.id), {method: "DELETE"});
       window.location.reload();
@@ -366,7 +363,7 @@ export default function ThemesApp({
   };
   const copy = async (value: string) => {
     await navigator.clipboard.writeText(value);
-    showToast("Copied to clipboard.", "success");
+    showToast("クリップボードにコピーしました。", "success");
   };
   const previewTheme = (theme: ThemeVersionSummary) => setPreview({
     description: theme.manifest.description,
@@ -412,26 +409,23 @@ export default function ThemesApp({
   return (
     <div className="grid gap-5">
       <p className="rounded-xl border bg-muted/30 p-4 text-sm text-muted-foreground">
-        For theme updates and exports, copy a prompt below into a local AI
-        coding agent that can run shell commands, such as Codex or Claude Code.
-        Manual CLI commands remain available in each theme&apos;s details.
+        テーマの更新とエクスポートには、以下のプロンプトを Codex や Claude Code など、シェルコマンドを実行できるローカルの AI コーディングエージェントにコピーしてください。手動の CLI コマンドは各テーマの詳細から引き続き利用できます。
       </p>
       <section className="rounded-[14px] border bg-card p-5 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold">Themes</h2>
+            <h2 className="text-lg font-semibold">テーマ</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Preview a managed Built-in design or create and install immutable
-              Custom versions.
+              管理されている組み込みデザインをプレビューするか、不変のカスタムバージョンを作成してインストールできます。
             </p>
           </div>
           <Button onClick={() => setInstallHelpOpen(true)} variant="outline">
             <CircleHelpIcon aria-hidden="true" />
-            How to install a theme
+            テーマのインストール方法
           </Button>
         </div>
 
-        <div aria-label="Theme type" className="mt-5 flex gap-2 border-b" role="tablist">
+        <div aria-label="テーマの種類" className="mt-5 flex gap-2 border-b" role="tablist">
           <Button
             aria-controls="built-in-theme-panel"
             aria-selected={tab === "built-in"}
@@ -443,8 +437,8 @@ export default function ThemesApp({
             tabIndex={tab === "built-in" ? 0 : -1}
             variant={tab === "built-in" ? "default" : "ghost"}
           >
-            Built-in themes ({listing.counts.builtInThemes} {listing.counts.builtInThemes === 1 ? "theme" : "themes"} ·{" "}
-            {listing.counts.builtInVersions} {listing.counts.builtInVersions === 1 ? "version" : "versions"})
+            組み込みテーマ（{listing.counts.builtInThemes} 件 ·{" "}
+            {listing.counts.builtInVersions} バージョン）
           </Button>
           <Button
             aria-controls="custom-theme-panel"
@@ -457,22 +451,20 @@ export default function ThemesApp({
             tabIndex={tab === "custom" ? 0 : -1}
             variant={tab === "custom" ? "default" : "ghost"}
           >
-            Custom themes ({listing.counts.customVersions} {listing.counts.customVersions === 1 ? "version" : "versions"})
+            カスタムテーマ（{listing.counts.customVersions} バージョン）
           </Button>
         </div>
 
         {tab === "built-in" && (
           <div aria-labelledby="built-in-theme-tab" className="mt-5 grid gap-3" id="built-in-theme-panel" role="tabpanel">
             <p className="text-sm text-muted-foreground">
-              Built-in themes are synchronized from the current microfeed release.
-              Updates are installed inactive and never change the public site
-              until you activate them.
+              組み込みテーマは現在の microfeed リリースから同期されます。更新は非アクティブな状態でインストールされ、有効化するまで公開サイトは変更されません。
             </p>
             {listing.builtInGroups.length === 0 && (
               <div className="rounded-xl border border-dashed p-10 text-center">
-                <h3 className="font-medium">No Built-in themes installed</h3>
+                <h3 className="font-medium">組み込みテーマがインストールされていません</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Run a deployment to synchronize the Built-in catalog.
+                  デプロイを実行すると組み込みカタログが同期されます。
                 </p>
               </div>
             )}
@@ -484,7 +476,7 @@ export default function ThemesApp({
                   {history.length > 0 && (
                     <details className="mt-4 border-t pt-3">
                       <summary className="cursor-pointer text-sm font-medium text-muted-foreground">
-                        Version history ({history.length})
+                        バージョン履歴（{history.length}）
                       </summary>
                       <div className="mt-3 grid gap-3">
                         {history.map((theme) => (
@@ -504,9 +496,9 @@ export default function ThemesApp({
             {listing.drafts.length > 0 && (
               <section className="rounded-xl border p-4">
                 <div>
-                  <h3 className="font-semibold">Version drafts</h3>
+                  <h3 className="font-semibold">バージョン下書き</h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {listing.drafts.length} of {listing.limits.drafts} draft slots used.
+                    下書きスロット {listing.drafts.length} / {listing.limits.drafts} を使用中です。
                   </p>
                 </div>
                 <div className="mt-4 grid gap-3">
@@ -516,7 +508,7 @@ export default function ThemesApp({
                         <div className="font-medium">{draft.name}</div>
                         <code className="text-xs text-muted-foreground">{draft.packageId}@{draft.version}</code>
                       </div>
-                      <Button render={<a href={ADMIN_URLS.themeDraft(draft.id)} />} variant="outline">Edit draft</Button>
+                      <Button render={<a href={ADMIN_URLS.themeDraft(draft.id)} />} variant="outline">下書きを編集</Button>
                     </div>
                   ))}
                 </div>
@@ -525,59 +517,59 @@ export default function ThemesApp({
 
             <section>
               <div>
-                <h3 className="font-semibold">Installed Custom versions</h3>
+                <h3 className="font-semibold">インストール済みのカスタムバージョン</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  {listing.counts.customVersions} of {listing.limits.customInstalled}{" "}
-                  Custom theme versions used. Built-in themes do not use this quota.
+                  カスタムテーマのバージョンを {listing.counts.customVersions} / {listing.limits.customInstalled}{" "}
+                  使用しています。組み込みテーマはこの上限に含まれません。
                 </p>
               </div>
               <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_14rem]">
                 <label className="relative">
-                  <span className="sr-only">Search Custom themes</span>
+                  <span className="sr-only">カスタムテーマを検索</span>
                   <SearchIcon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     className="pl-9"
                     maxLength={100}
                     onChange={(event) => {setQuery(event.target.value); setPage(1);}}
-                    placeholder="Search name, package, version, author, or source"
+                    placeholder="名前、パッケージ、バージョン、作者、ソースで検索"
                     type="search"
                     value={query}
                   />
                 </label>
                 <label>
-                  <span className="sr-only">Sort Custom themes</span>
+                  <span className="sr-only">カスタムテーマの並び順</span>
                   <select
                     className="h-10 w-full cursor-pointer rounded-[10px] border border-input bg-background px-3 text-sm"
                     onChange={(event) => {setSort(event.target.value as ThemeListSort); setPage(1);}}
                     value={sort}
                   >
-                    <option value="status">Status</option>
-                    <option value="installed-desc">Newest installed</option>
-                    <option value="installed-asc">Oldest installed</option>
-                    <option value="name-asc">Name A–Z</option>
-                    <option value="name-desc">Name Z–A</option>
+                    <option value="status">ステータス</option>
+                    <option value="installed-desc">インストールが新しい順</option>
+                    <option value="installed-asc">インストールが古い順</option>
+                    <option value="name-asc">名前（A–Z）</option>
+                    <option value="name-desc">名前（Z–A）</option>
                   </select>
                 </label>
               </div>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-                <p>{loading ? "Updating…" : `${listing.pagination.total} result${listing.pagination.total === 1 ? "" : "s"}`}</p>
-                {listing.pagination.totalPages > 0 && <p>Page {listing.pagination.page} of {listing.pagination.totalPages}</p>}
+                <p>{loading ? "更新中…" : `${listing.pagination.total} 件`}</p>
+                {listing.pagination.totalPages > 0 && <p>{listing.pagination.page} / {listing.pagination.totalPages} ページ</p>}
               </div>
               <div className="mt-4 grid gap-3">
                 {listing.customThemes.length === 0 && (
                   <div className="rounded-xl border border-dashed p-10 text-center">
-                    <h3 className="font-medium">No Custom themes found</h3>
+                    <h3 className="font-medium">カスタムテーマが見つかりません</h3>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      Create a version from a Built-in theme or install a trusted theme package.
+                      組み込みテーマからバージョンを作成するか、信頼できるテーマパッケージをインストールしてください。
                     </p>
                   </div>
                 )}
                 {listing.customThemes.map((theme) => <VersionCard {...cardProps} key={theme.id} theme={theme} />)}
               </div>
               {listing.pagination.totalPages > 1 && (
-                <nav aria-label="Custom theme pages" className="mt-5 flex justify-between gap-3">
-                  <Button disabled={loading || listing.pagination.page <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))} variant="outline">Previous</Button>
-                  <Button disabled={loading || listing.pagination.page >= listing.pagination.totalPages} onClick={() => setPage((value) => value + 1)} variant="outline">Next</Button>
+                <nav aria-label="カスタムテーマのページ" className="mt-5 flex justify-between gap-3">
+                  <Button disabled={loading || listing.pagination.page <= 1} onClick={() => setPage((value) => Math.max(1, value - 1))} variant="outline">前へ</Button>
+                  <Button disabled={loading || listing.pagination.page >= listing.pagination.totalPages} onClick={() => setPage((value) => value + 1)} variant="outline">次へ</Button>
                 </nav>
               )}
             </section>

@@ -69,24 +69,24 @@ describe("Site File editor", () => {
     expect(createOutput).toContain(
       "xl:grid-cols-[minmax(0,1fr)_22rem]",
     );
-    expect(createOutput).toContain('placeholder="e.g., security.txt"');
+    expect(createOutput).toContain('placeholder="例: security.txt"');
     expect(createOutput).toContain(
-      "One top-level path only. Slashes are removed automatically.",
+      "トップレベルのパスのみ指定できます。スラッシュは自動的に削除されます。",
     );
-    expect(createOutput).toContain(">Draft</option>");
-    expect(createOutput).toContain(">Published</option>");
-    expect(createOutput).toContain("Create File</button>");
+    expect(createOutput).toContain(">下書き</option>");
+    expect(createOutput).toContain(">公開済み</option>");
+    expect(createOutput).toContain("ファイルを作成</button>");
     expect(createOutput).not.toContain("Serve this file publicly");
     expect(createOutput).not.toContain(">Publish</button>");
     expect(editOutput).toContain(">/security.txt</p>");
-    expect(editOutput).toContain("Save File</button>");
-    expect(defaultFileOutput).toContain(">Default file</h2>");
-    expect(defaultFileOutput).toContain("microfeed&#x27;s built-in");
-    expect(defaultFileOutput).toContain("current visibility stays the same");
-    expect(defaultFileOutput).toContain("Restore default file</button>");
+    expect(editOutput).toContain("ファイルを保存</button>");
+    expect(defaultFileOutput).toContain(">既定のファイル</h2>");
+    expect(defaultFileOutput).toContain("microfeed の組み込み");
+    expect(defaultFileOutput).toContain("現在の公開状態は維持されます");
+    expect(defaultFileOutput).toContain("既定のファイルに復元</button>");
     expect(defaultFileOutput).not.toContain("Restore generated");
-    expect(defaultFileOutput.indexOf("Save File</button>"))
-      .toBeLessThan(defaultFileOutput.indexOf(">Default file</h2>"));
+    expect(defaultFileOutput.indexOf("ファイルを保存</button>"))
+      .toBeLessThan(defaultFileOutput.indexOf(">既定のファイル</h2>"));
     expect(defaultFileOutput).toContain(
       'class="mt-2 rounded-[14px] border bg-card p-5 shadow-xs"',
     );
@@ -101,11 +101,11 @@ describe("Site File editor", () => {
     expect(output).toContain('href="/json/"');
     expect(output).toContain('rel="noopener noreferrer"');
     expect(output).toContain('target="_blank"');
-    expect(output).toContain("up to 100 newest Published items");
+    expect(output).toContain("最新の公開済みアイテムが最大100件含まれます");
     expect(output).toContain(
-      "up to 100 most recently updated Published Pages",
+      "最近更新された公開済みページが最大100件含まれます",
     );
-    expect(output).toContain("the special 404 Page is excluded");
+    expect(output).toContain("特別な 404 ページは除外されます");
     expect(output).toContain("_loop.index");
     expect(output).toContain("_loop.first");
     expect(output).toContain("_loop.last");
@@ -143,9 +143,9 @@ describe("Site File editor", () => {
     );
 
     expect(output).toContain("bg-emerald-500/12");
-    expect(output).toContain(">Published</span>");
+    expect(output).toContain(">公開済み</span>");
     expect(output).toContain("bg-muted text-muted-foreground");
-    expect(output).toContain(">Draft</span>");
+    expect(output).toContain(">下書き</span>");
     expect(output).not.toContain(">Generated</span>");
     expect(output).not.toContain(">Override</span>");
     expect(output).not.toContain(">Enabled</span>");

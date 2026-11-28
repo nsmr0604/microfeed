@@ -87,19 +87,19 @@ describe("tag dashboard editing", () => {
   it("opens Add and Edit in the same modal, discards cancelled drafts, and saves by immutable ID", async () => {
     vi.mocked(tagRequest).mockResolvedValue({items: [tag]});
     let tree = await mount();
-    expect(find(tree, element => element.type === "table").props["aria-label"]).toBe("Tags");
+    expect(find(tree, element => element.type === "table").props["aria-label"]).toBe("タグ");
     expect(dialog(tree).props.open).toBe(false);
     find(tree, element => element.type === Button && !element.props["aria-label"] && element.props.onClick && !element.props.type)
       .props.onClick({currentTarget: trigger});
     tree = render();
-    expect(dialog(tree).props).toMatchObject({open: true, title: "Add tag", finalFocus: {current: trigger}});
+    expect(dialog(tree).props).toMatchObject({open: true, title: "タグを追加", finalFocus: {current: trigger}});
     field(tree, "tag-name").props.onChange({target: {value: "Unsaved"}});
-    find(tree, element => element.type === Button && element.props.children === "Cancel").props.onClick();
+    find(tree, element => element.type === Button && element.props.children === "キャンセル").props.onClick();
     tree = render();
     expect(dialog(tree).props.open).toBe(false);
-    find(tree, element => element.props["aria-label"] === "Edit News").props.onClick({currentTarget: trigger});
+    find(tree, element => element.props["aria-label"] === "News を編集").props.onClick({currentTarget: trigger});
     tree = render();
-    expect(dialog(tree).props).toMatchObject({open: true, title: "Edit tag"});
+    expect(dialog(tree).props).toMatchObject({open: true, title: "タグを編集"});
     expect(field(tree, "tag-name").props.value).toBe("News");
     expect(field(tree, "tag-description").props.value).toBe("Site updates");
     field(tree, "tag-name").props.onChange({target: {value: "Renamed"}});
@@ -151,13 +151,13 @@ describe("tag dashboard editing", () => {
   it("offers retry on load failure without claiming tags are empty, then appends pagination", async () => {
     vi.mocked(tagRequest).mockRejectedValueOnce(new Error("Could not load tags."));
     let tree = await mount();
-    expect(findOptional(tree, element => element.type === "h2" && element.props.children === "No tags yet")).toBeUndefined();
+    expect(findOptional(tree, element => element.type === "h2" && element.props.children === "タグはまだありません")).toBeUndefined();
     vi.mocked(tagRequest).mockResolvedValueOnce({items: [tag], next_cursor: "next/50"});
     find(tree, element => element.type === AdminCollectionError).props.retry();
     await Promise.resolve();
     tree = render();
     vi.mocked(tagRequest).mockResolvedValueOnce({items: [{...tag, id: "second", name: "Second"}]});
-    find(tree, element => element.type === Button && element.props.children === "More tags").props.onClick();
+    find(tree, element => element.type === Button && element.props.children === "さらに表示").props.onClick();
     await Promise.resolve();
     tree = render();
     expect(tagRequest).toHaveBeenLastCalledWith("/admin/ajax/tags/?limit=50&next_cursor=next%2F50");

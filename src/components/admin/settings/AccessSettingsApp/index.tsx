@@ -42,12 +42,12 @@ export default class AccessSettingsApp extends React.Component<any, any> {
     const {currentType, access} = this.state;
     const {submitting} = this.props;
     return (<SettingsBase
-      title="Access control"
+      title="アクセス制御"
       currentType={currentType}
     >
       <AdminRadioGroup
         alignment="start"
-        ariaLabel="Access policy"
+        ariaLabel="アクセスポリシー"
         disabled={submitting}
         name="access-policy"
         value={access.currentPolicy}

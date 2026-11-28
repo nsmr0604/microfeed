@@ -36,23 +36,22 @@ export function MediaStorageSetupInstructions({
 
   return (
     <div className="rounded-lg border bg-muted/40 p-3">
-      <div className="font-medium">Enable file uploads</div>
+      <div className="font-medium">ファイルアップロードを有効にする</div>
       <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
         {dashboardUrl && (
           <li>
             {state === "pending"
-              ? "Activate R2 in Cloudflare and complete billing setup if Cloudflare requests it."
-              : "Make sure R2 is active for the Cloudflare account."}
+              ? "Cloudflare で R2 を有効化し、Cloudflare から求められた場合は請求情報の設定を完了してください。"
+              : "Cloudflare アカウントで R2 が有効になっていることを確認してください。"}
           </li>
         )}
         <li>
-          From any folder, run{" "}
+          任意のフォルダーで次のコマンドを実行します: {" "}
           <code className="rounded bg-background px-1.5 py-0.5 text-xs text-foreground ring-1 ring-foreground/10">
             {command}
           </code>
-          .
         </li>
-        <li>Reload this page after deployment finishes.</li>
+        <li>デプロイ完了後にこのページを再読み込みしてください。</li>
       </ol>
     </div>
   );
@@ -71,10 +70,9 @@ export default function MediaStorageUnavailableDialog({
           <div className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
             <CloudUploadIcon aria-hidden="true" className="size-5" />
           </div>
-          <DialogTitle>File uploads require R2</DialogTitle>
+          <DialogTitle>ファイルアップロードには R2 が必要です</DialogTitle>
           <DialogDescription>
-            This microfeed is running without R2 media storage, so direct file
-            uploads are disabled. You can keep publishing with external URLs.
+            この microfeed は R2 メディアストレージなしで稼働しているため、直接のファイルアップロードは無効になっています。外部 URL を使用すると公開を続けられます。
           </DialogDescription>
         </DialogHeader>
         <MediaStorageSetupInstructions
@@ -83,7 +81,7 @@ export default function MediaStorageUnavailableDialog({
         />
         <DialogFooter>
           <DialogClose render={<Button variant="outline" />}>
-            Close
+            閉じる
           </DialogClose>
           {dashboardUrl && (
             <a
@@ -92,7 +90,7 @@ export default function MediaStorageUnavailableDialog({
               rel="noopener noreferrer"
               target="_blank"
             >
-              Open Cloudflare R2
+              Cloudflare R2 を開く
             </a>
           )}
         </DialogFooter>

@@ -20,7 +20,7 @@ interface AdminImagePreviewDialogProps {
 }
 
 export default function AdminImagePreviewDialog({
-  alt = "Uploaded image",
+  alt = "アップロードされた画像",
   imageUrl,
   onOpenChange,
   open,
@@ -31,9 +31,9 @@ export default function AdminImagePreviewDialog({
         className="inset-0 top-0 left-0 flex h-dvh w-dvw max-w-none translate-x-0 translate-y-0 items-center justify-center rounded-none border-0 bg-black/80 p-6 text-white ring-0 sm:max-w-none"
         showCloseButton={false}
       >
-        <DialogTitle className="sr-only">Image preview</DialogTitle>
+        <DialogTitle className="sr-only">画像プレビュー</DialogTitle>
         <DialogDescription className="sr-only">
-          Full-screen preview of the uploaded image.
+          アップロードされた画像を全画面でプレビューします。
         </DialogDescription>
         <div className="absolute top-4 right-4 z-10 flex gap-2">
           <a
@@ -43,7 +43,7 @@ export default function AdminImagePreviewDialog({
             target="_blank"
           >
             <ExternalLinkIcon aria-hidden="true" />
-            Open
+            開く
           </a>
           <DialogClose
             render={(
@@ -55,7 +55,7 @@ export default function AdminImagePreviewDialog({
             )}
           >
             <XIcon aria-hidden="true" />
-            Close
+            閉じる
           </DialogClose>
         </div>
         <img

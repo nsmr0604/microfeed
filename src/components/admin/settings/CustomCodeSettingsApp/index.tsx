@@ -32,7 +32,7 @@ export default class CustomCodeSettingsApp extends React.Component<any, any> {
     const {submitting, submitForType} = this.props;
     const {currentType} = this.state;
     return (<SettingsBase
-      title="Website appearance & code"
+      title="ウェブサイトの外観とコード"
       submitting={submitting}
       submitForType={submitForType}
       currentType={currentType}
@@ -41,20 +41,20 @@ export default class CustomCodeSettingsApp extends React.Component<any, any> {
         <div>
           <NavBlock
             url={ADMIN_URLS.codeEditorSettings()}
-            text="Edit shared HTML code across web pages"
+            text="ウェブページ全体で共有する HTML コードを編集"
           />
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Add code inside <code>&lt;head&gt;</code> and at the top or bottom of <code>&lt;body&gt;</code> across public web pages. Use it for tracking snippets such as Google Analytics and Meta Pixel, or for your own JavaScript and CSS.
+            公開ウェブページの <code>&lt;head&gt;</code> 内や <code>&lt;body&gt;</code> の先頭・末尾にコードを追加します。Google Analytics や Meta Pixel などのトラッキングスニペット、または独自の JavaScript や CSS に使用できます。
           </p>
         </div>
 
         <div>
           <NavBlock
             url={ADMIN_URLS.themesSettings()}
-            text="Manage versioned themes"
+            text="バージョン管理されたテーマを管理"
           />
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Install, edit, preview, activate, and roll back different versions of themes.
+            テーマのさまざまなバージョンをインストール、編集、プレビュー、有効化、ロールバックできます。
           </p>
         </div>
       </div>

@@ -13,17 +13,17 @@ interface Props extends AutosaveState {
 }
 
 const STATUS_TEXT: Record<Exclude<AutosavePhase, "idle">, string> = {
-  error: "Couldn’t save. Your changes are still on this page.",
-  pending: "Unsaved changes",
-  saved: "All changes saved",
-  saving: "Saving…",
+  error: "保存できませんでした。変更内容はこのページに残っています。",
+  pending: "未保存の変更があります",
+  saved: "すべての変更を保存しました",
+  saving: "保存中…",
 };
 
 export default function AdminSaveAction({
-  buttonLabel = "Save now",
+  buttonLabel = "今すぐ保存",
   children,
   dirty,
-  idleMessage = "Changes save automatically after five seconds.",
+  idleMessage = "変更は 5 秒後に自動的に保存されます。",
   phase,
 }: Props) {
   const message = phase === "idle" ? idleMessage : STATUS_TEXT[phase];
@@ -46,7 +46,7 @@ export default function AdminSaveAction({
         size="lg"
         type="submit"
       >
-        {failed ? "Retry save" : buttonLabel}
+        {failed ? "保存を再試行" : buttonLabel}
       </Button>
       {children && <div className="mt-4 border-t pt-4">{children}</div>}
     </div>

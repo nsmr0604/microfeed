@@ -116,14 +116,14 @@ export default class SettingsApp extends React.Component<Props, any> {
         },
         submitForType: null,
         submitStatus: null,
-      }), () => showToast('Updated!', 'success'));
+      }), () => showToast('更新しました！', 'success'));
       return true;
     } catch (error: any) {
       this.setState({submitStatus: null, submitForType: null}, () => {
         if (!error.response) {
-          showToast('Network error. Please refresh the page and try again.', 'error');
+          showToast('ネットワークエラーです。ページを更新して、もう一度お試しください。', 'error');
         } else {
-          showToast('Failed. Please try again.', 'error');
+          showToast('失敗しました。もう一度お試しください。', 'error');
         }
       });
       return false;

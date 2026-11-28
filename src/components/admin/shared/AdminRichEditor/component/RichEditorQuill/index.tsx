@@ -458,10 +458,10 @@ export default class RichEditorQuill extends React.Component<any, any> {
     };
     const errors = {
       ...(!isValidMediaDimension(mediaSettings.width, "width") && {
-        width: "Enter a valid CSS width, such as 100%, 640px, or auto.",
+        width: "100%、640px、auto などの有効な CSS 幅を入力してください。",
       }),
       ...(!isValidMediaDimension(mediaSettings.height, "height") && {
-        height: "Enter a valid CSS height, such as auto or 360px.",
+        height: "auto や 360px などの有効な CSS 高さを入力してください。",
       }),
     };
     if (Object.keys(errors).length > 0) {

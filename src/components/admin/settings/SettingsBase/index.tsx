@@ -28,7 +28,7 @@ export default class SettingsBase extends React.Component<any, any> {
           <Button
             disabled={submittingForThis || submitting}
             onClick={onSubmit}
-          >{submittingForThis ? 'Updating...' : 'Update'}</Button>
+          >{submittingForThis ? '更新中...' : '更新'}</Button>
         </CardAction>}
       </CardHeader>
       <CardContent className="p-5">

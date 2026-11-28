@@ -14,14 +14,14 @@ export default function AdminHtmlEditor({onChange, value = ""}: Props) {
 
   return (
     <AdminCodeEditor
-      ariaLabel="HTML source"
+      ariaLabel="HTML ソース"
       code={value}
       fontSize={14.4}
       language="html"
       maxHeight="32rem"
       minHeight="16rem"
       onChange={onCodeChange}
-      placeholder="Enter HTML source"
+      placeholder="HTML ソースを入力してください"
     />
   );
 }

@@ -30,6 +30,12 @@ interface Props {
 
 type ViewName = "headers" | "payload" | "schema";
 
+const VIEW_LABELS: Record<ViewName, string> = {
+  headers: "ヘッダー",
+  payload: "ペイロード",
+  schema: "スキーマ",
+};
+
 function ajax(path: string): string {
   const [pathname, query] = path.split("?", 2);
   const base = adminUrl(
@@ -45,7 +51,7 @@ async function requestJson(path: string, init?: RequestInit): Promise<any> {
     headers: {"content-type": "application/json", ...init?.headers},
   });
   const result = await response.json().catch(() => ({})) as {error?: string};
-  if (!response.ok) throw new Error(result.error ?? "The Event Explorer request failed.");
+  if (!response.ok) throw new Error(result.error ?? "Event Explorer のリクエストに失敗しました。");
   return result;
 }
 
@@ -139,7 +145,7 @@ export default function WebhookEventExplorerApp({
     await navigator.clipboard.writeText(
       formatted ? JSON.stringify(preview.payload, null, 2) : preview.rawBody,
     );
-    showToast(formatted ? "Formatted JSON copied." : "Exact raw JSON copied.", "success");
+    showToast(formatted ? "整形済み JSON をコピーしました。" : "生の JSON をそのままコピーしました。", "success");
   };
   const print = async () => {
     setBusy(true);
@@ -149,7 +155,7 @@ export default function WebhookEventExplorerApp({
         method: "POST",
       });
       setPreview(result);
-      showToast("Payload printed in the local development terminal.", "success");
+      showToast("ペイロードをローカル開発のターミナルに出力しました。", "success");
     } catch (error) {
       showToast(error instanceof Error ? error.message : String(error), "error");
     } finally {
@@ -159,11 +165,11 @@ export default function WebhookEventExplorerApp({
   const send = async () => {
     if (!endpoint) return;
     const warning = [
-      `Send ${eventType} to ${endpoint.name}?`,
+      `${eventType} を ${endpoint.name} に送信しますか？`,
       endpoint.url,
-      "This is a signed test delivery and must not cause production side effects.",
-      `It reserves one delivery from the daily budget (${Math.max(dailyLimit - deliveriesToday, 0).toLocaleString("en-US")} currently available) and may retry.`,
-      ...(subscriptionMismatch ? ["The endpoint is not subscribed to this event; Event Explorer will bypass that subscription."] : []),
+      "これは署名付きのテスト配信であり、本番環境に影響を与えてはいけません。",
+      `1 日あたりの予算から配信枠を 1 つ予約し（現在 ${Math.max(dailyLimit - deliveriesToday, 0).toLocaleString("en-US")} 件利用可能）、再試行される場合があります。`,
+      ...(subscriptionMismatch ? ["このエンドポイントはこのイベントを購読していません。Event Explorer は購読設定を無視して送信します。"] : []),
     ].join("\n\n");
     if (!window.confirm(warning)) return;
     setBusy(true);
@@ -183,8 +189,8 @@ export default function WebhookEventExplorerApp({
       setDeliveryId(result.deliveryId);
       showToast(
         result.suppressed
-          ? "The test was recorded but suppressed by the daily budget."
-          : "Test delivery queued.",
+          ? "テストは記録されましたが、1 日あたりの予算により抑制されました。"
+          : "テスト配信をキューに追加しました。",
         result.suppressed ? "error" : "success",
       );
     } catch (error) {
@@ -201,8 +207,8 @@ export default function WebhookEventExplorerApp({
   const displayedJson = preview
     ? JSON.stringify(displayed, null, 2)
     : busy
-    ? "Generating preview…"
-    : "Choose content to preview.";
+    ? "プレビューを生成中…"
+    : "プレビューするコンテンツを選択してください。";
   const deliveriesUrl = deliveryId
     ? `${adminUrl("webhooks/deliveries", browserAdminPath())}?delivery_id=${encodeURIComponent(deliveryId)}`
     : "";
@@ -210,12 +216,12 @@ export default function WebhookEventExplorerApp({
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(20rem,0.75fr)_minmax(0,1.25fr)]">
       <AdminSectionCard
-        description="Choose an exact event and a safe source snapshot. Previews never mutate content."
-        title="Build an event"
+        description="正確なイベントと安全なソースのスナップショットを選択してください。プレビューではコンテンツは変更されません。"
+        title="イベントを作成"
       >
         <div className="grid gap-5">
           <div className="grid gap-2">
-            <Label htmlFor="webhook-event-type">Event</Label>
+            <Label htmlFor="webhook-event-type">イベント</Label>
             <select
               className="h-10 w-full cursor-pointer rounded-[10px] border border-input bg-background px-3 font-mono text-sm"
               id="webhook-event-type"
@@ -236,27 +242,27 @@ export default function WebhookEventExplorerApp({
           </div>
 
           <fieldset className="grid gap-2">
-            <legend className="text-sm font-medium">Data source</legend>
+            <legend className="text-sm font-medium">データソース</legend>
             <label className="flex items-start gap-3 rounded-xl border p-3">
               <input checked={sourceMode === "generated"} name="source" onChange={() => setSourceMode("generated")} type="radio" />
-              <span><span className="block text-sm font-medium">Generated example</span><span className="text-xs text-muted-foreground">The same canonical example published in OpenAPI.</span></span>
+              <span><span className="block text-sm font-medium">生成された例</span><span className="text-xs text-muted-foreground">OpenAPI で公開されている標準の例と同じです。</span></span>
             </label>
             <label className="flex items-start gap-3 rounded-xl border p-3">
               <input disabled={definition.sourceKind === "webhook"} checked={sourceMode === "current"} name="source" onChange={() => setSourceMode("current")} type="radio" />
-              <span><span className="block text-sm font-medium">Current content</span><span className="text-xs text-muted-foreground">Copy a current snapshot and adjust only fields required by the simulated event.</span></span>
+              <span><span className="block text-sm font-medium">現在のコンテンツ</span><span className="text-xs text-muted-foreground">現在のスナップショットをコピーし、シミュレートするイベントに必要なフィールドのみを調整します。</span></span>
             </label>
           </fieldset>
 
           {sourceMode === "current" && needsSubject && (
             <div className="grid gap-3">
               <div className="grid gap-2">
-                <Label htmlFor="webhook-subject-search">Search current content</Label>
-                <Input id="webhook-subject-search" onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${definition.sourceKind.replace("_", " ")}s`} value={query} />
+                <Label htmlFor="webhook-subject-search">現在のコンテンツを検索</Label>
+                <Input id="webhook-subject-search" onChange={(event) => setQuery(event.target.value)} placeholder={`${definition.sourceKind.replace("_", " ")} を検索`} value={query} />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="webhook-subject">Subject</Label>
+                <Label htmlFor="webhook-subject">対象</Label>
                 <select className="h-10 w-full cursor-pointer rounded-[10px] border border-input bg-background px-3 text-sm" id="webhook-subject" onChange={(event) => setSubjectId(event.target.value)} value={subjectId}>
-                  {subjects.length === 0 && <option value="">No matching content</option>}
+                  {subjects.length === 0 && <option value="">一致するコンテンツがありません</option>}
                   {subjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.label}{subject.description ? ` — ${subject.description}` : ""}</option>)}
                 </select>
               </div>
@@ -264,41 +270,41 @@ export default function WebhookEventExplorerApp({
           )}
 
           <div className="grid gap-2">
-            <Label htmlFor="webhook-endpoint">Send to endpoint</Label>
+            <Label htmlFor="webhook-endpoint">送信先エンドポイント</Label>
             <select className="h-10 w-full cursor-pointer rounded-[10px] border border-input bg-background px-3 text-sm" id="webhook-endpoint" onChange={(event) => setEndpointId(event.target.value)} value={endpointId}>
-              <option value="">Choose an endpoint</option>
+              <option value="">エンドポイントを選択</option>
               {endpoints.map((entry) => <option disabled={entry.status === "disabled"} key={entry.id} value={entry.id}>{entry.name} — {entry.status.replace("_", " ")}</option>)}
             </select>
-            {subscriptionMismatch && <p className="rounded-lg bg-amber-500/10 p-3 text-sm">Subscription mismatch: Event Explorer can still send this test directly to the selected endpoint.</p>}
+            {subscriptionMismatch && <p className="rounded-lg bg-amber-500/10 p-3 text-sm">購読設定が一致しません。Event Explorer はこのテストを選択したエンドポイントに直接送信できます。</p>}
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Button disabled={busy || !endpoint || endpoint.status === "disabled" || !preview} onClick={send} type="button">Send test delivery</Button>
-            {localPrintAvailable && <Button disabled={busy || !preview} onClick={print} type="button" variant="outline">Print in local development</Button>}
+            <Button disabled={busy || !endpoint || endpoint.status === "disabled" || !preview} onClick={send} type="button">テスト配信を送信</Button>
+            {localPrintAvailable && <Button disabled={busy || !preview} onClick={print} type="button" variant="outline">ローカル開発で出力</Button>}
           </div>
-          <p className="text-xs text-muted-foreground">Sending reserves 1 delivery from the {dailyLimit.toLocaleString("en-US")}-delivery daily budget and can retry. Previewing, copying, and local printing are free and side-effect-free.</p>
-          {deliveryId && <p className="rounded-lg border p-3 text-sm">Delivery <code>{deliveryId}</code> was created. <a className="underline underline-offset-4" href={deliveriesUrl}>Open Delivery details</a>.</p>}
+          <p className="text-xs text-muted-foreground">送信すると {dailyLimit.toLocaleString("en-US")} 件の 1 日あたりの予算から配信枠を 1 つ予約し、再試行される場合があります。プレビュー、コピー、ローカル出力は無料で、副作用もありません。</p>
+          {deliveryId && <p className="rounded-lg border p-3 text-sm">配信 <code>{deliveryId}</code> が作成されました。 <a className="underline underline-offset-4" href={deliveriesUrl}>配信の詳細を開く</a>。</p>}
         </div>
       </AdminSectionCard>
 
       <AdminSectionCard
-        description="The preview is read-only. Generated event IDs and timestamps are replaced when a delivery is sent."
-        title="Exact contract"
+        description="プレビューは読み取り専用です。配信時に生成されたイベント ID とタイムスタンプは置き換えられます。"
+        title="正確な仕様"
       >
         <div className="grid gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex rounded-[10px] bg-muted p-1" role="tablist">
               {(["payload", "schema", "headers"] as const).map((tab) => (
-                <button aria-selected={view === tab} className={`h-9 cursor-pointer rounded-lg px-3 text-sm font-medium ${view === tab ? "bg-background shadow-xs" : "text-muted-foreground"}`} key={tab} onClick={() => setView(tab)} role="tab" type="button">{tab.charAt(0).toUpperCase() + tab.slice(1)}</button>
+                <button aria-selected={view === tab} className={`h-9 cursor-pointer rounded-lg px-3 text-sm font-medium ${view === tab ? "bg-background shadow-xs" : "text-muted-foreground"}`} key={tab} onClick={() => setView(tab)} role="tab" type="button">{VIEW_LABELS[tab]}</button>
               ))}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Button disabled={!preview} onClick={() => void copy(false)} size="sm" type="button" variant="outline">Copy raw JSON</Button>
-              <Button disabled={!preview} onClick={() => void copy(true)} size="sm" type="button" variant="outline">Copy formatted JSON</Button>
+              <Button disabled={!preview} onClick={() => void copy(false)} size="sm" type="button" variant="outline">生の JSON をコピー</Button>
+              <Button disabled={!preview} onClick={() => void copy(true)} size="sm" type="button" variant="outline">整形済み JSON をコピー</Button>
             </div>
           </div>
           <AdminCodeEditor
-            ariaLabel={`${view.charAt(0).toUpperCase() + view.slice(1)} JSON`}
+            ariaLabel={`${VIEW_LABELS[view]} JSON`}
             code={displayedJson}
             language="json"
             maxHeight="44rem"

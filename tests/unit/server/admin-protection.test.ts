@@ -189,7 +189,9 @@ describe("media delivery onboarding", () => {
     );
     expect(output).toContain("npx @microfeed/cli manage deploy --enable-r2");
     expect(output).toContain(
-      state === "pending" ? "subscription is pending" : "uploads are disabled",
+      state === "pending"
+        ? "Cloudflare R2 の登録手続きが完了するまで"
+        : "メディアアップロードが無効です",
     );
   });
 
@@ -265,18 +267,18 @@ describe("media delivery onboarding", () => {
 
     expect(output).toContain(`href="${dashboardUrl}"`);
     expect(output).toContain(
-      'Open the <code class="font-semibold text-cloudflare-orange">' +
-        "media</code> bucket domain settings",
+      '<code class="font-semibold text-cloudflare-orange">' +
+        "media</code> バケットのドメイン設定を開く",
     );
     expect(output).toContain(
-      'such as <code class="font-semibold text-cloudflare-orange">' +
-        "media.feed.example.com</code>",
+      '<code class="font-semibold text-cloudflare-orange">' +
+        "media.feed.example.com</code> のような別のホスト名",
     );
     expect(output).not.toContain(
-      "such as <code>https://media.feed.example.com/</code>",
+      "<code>https://media.feed.example.com/</code> のような別のホスト名",
     );
-    expect(output).toContain("both Worker and R2 billable usage");
-    expect(output).toContain("Do not use the Public Development URL");
+    expect(output).toContain("Worker と R2 の両方の課金対象使用量");
+    expect(output).toContain("公開開発 URL は使用しないでください");
   });
 });
 
@@ -317,12 +319,12 @@ describe("Cloudflare onboarding links", () => {
 
     expect(output).toContain(`href="${dashboardUrl}"`);
     expect(output).toContain(
-      'Open the <code class="font-semibold text-cloudflare-orange">' +
-        "demo-worker</code> domain settings",
+      'Cloudflare で <code class="font-semibold text-cloudflare-orange">' +
+        "demo-worker</code> のドメイン設定を開き",
     );
-    expect(output).toContain("in Cloudflare to add a custom hostname");
+    expect(output).toContain("カスタムホスト名を追加してください");
     expect(output).toContain(
-      "We recommend starting in the Cloudflare dashboard",
+      "Cloudflare ダッシュボードから始めることをおすすめします",
     );
     expect(output).toContain(
       '<code class="font-semibold text-cloudflare-orange">' +
@@ -331,9 +333,9 @@ describe("Cloudflare onboarding links", () => {
     expect(output).toContain(
       'href="https://docs.microfeed.org/manage/domains-and-access/"',
     );
-    expect(output).toContain("Learn more about custom domains.");
-    expect(output).not.toContain("review the hostname for this site");
-    expect(output).not.toContain("The command updates the Worker configuration");
+    expect(output).toContain("カスタムドメインの詳細を確認する。");
+    expect(output).not.toContain("このサイトのホスト名を確認してください");
+    expect(output).not.toContain("このコマンドは Worker の設定を更新します");
   });
 });
 
@@ -349,10 +351,10 @@ describe("dashboard protection description", () => {
     });
 
     expect(output).toContain(
-      "protected by the built-in email and password login",
+      "ダッシュボードは組み込みのメールアドレスとパスワードによるログインで保護されています",
     );
     expect(output).toContain(
-      "Cloudflare Zero Trust Access</a> was not detected on this request",
+      "Cloudflare Zero Trust Access</a> は検出されませんでした",
     );
     expect(output).toContain(`href="${dashboardUrl}"`);
   });
@@ -364,10 +366,10 @@ describe("dashboard protection description", () => {
     });
 
     expect(output).toContain(
-      "Cloudflare Zero Trust Access authentication was detected on this request",
+      "このリクエストでは Cloudflare Zero Trust Access による認証が検出されました",
     );
     expect(output).toContain(
-      "built-in email and password login is disabled",
+      "組み込みのメールアドレスとパスワードによるログインは無効です",
     );
   });
 
@@ -378,10 +380,10 @@ describe("dashboard protection description", () => {
     });
 
     expect(output).toContain(
-      "protected by the built-in email and password login",
+      "ダッシュボードは組み込みのメールアドレスとパスワードによるログインで保護されています",
     );
     expect(output).toContain(
-      "Cloudflare Zero Trust Access authentication was also detected on this request",
+      "このリクエストでは Cloudflare Zero Trust Access による認証も検出され",
     );
   });
 
@@ -391,7 +393,7 @@ describe("dashboard protection description", () => {
       cloudflareAccess: false,
     });
 
-    expect(output).toContain("No dashboard protection was detected");
-    expect(output).toContain("may be able to change your content");
+    expect(output).toContain("ダッシュボードの保護は検出されませんでした");
+    expect(output).toContain("コンテンツを変更できる可能性があります");
   });
 });

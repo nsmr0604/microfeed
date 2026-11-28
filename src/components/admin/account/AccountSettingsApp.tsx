@@ -68,7 +68,7 @@ function BuiltInLoginGuideLink() {
       rel="noopener noreferrer"
       target="_blank"
     >
-      Learn how to enable the built-in login.
+      組み込みログインの有効化方法を確認する。
     </a>
   );
 }
@@ -79,30 +79,30 @@ async function requestJson<T>(url: string, init: RequestInit): Promise<T> {
     headers: {"content-type": "application/json", ...init.headers},
   });
   const data = await response.json().catch(() => ({})) as T & {error?: string};
-  if (!response.ok) throw new Error(data.error || "The request failed.");
+  if (!response.ok) throw new Error(data.error || "リクエストに失敗しました。");
   return data;
 }
 
 function dateLabel(value: string | null): string {
-  if (!value) return "Unknown";
+  if (!value) return "不明";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Unknown" : date.toLocaleString();
+  return Number.isNaN(date.getTime()) ? "不明" : date.toLocaleString();
 }
 
 function deviceLabel(userAgent: string | null): string {
-  if (!userAgent) return "Unknown browser or device";
+  if (!userAgent) return "不明なブラウザーまたはデバイス";
   const browser = /Edg\//u.test(userAgent) ? "Edge"
     : /Firefox\//u.test(userAgent) ? "Firefox"
     : /Chrome\//u.test(userAgent) ? "Chrome"
     : /Safari\//u.test(userAgent) ? "Safari"
-    : "Browser";
-  const device = /iPhone|iPad/u.test(userAgent) ? "iPhone or iPad"
+    : "ブラウザー";
+  const device = /iPhone|iPad/u.test(userAgent) ? "iPhone または iPad"
     : /Android/u.test(userAgent) ? "Android"
     : /Macintosh/u.test(userAgent) ? "Mac"
     : /Windows/u.test(userAgent) ? "Windows"
     : /Linux/u.test(userAgent) ? "Linux"
-    : "device";
-  return `${browser} on ${device}`;
+    : "デバイス";
+  return `${device} の ${browser}`;
 }
 
 function SectionCard({children, description, icon: Icon, title}: {
@@ -153,10 +153,10 @@ export default function AccountSettingsApp(props: Props) {
         method: "POST",
       });
       event.currentTarget.reset();
-      showToast("Password changed. Other dashboard sessions were signed out.", "success");
+      showToast("パスワードを変更しました。他のダッシュボードセッションはログアウトされました。", "success");
       window.location.reload();
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Unable to change password.", "error");
+      showToast(error instanceof Error ? error.message : "パスワードを変更できませんでした。", "error");
     } finally {
       setPasswordBusy(false);
     }
@@ -176,7 +176,7 @@ export default function AccountSettingsApp(props: Props) {
       });
       window.location.assign(`${adminUrl("login", browserAdminPath())}?email_changed=1`);
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Unable to change email.", "error");
+      showToast(error instanceof Error ? error.message : "メールアドレスを変更できませんでした。", "error");
       setEmailBusy(false);
     }
   }
@@ -196,77 +196,77 @@ export default function AccountSettingsApp(props: Props) {
       const result = confirmation.action === "add"
         ? await authClient.passkey.addPasskey({name: confirmation.name})
         : await authClient.passkey.deletePasskey({id: confirmation.passkey!.id});
-      if (result.error) throw new Error(result.error.message || "The passkey change failed.");
+      if (result.error) throw new Error(result.error.message || "Passkey の変更に失敗しました。");
       showToast(
-        confirmation.action === "add" ? "Passkey added." : "Passkey deleted.",
+        confirmation.action === "add" ? "Passkey を追加しました。" : "Passkey を削除しました。",
         "success",
       );
       window.location.reload();
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Unable to change passkeys.", "error");
+      showToast(error instanceof Error ? error.message : "Passkey を変更できませんでした。", "error");
       setConfirmationBusy(false);
     }
   }
 
   async function renamePasskey(passkey: AccountPasskeySummary) {
-    const name = window.prompt("Passkey name", passkey.name)?.trim();
+    const name = window.prompt("Passkey の名前", passkey.name)?.trim();
     if (!name || name === passkey.name) return;
     if (Array.from(name).length > 64 || /[\p{Cc}\p{Cf}]/u.test(name)) {
-      showToast("Passkey names must contain 1–64 printable characters.", "error");
+      showToast("Passkey の名前は 1〜64 文字の表示可能な文字で入力してください。", "error");
       return;
     }
     const result = await authClient.passkey.updatePasskey({id: passkey.id, name});
     if (result.error) {
-      showToast(result.error.message || "Unable to rename passkey.", "error");
+      showToast(result.error.message || "Passkey の名前を変更できませんでした。", "error");
       return;
     }
-    showToast("Passkey renamed.", "success");
+    showToast("Passkey の名前を変更しました。", "success");
     window.location.reload();
   }
 
   async function revokeSession(session: AccountSessionSummary) {
-    if (!window.confirm(`Sign out ${deviceLabel(session.userAgent)}?`)) return;
+    if (!window.confirm(`${deviceLabel(session.userAgent)} をログアウトしますか？`)) return;
     const response = await fetch(accountAjax(`sessions/${encodeURIComponent(session.id)}`), {method: "DELETE"});
-    if (!response.ok) return showToast("Unable to revoke that session.", "error");
+    if (!response.ok) return showToast("そのセッションを取り消せませんでした。", "error");
     setSessions((current) => current.filter(({id}) => id !== session.id));
-    showToast("Session revoked.", "success");
+    showToast("セッションを取り消しました。", "success");
   }
 
   async function revokeOthers() {
-    if (!window.confirm("Sign out every other dashboard session?")) return;
+    if (!window.confirm("他のすべてのダッシュボードセッションをログアウトしますか？")) return;
     await requestJson(accountAjax("sessions/revoke-others"), {body: "{}", method: "POST"});
     setSessions((current) => current.filter(({current}) => current));
-    showToast("Other sessions revoked.", "success");
+    showToast("他のセッションを取り消しました。", "success");
   }
 
   async function revokeConnection(clientId: string, connectionId: string | null, name: string) {
-    if (!window.confirm(`Revoke the “${name}” connection?`)) return;
+    if (!window.confirm(`「${name}」の接続を取り消しますか？`)) return;
     const id = connectionId ?? "legacy";
     const response = await fetch(accountAjax(`app-access/${encodeURIComponent(clientId)}/${encodeURIComponent(id)}`), {method: "DELETE"});
-    if (!response.ok) return showToast("Unable to revoke that connection.", "error");
+    if (!response.ok) return showToast("その接続を取り消せませんでした。", "error");
     setApplications((current) => current.map((app) => app.clientId === clientId
       ? {...app, connections: app.connections.filter((connection) => connection.id !== connectionId)}
       : app).filter((app) => app.connections.length));
-    showToast("Connection revoked.", "success");
+    showToast("接続を取り消しました。", "success");
   }
 
   async function revokeApplication(clientId: string, name: string) {
-    if (!window.confirm(`Revoke every connection for “${name}”?`)) return;
+    if (!window.confirm(`「${name}」のすべての接続を取り消しますか？`)) return;
     const response = await fetch(accountAjax(`app-access/${encodeURIComponent(clientId)}`), {method: "DELETE"});
-    if (!response.ok) return showToast("Unable to revoke application access.", "error");
+    if (!response.ok) return showToast("アプリケーションのアクセスを取り消せませんでした。", "error");
     setApplications((current) => current.filter((app) => app.clientId !== clientId));
-    showToast("All application connections revoked.", "success");
+    showToast("すべてのアプリケーション接続を取り消しました。", "success");
   }
 
   return (
     <div className="mx-auto grid max-w-5xl gap-8">
       <section className="scroll-mt-6" id="login-identity">
-        <SectionCard description="The identities that can open this dashboard and the local credentials used for sensitive changes." icon={UserRoundIcon} title="Login & identity">
+        <SectionCard description="このダッシュボードにログインできる手段と、重要な変更に使用するローカルの認証情報です。" icon={UserRoundIcon} title="ログインとアカウント情報">
           <CardContent className="grid gap-6 p-5 sm:p-6">
             {props.builtInEmail && (
               <div className="flex flex-col gap-4 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm text-muted-foreground">Built-in login</p>
+                  <p className="text-sm text-muted-foreground">組み込みログイン</p>
                   <p className="mt-1 truncate font-medium">{props.builtInEmail}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -274,72 +274,72 @@ export default function AccountSettingsApp(props: Props) {
                     onClick={() => setCredentialDialog("password")}
                     type="button"
                   >
-                    Change password
+                    パスワードを変更
                   </Button>
                   <Button
                     onClick={() => setCredentialDialog("email")}
                     type="button"
                   >
-                    Change email
+                    メールアドレスを変更
                   </Button>
                 </div>
               </div>
             )}
             {props.cloudflareAccessDetected && (
-              <div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">Cloudflare Access</p><p className="mt-1 font-medium">{props.cloudflareAccessEmail || "Authenticated externally"}</p><p className="mt-1 text-sm text-muted-foreground">Manage this identity and its sessions in Cloudflare Zero Trust.</p></div>
+              <div className="rounded-xl border p-4"><p className="text-sm text-muted-foreground">Cloudflare Access</p><p className="mt-1 font-medium">{props.cloudflareAccessEmail || "外部で認証済み"}</p><p className="mt-1 text-sm text-muted-foreground">この認証情報とそのセッションは Cloudflare Zero Trust で管理します。</p></div>
             )}
           </CardContent>
         </SectionCard>
       </section>
 
       <section className="scroll-mt-6" id="passkeys">
-        <SectionCard description="Use Face ID, Touch ID, Windows Hello, a security key, or a password manager to sign in." icon={KeyRoundIcon} title="Passkeys">
+        <SectionCard description="Face ID、Touch ID、Windows Hello、セキュリティキー、パスワードマネージャーでログインできます。" icon={KeyRoundIcon} title="Passkey">
           <CardContent className="p-0">
             {props.builtInEmail ? (
               <>
                 {props.passkeys.length ? <ul className="divide-y">{props.passkeys.map((passkey) => (
                   <li className="flex flex-wrap items-center justify-between gap-4 p-5 sm:px-6" key={passkey.id}>
-                    <div><p className="font-medium">{passkey.name}</p><p className="mt-1 text-sm text-muted-foreground">{passkey.provider || passkey.deviceType || "Authenticator"} · {passkey.backedUp ? "Synced" : "Device-bound"} · Added {dateLabel(passkey.createdAt)}</p></div>
-                    <div className="flex gap-2"><Button onClick={() => void renamePasskey(passkey)} size="sm" type="button" variant="outline">Rename</Button><Button onClick={() => { setConfirmationPassword(""); setConfirmation({action: "delete", passkey}); }} size="sm" type="button" variant="destructive"><Trash2Icon aria-hidden="true" /> Delete</Button></div>
+                    <div><p className="font-medium">{passkey.name}</p><p className="mt-1 text-sm text-muted-foreground">{passkey.provider || passkey.deviceType || "認証器"} · {passkey.backedUp ? "同期済み" : "デバイス固定"} · {dateLabel(passkey.createdAt)} に追加</p></div>
+                    <div className="flex gap-2"><Button onClick={() => void renamePasskey(passkey)} size="sm" type="button" variant="outline">名前を変更</Button><Button onClick={() => { setConfirmationPassword(""); setConfirmation({action: "delete", passkey}); }} size="sm" type="button" variant="destructive"><Trash2Icon aria-hidden="true" /> 削除</Button></div>
                   </li>
-                ))}</ul> : <p className="p-6 text-sm text-muted-foreground">No passkeys have been added.</p>}
+                ))}</ul> : <p className="p-6 text-sm text-muted-foreground">Passkey が登録されていません。</p>}
                 <CardFooter className="flex-col items-start gap-3 border-t p-5 sm:px-6">
-                  <div className="flex w-full flex-wrap gap-2"><Input aria-label="New passkey name" className="max-w-xs" maxLength={64} onChange={(event) => setPasskeyName(event.target.value)} placeholder="e.g. MacBook Touch ID" value={passkeyName} /><Button disabled={!passkeyName.trim()} onClick={() => { setConfirmationPassword(""); setConfirmation({action: "add", name: passkeyName.trim()}); }} type="button">Add passkey</Button></div>
-                  <p className="text-sm text-muted-foreground">Passkeys are tied to <strong className="text-foreground">{props.hostname}</strong>. If the site address changes, use your password to recover access and add a new passkey.</p>
+                  <div className="flex w-full flex-wrap gap-2"><Input aria-label="新しい Passkey の名前" className="max-w-xs" maxLength={64} onChange={(event) => setPasskeyName(event.target.value)} placeholder="例: MacBook Touch ID" value={passkeyName} /><Button disabled={!passkeyName.trim()} onClick={() => { setConfirmationPassword(""); setConfirmation({action: "add", name: passkeyName.trim()}); }} type="button">Passkey を追加</Button></div>
+                  <p className="text-sm text-muted-foreground">Passkey は <strong className="text-foreground">{props.hostname}</strong> に紐づきます。サイトのアドレスが変更された場合は、パスワードでアクセスを回復し、新しい Passkey を追加してください。</p>
                 </CardFooter>
               </>
-            ) : <p className="p-6 text-sm text-muted-foreground">Passkeys require the built-in login. This dashboard uses Cloudflare Access only. <BuiltInLoginGuideLink /></p>}
+            ) : <p className="p-6 text-sm text-muted-foreground">Passkey には組み込みログインが必要です。このダッシュボードは Cloudflare Access のみを使用しています。 <BuiltInLoginGuideLink /></p>}
           </CardContent>
         </SectionCard>
       </section>
 
       <section className="scroll-mt-6" id="active-sessions">
-        <SectionCard description="Browsers currently signed in with the built-in login. Session tokens are never displayed." icon={MonitorSmartphoneIcon} title="Active sessions">
+        <SectionCard description="現在組み込みログインでサインインしているブラウザーです。セッショントークンは表示されません。" icon={MonitorSmartphoneIcon} title="アクティブなセッション">
           <CardContent className="p-0">
             {props.builtInEmail && sessions.length ? <ul className="divide-y">{sessions.map((session) => (
               <li className="flex flex-wrap items-center justify-between gap-4 p-5 sm:px-6" key={session.id}>
-                <div className="flex gap-3"><LaptopIcon aria-hidden="true" className="mt-1 size-5 text-muted-foreground" /><div><p className="font-medium">{deviceLabel(session.userAgent)} {session.current && <span className="ml-2 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-700 dark:text-emerald-400">Current</span>}</p><p className="mt-1 text-sm text-muted-foreground">IP {session.ipAddress || "unavailable"} · Started {dateLabel(session.createdAt)} · Last refreshed {dateLabel(session.updatedAt)} · Expires {dateLabel(session.expiresAt)}</p></div></div>
-                {!session.current && <Button onClick={() => void revokeSession(session)} size="sm" type="button" variant="outline">Revoke</Button>}
+                <div className="flex gap-3"><LaptopIcon aria-hidden="true" className="mt-1 size-5 text-muted-foreground" /><div><p className="font-medium">{deviceLabel(session.userAgent)} {session.current && <span className="ml-2 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs text-emerald-700 dark:text-emerald-400">現在のセッション</span>}</p><p className="mt-1 text-sm text-muted-foreground">IP {session.ipAddress || "利用不可"} · 開始 {dateLabel(session.createdAt)} · 最終更新 {dateLabel(session.updatedAt)} · 有効期限 {dateLabel(session.expiresAt)}</p></div></div>
+                {!session.current && <Button onClick={() => void revokeSession(session)} size="sm" type="button" variant="outline">取り消す</Button>}
               </li>
-            ))}</ul> : <p className="p-6 text-sm text-muted-foreground">{props.cloudflareAccessDetected && !props.builtInEmail ? "Cloudflare Access sessions are managed externally." : "No active built-in sessions."}</p>}
+            ))}</ul> : <p className="p-6 text-sm text-muted-foreground">{props.cloudflareAccessDetected && !props.builtInEmail ? "Cloudflare Access のセッションは外部で管理されています。" : "アクティブな組み込みセッションはありません。"}</p>}
           </CardContent>
-          {props.builtInEmail && sessions.some(({current}) => !current) && <CardFooter className="border-t p-5 sm:px-6"><Button onClick={() => void revokeOthers()} type="button" variant="outline">Revoke all other sessions</Button></CardFooter>}
+          {props.builtInEmail && sessions.some(({current}) => !current) && <CardFooter className="border-t p-5 sm:px-6"><Button onClick={() => void revokeOthers()} type="button" variant="outline">他のすべてのセッションを取り消す</Button></CardFooter>}
         </SectionCard>
       </section>
 
       <section className="scroll-mt-6" id="app-access">
-        <SectionCard description="Applications authorized to manage this microfeed. Each microfeed CLI computer is a separate connection." icon={ShieldCheckIcon} title="App access">
+        <SectionCard description="この microfeed を管理することを許可したアプリケーションです。microfeed CLI を実行した各コンピューターは個別の接続として扱われます。" icon={ShieldCheckIcon} title="アプリのアクセス">
           <CardContent className="p-0">
             {props.builtInEmail ? applications.length ? <div className="divide-y">{applications.map((application) => (
               <div className="p-5 sm:p-6" key={application.clientId}>
-                <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-semibold">{application.name}</h3><p className="mt-1 text-sm text-muted-foreground">{application.connections.length} {application.connections.length === 1 ? "connection" : "connections"}</p></div>{application.connections.length > 1 && <Button onClick={() => void revokeApplication(application.clientId, application.name)} size="sm" type="button" variant="destructive">Revoke all connections</Button>}</div>
+                <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-semibold">{application.name}</h3><p className="mt-1 text-sm text-muted-foreground">{application.connections.length} 件の接続</p></div>{application.connections.length > 1 && <Button onClick={() => void revokeApplication(application.clientId, application.name)} size="sm" type="button" variant="destructive">すべての接続を取り消す</Button>}</div>
                 <ul className="mt-4 grid gap-3">{application.connections.map((connection) => {
-                  const status = !props.apiEnabled && connection.active ? "Suspended" : connection.active ? "Active" : "Inactive";
-                  return <li className="flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4" key={connection.id ?? "legacy"}><div><p className="font-medium">{connection.name}</p><p className="mt-1 text-sm text-muted-foreground">{status} · Connected {dateLabel(connection.connectedAt)} · Last used {dateLabel(connection.lastUsedAt)}</p><ul className="mt-2 flex flex-wrap gap-1.5">{connection.scopes.map((scope) => <li className="rounded-full bg-muted px-2 py-1 text-xs" key={scope}>{OAUTH_SCOPE_DESCRIPTIONS[scope] ?? scope}</li>)}</ul></div><Button onClick={() => void revokeConnection(application.clientId, connection.id, connection.name)} size="sm" type="button" variant="outline">Revoke</Button></li>;
+                  const status = !props.apiEnabled && connection.active ? "停止中" : connection.active ? "有効" : "無効";
+                  return <li className="flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4" key={connection.id ?? "legacy"}><div><p className="font-medium">{connection.name}</p><p className="mt-1 text-sm text-muted-foreground">{status} · 接続日時 {dateLabel(connection.connectedAt)} · 最終利用 {dateLabel(connection.lastUsedAt)}</p><ul className="mt-2 flex flex-wrap gap-1.5">{connection.scopes.map((scope) => <li className="rounded-full bg-muted px-2 py-1 text-xs" key={scope}>{OAUTH_SCOPE_DESCRIPTIONS[scope] ?? scope}</li>)}</ul></div><Button onClick={() => void revokeConnection(application.clientId, connection.id, connection.name)} size="sm" type="button" variant="outline">取り消す</Button></li>;
                 })}</ul>
-                {application.connections.length === 1 && <Button className="mt-4" onClick={() => void revokeApplication(application.clientId, application.name)} size="sm" type="button" variant="destructive">Revoke all connections</Button>}
+                {application.connections.length === 1 && <Button className="mt-4" onClick={() => void revokeApplication(application.clientId, application.name)} size="sm" type="button" variant="destructive">すべての接続を取り消す</Button>}
               </div>
-            ))}</div> : <p className="p-6 text-sm text-muted-foreground">No applications are authorized. Connect with <code>microfeed login</code> to add microfeed CLI.</p> : <p className="p-6 text-sm text-muted-foreground">App access requires the built-in login. <BuiltInLoginGuideLink /></p>}
+            ))}</div> : <p className="p-6 text-sm text-muted-foreground">許可されているアプリケーションはありません。<code>microfeed login</code> で接続すると microfeed CLI を追加できます。</p> : <p className="p-6 text-sm text-muted-foreground">アプリのアクセスには組み込みログインが必要です。 <BuiltInLoginGuideLink /></p>}
           </CardContent>
         </SectionCard>
       </section>
@@ -353,25 +353,24 @@ export default function AccountSettingsApp(props: Props) {
         <DialogContent className="sm:max-w-md">
           <form className="grid gap-5" onSubmit={changePassword}>
             <DialogHeader>
-              <DialogTitle>Change password</DialogTitle>
+              <DialogTitle>パスワードを変更</DialogTitle>
               <DialogDescription>
-                This browser and app access stay active. Other dashboard
-                sessions will be signed out.
+                このブラウザーとアプリのアクセスは有効なままです。他のダッシュボードセッションはログアウトされます。
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-3">
-              <Label htmlFor="account-current-password">Current password</Label>
+              <Label htmlFor="account-current-password">現在のパスワード</Label>
               <Input autoComplete="current-password" autoFocus id="account-current-password" name="currentPassword" required type="password" />
-              <Label htmlFor="account-new-password">New password</Label>
+              <Label htmlFor="account-new-password">新しいパスワード</Label>
               <Input autoComplete="new-password" id="account-new-password" minLength={12} name="newPassword" required type="password" />
-              <Label htmlFor="account-confirm-password">Confirm new password</Label>
+              <Label htmlFor="account-confirm-password">新しいパスワード（確認）</Label>
               <Input autoComplete="new-password" id="account-confirm-password" minLength={12} name="confirmation" required type="password" />
             </div>
             <DialogFooter>
-              <Button disabled={passwordBusy} onClick={() => setCredentialDialog(null)} type="button" variant="outline">Cancel</Button>
+              <Button disabled={passwordBusy} onClick={() => setCredentialDialog(null)} type="button" variant="outline">キャンセル</Button>
               <Button disabled={passwordBusy} type="submit">
                 {passwordBusy && <LoaderCircleIcon aria-hidden="true" className="animate-spin" />}
-                {passwordBusy ? "Changing…" : "Change password"}
+                {passwordBusy ? "変更中…" : "パスワードを変更"}
               </Button>
             </DialogFooter>
           </form>
@@ -387,23 +386,22 @@ export default function AccountSettingsApp(props: Props) {
         <DialogContent className="sm:max-w-md">
           <form className="grid gap-5" onSubmit={changeEmail}>
             <DialogHeader>
-              <DialogTitle>Change email</DialogTitle>
+              <DialogTitle>メールアドレスを変更</DialogTitle>
               <DialogDescription>
-                You will be signed out of every built-in dashboard session.
-                App access stays authorized.
+                すべての組み込みダッシュボードセッションからログアウトされます。アプリのアクセスは許可されたままです。
               </DialogDescription>
             </DialogHeader>
             <div className="grid gap-3">
-              <Label htmlFor="account-new-email">New email</Label>
+              <Label htmlFor="account-new-email">新しいメールアドレス</Label>
               <Input autoComplete="email" autoFocus id="account-new-email" name="email" required type="email" />
-              <Label htmlFor="account-email-password">Current password</Label>
+              <Label htmlFor="account-email-password">現在のパスワード</Label>
               <Input autoComplete="current-password" id="account-email-password" name="currentPassword" required type="password" />
             </div>
             <DialogFooter>
-              <Button disabled={emailBusy} onClick={() => setCredentialDialog(null)} type="button" variant="outline">Cancel</Button>
+              <Button disabled={emailBusy} onClick={() => setCredentialDialog(null)} type="button" variant="outline">キャンセル</Button>
               <Button disabled={emailBusy} type="submit">
                 {emailBusy && <LoaderCircleIcon aria-hidden="true" className="animate-spin" />}
-                {emailBusy ? "Changing…" : "Change email"}
+                {emailBusy ? "変更中…" : "メールアドレスを変更"}
               </Button>
             </DialogFooter>
           </form>
@@ -412,9 +410,9 @@ export default function AccountSettingsApp(props: Props) {
 
       <Dialog open={Boolean(confirmation)} onOpenChange={(open) => { if (!open && !confirmationBusy) setConfirmation(null); }}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Confirm your password</DialogTitle><DialogDescription>This confirmation is valid for five minutes and only for this passkey action.</DialogDescription></DialogHeader>
-          <div className="grid gap-2"><Label htmlFor="passkey-current-password">Current password</Label><Input autoComplete="current-password" autoFocus id="passkey-current-password" onChange={(event) => setConfirmationPassword(event.target.value)} type="password" value={confirmationPassword} /></div>
-          <DialogFooter><Button disabled={confirmationBusy} onClick={() => setConfirmation(null)} type="button" variant="outline">Cancel</Button><Button disabled={confirmationBusy || !confirmationPassword} onClick={() => void confirmPasskey()} type="button">{confirmationBusy && <LoaderCircleIcon aria-hidden="true" className="animate-spin" />} {confirmation?.action === "add" ? "Confirm and add" : "Confirm and delete"}</Button></DialogFooter>
+          <DialogHeader><DialogTitle>パスワードを確認</DialogTitle><DialogDescription>この確認は 5 分間有効で、この Passkey の操作にのみ使用されます。</DialogDescription></DialogHeader>
+          <div className="grid gap-2"><Label htmlFor="passkey-current-password">現在のパスワード</Label><Input autoComplete="current-password" autoFocus id="passkey-current-password" onChange={(event) => setConfirmationPassword(event.target.value)} type="password" value={confirmationPassword} /></div>
+          <DialogFooter><Button disabled={confirmationBusy} onClick={() => setConfirmation(null)} type="button" variant="outline">キャンセル</Button><Button disabled={confirmationBusy || !confirmationPassword} onClick={() => void confirmPasskey()} type="button">{confirmationBusy && <LoaderCircleIcon aria-hidden="true" className="animate-spin" />} {confirmation?.action === "add" ? "確認して追加" : "確認して削除"}</Button></DialogFooter>
         </DialogContent>
       </Dialog>
     </div>

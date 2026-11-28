@@ -86,14 +86,14 @@ describe("API admin pages", () => {
       settings: {enabled: false, publicDocsEnabled: false},
       settingsUrl: "/admin/api/settings/",
     }));
-    expect(output).toContain("Active API keys");
+    expect(output).toContain("有効な API キー");
     expect(output).toContain(
-      "Read https://feed.example.com/api/v1/llms-full.txt",
+      "https://feed.example.com/api/v1/llms-full.txt を読み込んで、この microfeed API について質問したり、この API を使って開発したりできるようにしてください。",
     );
-    expect(output).toContain("Enable API access and publish API docs");
+    expect(output).toContain("API アクセスを有効化し、API ドキュメントを公開する");
     expect(output).toContain("OpenAPI JSON");
     expect(output).toContain("llms-full.txt");
-    expect(output).toContain('aria-label="Copy this prompt"');
+    expect(output).toContain('aria-label="このプロンプトをコピー"');
   });
 
   it("prefills Bearer examples from a selected API key", () => {
@@ -117,13 +117,13 @@ describe("API admin pages", () => {
       settings: {enabled: true, publicDocsEnabled: true},
       settingsUrl: "/admin/api/settings/",
     }));
-    expect(output).toContain("API key for this example");
+    expect(output).toContain("この例で使用する API キー");
     expect(output).toContain(`Bearer ${apiKey.apiKey}`);
     expect(output).toContain("JavaScript");
     expect(output).toContain("cURL");
-    expect(output).toContain("Try it now");
+    expect(output).toContain("今すぐ試す");
     expect(output).toContain('data-syntax="keyword"');
-    expect(output).toContain(">Run<");
+    expect(output).toContain(">実行<");
   });
 
   it("renders multiple named API keys and immediate availability switches", () => {
@@ -135,16 +135,16 @@ describe("API admin pages", () => {
       },
     ));
     expect(authentication).toContain("Publishing");
-    expect(authentication).toContain("Create API key");
-    expect(authentication).toContain("Rotate");
-    expect(authentication).toContain("Revoke");
+    expect(authentication).toContain("API キーを作成");
+    expect(authentication).toContain("ローテーション");
+    expect(authentication).toContain("無効化");
     expect(authentication).not.toContain(apiKey.apiKey);
 
     const settings = renderToStaticMarkup(React.createElement(ApiSettingsApp, {
       initialSettings: {enabled: true, publicDocsEnabled: false},
     }));
-    expect(settings).toContain("Enable API access");
-    expect(settings).toContain("Publish API docs");
+    expect(settings).toContain("API アクセスを有効化");
+    expect(settings).toContain("API ドキュメントを公開");
     expect(settings).toContain("OpenAPI YAML");
     expect(settings).toContain("llms.txt");
     expect(settings).toContain("/api/v1/*");

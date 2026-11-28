@@ -32,11 +32,11 @@ export default class WhatsNewApp extends React.Component<any, any> {
     const fetching = fetchStatus === FETCH_STATUS__START;
     return (<div className="rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs">
       <div className="mb-4 text-lg font-semibold tracking-tight">
-        What's new from <a href={`https://${OUR_BRAND.domain}`}>{OUR_BRAND.domain}</a>?
+        <a href={`https://${OUR_BRAND.domain}`}>{OUR_BRAND.domain}</a> の新着情報
       </div>
       <div>
         {fetching ? <div className="text-muted-color text-sm">
-          Loading...
+          読み込み中...
         </div> : <div className="grid grid-cols-1 gap-4">
           {items.map((item: any) => (<div key={`item-${item.id}`}>
             <div>
@@ -47,9 +47,9 @@ export default class WhatsNewApp extends React.Component<any, any> {
             </div>
           </div>))}
           {items.length > 0 ? <div className="text-right">
-            <a href={`${OUR_BRAND.whatsnewWebsite}/#whats-new`} target="_blank">Read more <span className="lh-icon-arrow-right" /></a>
+            <a href={`${OUR_BRAND.whatsnewWebsite}/#whats-new`} target="_blank">続きを読む <span className="lh-icon-arrow-right" /></a>
           </div> : <div className="-text-xs text-muted-color mt-1">
-            No news.
+            新着情報はありません。
           </div>}
         </div>}
       </div>

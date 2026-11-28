@@ -8,9 +8,9 @@ import AdminDialog from "./AdminDialog";
 import AdminSelect from "./AdminSelect";
 
 const TYPES = [
-  {value: "", label: "Unspecified"},
-  {value: "Person", label: "Person"},
-  {value: "Organization", label: "Organization"},
+  {value: "", label: "未指定"},
+  {value: "Person", label: "個人"},
+  {value: "Organization", label: "組織"},
 ];
 
 interface Props {
@@ -50,16 +50,16 @@ export default function AuthorEditor({authors, onChange}: Props) {
       const nextErrors: Errors = {};
       for (const issue of result.error.issues) {
         const key = issue.path[0] as keyof Identity;
-        nextErrors[key] = key === "name" ? "Enter an author name between 1 and 300 characters."
-          : key === "url" ? "Enter an absolute HTTP or HTTPS profile URL, or leave it blank."
-          : "Choose a person, organization, or unspecified type.";
+        nextErrors[key] = key === "name" ? "著者名は1〜300文字で入力してください。"
+          : key === "url" ? "プロフィール URL は HTTP または HTTPS の絶対 URL を入力するか、空欄にしてください。"
+          : "個人、組織、未指定のいずれかを選択してください。";
       }
       setErrors(nextErrors);
       (nextErrors.name ? nameInput : profileInput).current?.focus();
       return;
     }
     if (draft.index === undefined && authors.length >= 50) {
-      setFormError("You can add up to 50 authors.");
+      setFormError("著者は最大50件まで追加できます。");
       return;
     }
     const next = draft.index === undefined ? [...authors, result.data]
@@ -71,20 +71,20 @@ export default function AuthorEditor({authors, onChange}: Props) {
   return <>
     {authors.map((author, index) => <div key={index} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
       <div className="min-w-0 flex-1 basis-64">
-        <p className="break-words font-medium">{author.name || "Unnamed author"}</p>
+        <p className="break-words font-medium">{author.name || "名称未設定の著者"}</p>
         {author.type && <p className="text-sm text-muted-foreground">{author.type}</p>}
         {author.url && <p className="break-all text-sm text-muted-foreground">{author.url}</p>}
       </div>
       <div className="flex gap-2">
-        <Button type="button" variant="outline" aria-label={`Edit author ${index + 1}: ${author.name}`}
-          onClick={(event) => open(author, index, event.currentTarget)}>Edit</Button>
-        <Button type="button" variant="outline" aria-label={`Remove author ${index + 1}: ${author.name}`}
-          onClick={() => onChange(authors.filter((_, n) => n !== index))}>Remove</Button>
+        <Button type="button" variant="outline" aria-label={`著者 ${index + 1} を編集: ${author.name}`}
+          onClick={(event) => open(author, index, event.currentTarget)}>編集</Button>
+        <Button type="button" variant="outline" aria-label={`著者 ${index + 1} を削除: ${author.name}`}
+          onClick={() => onChange(authors.filter((_, n) => n !== index))}>削除</Button>
       </div>
     </div>)}
     <Button type="button" variant="outline" disabled={authors.length >= 50}
-      onClick={(event) => open({name: ""}, undefined, event.currentTarget)}>Add author</Button>
-    <AdminDialog finalFocus={opener} open={draft !== null} title={draft?.index === undefined ? "Add author" : "Edit author"}
+      onClick={(event) => open({name: ""}, undefined, event.currentTarget)}>著者を追加</Button>
+    <AdminDialog finalFocus={opener} open={draft !== null} title={draft?.index === undefined ? "著者を追加" : "著者を編集"}
       onOpenChange={(isOpen) => { if (!isOpen) setDraft(null); }}>
       {draft && <form noValidate className="space-y-5" onSubmit={(event) => {
         event.preventDefault();
@@ -93,20 +93,20 @@ export default function AuthorEditor({authors, onChange}: Props) {
       }} onKeyDown={(event) => {
         if (event.key === "Enter" && event.nativeEvent.isComposing) event.preventDefault();
       }}>
-        <p className="text-sm text-muted-foreground">Changes are applied only when you save this author.</p>
+        <p className="text-sm text-muted-foreground">変更はこの著者を保存した時点で適用されます。</p>
         <Field data-invalid={Boolean(errors.name)}>
-          <FieldLabel htmlFor={`${id}-name`}>Author name</FieldLabel>
+          <FieldLabel htmlFor={`${id}-name`}>著者名</FieldLabel>
           <Input id={`${id}-name`} ref={nameInput} autoFocus required maxLength={300}
             value={draft.author.name} aria-invalid={Boolean(errors.name)} aria-describedby={`${id}-name-error`}
             onChange={(event) => update({name: event.target.value})} />
           <FieldError id={`${id}-name-error`}>{errors.name}</FieldError>
         </Field>
-        <AdminSelect label="Author type" ariaLabel="Author type" options={TYPES}
+        <AdminSelect label="著者の種類" ariaLabel="著者の種類" options={TYPES}
           value={TYPES.find((type) => type.value === (draft.author.type || ""))}
           onChange={(option) => update({type: option.value as Identity["type"] || undefined})} />
         {errors.type && <FieldError>{errors.type}</FieldError>}
         <Field data-invalid={Boolean(errors.url)}>
-          <FieldLabel htmlFor={`${id}-url`}>Author profile URL</FieldLabel>
+          <FieldLabel htmlFor={`${id}-url`}>著者のプロフィール URL</FieldLabel>
           <Input id={`${id}-url`} ref={profileInput} type="url" placeholder="https://example.com/about/"
             value={draft.author.url ?? ""} aria-invalid={Boolean(errors.url)} aria-describedby={`${id}-url-error`}
             onChange={(event) => update({url: event.target.value})} />
@@ -114,8 +114,8 @@ export default function AuthorEditor({authors, onChange}: Props) {
         </Field>
         {formError && <FieldError>{formError}</FieldError>}
         <DialogFooter>
-          <DialogClose render={<Button type="button" variant="outline" />}>Cancel</DialogClose>
-          <Button type="submit">Save author</Button>
+          <DialogClose render={<Button type="button" variant="outline" />}>キャンセル</DialogClose>
+          <Button type="submit">著者を保存</Button>
         </DialogFooter>
       </form>}
     </AdminDialog>

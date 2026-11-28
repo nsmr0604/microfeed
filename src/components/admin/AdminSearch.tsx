@@ -53,7 +53,7 @@ function formatShortDate(value: string): string {
 function ResultTitle({result}: {result: AdminSearchResult}) {
   const segments = result.highlights.length > 0
     ? result.highlights
-    : [{matched: false, text: result.title || "Untitled"}];
+    : [{matched: false, text: result.title || "無題"}];
   return segments.map((segment, index) => segment.matched
     ? <mark className="rounded-sm bg-primary/15 px-0.5 text-foreground" key={index}>{segment.text}</mark>
     : <span key={index}>{segment.text}</span>
@@ -68,7 +68,7 @@ function ResultMetadata({result}: {result: AdminSearchResult}) {
       {publishedDate && (
         <> · <time dateTime={result.date_published}>{publishedDate}</time></>
       )}
-      {result.match_type === "fuzzy" ? " · Similar title" : ""}
+      {result.match_type === "fuzzy" ? " · 類似タイトル" : ""}
     </>
   );
 }
@@ -102,7 +102,7 @@ export default function AdminSearch({adminPath}: Props) {
       if (requestRef.current !== controller || controller.signal.aborted) return;
       if (response.status === 401) {
         setResults([]);
-        setMessage("Your admin session expired. Sign in again, then reopen search.");
+        setMessage("管理画面のセッションが期限切れです。再度サインインしてから検索を開き直してください。");
         return;
       }
       const data = await response.json().catch(() => null) as {
@@ -111,7 +111,7 @@ export default function AdminSearch({adminPath}: Props) {
       } | null;
       if (requestRef.current !== controller || controller.signal.aborted) return;
       if (!response.ok) {
-        throw new Error(data?.error || "Search is temporarily unavailable.");
+        throw new Error(data?.error || "検索は一時的に利用できません。");
       }
       setResults(data?.items ?? []);
       setActiveIndex(0);
@@ -121,7 +121,7 @@ export default function AdminSearch({adminPath}: Props) {
       setResults([]);
       setMessage(error instanceof Error
         ? error.message
-        : "Search is temporarily unavailable.");
+        : "検索は一時的に利用できません。");
     } finally {
       if (requestRef.current === controller) setLoading(false);
     }
@@ -150,7 +150,7 @@ export default function AdminSearch({adminPath}: Props) {
     if (searchCharacterCount(trimmed) === 1) {
       setLoading(false);
       setResults([]);
-      setMessage("Type at least two characters to search.");
+      setMessage("検索するには 2 文字以上入力してください。");
       return;
     }
     const delay = searchCharacterCount(trimmed) >= 2 ? 200 : 0;
@@ -179,14 +179,14 @@ export default function AdminSearch({adminPath}: Props) {
       }
     }}>
       <Button
-        aria-label="Search items"
+        aria-label="記事を検索"
         className="rounded-full sm:w-44 sm:justify-start sm:gap-2.5 sm:rounded-lg sm:border sm:border-border sm:px-3 sm:text-xs lg:w-56"
         onClick={() => setOpen(true)}
         size="icon"
         variant="ghost"
       >
         <SearchIcon aria-hidden="true" />
-        <span className="hidden sm:inline">Search items...</span>
+        <span className="hidden sm:inline">記事を検索...</span>
         <kbd className="ml-auto hidden shrink-0 rounded border bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground lg:inline">⌘K</kbd>
       </Button>
       <DialogContent
@@ -194,9 +194,9 @@ export default function AdminSearch({adminPath}: Props) {
         showCloseButton={false}
       >
         <DialogHeader className="sr-only">
-          <DialogTitle>Search items</DialogTitle>
+          <DialogTitle>記事を検索</DialogTitle>
           <DialogDescription>
-            Search item titles or open one of the most recently updated items.
+            記事のタイトルを検索するか、最近更新された記事を開きます。
           </DialogDescription>
         </DialogHeader>
         <div className="flex items-center gap-2 border-b px-4">
@@ -208,7 +208,7 @@ export default function AdminSearch({adminPath}: Props) {
             aria-autocomplete="list"
             aria-controls="admin-search-results"
             aria-expanded={results.length > 0}
-            aria-label="Search item titles"
+            aria-label="記事のタイトルを検索"
             className="h-14 border-0 px-0 text-base shadow-none focus-visible:ring-0"
             onChange={(event) => setQuery(event.target.value)}
             onCompositionStart={() => {
@@ -241,7 +241,7 @@ export default function AdminSearch({adminPath}: Props) {
                 selectResult(activeIndex);
               }
             }}
-            placeholder="Search item titles…"
+            placeholder="記事のタイトルを検索…"
             ref={inputRef}
             role="combobox"
             value={query}
@@ -250,11 +250,11 @@ export default function AdminSearch({adminPath}: Props) {
         </div>
         <div className="max-h-[min(55vh,28rem)] overflow-y-auto p-2">
           <p className="px-2 pb-1 pt-1 text-xs font-medium text-muted-foreground">
-            {searchCharacterCount(query.trim()) >= 2 ? "Search results" : "Recently updated"}
+            {searchCharacterCount(query.trim()) >= 2 ? "検索結果" : "最近更新された記事"}
           </p>
           {loading && (
             <div className="px-3 py-8 text-center text-sm text-muted-foreground" role="status">
-              Searching…
+              検索中…
             </div>
           )}
           {!loading && message && (
@@ -264,7 +264,7 @@ export default function AdminSearch({adminPath}: Props) {
           )}
           {!loading && !message && results.length === 0 && (
             <div className="px-3 py-8 text-center text-sm text-muted-foreground" role="status">
-              {searchCharacterCount(query.trim()) >= 2 ? "No matching items." : "No items yet."}
+              {searchCharacterCount(query.trim()) >= 2 ? "一致する記事がありません。" : "記事はまだありません。"}
             </div>
           )}
           {!loading && results.length > 0 && (

@@ -19,7 +19,7 @@ describe("shared channel and item language selector", () => {
     }));
     expect(markup).toContain('role="combobox"');
     expect(markup).toContain('aria-label="Item language"');
-    expect(markup).toContain("Inherit from channel");
+    expect(markup).toContain("チャンネルから継承");
     expect(markup).toContain("English");
   });
 

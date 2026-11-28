@@ -15,7 +15,9 @@ describe("media storage unavailable guidance", () => {
       }),
     );
 
-    expect(output).toContain("Activate R2 in Cloudflare");
+    expect(output).toContain(
+      "Cloudflare で R2 を有効化し、Cloudflare から求められた場合は請求情報の設定を完了してください。",
+    );
     expect(output).toContain("npx @microfeed/cli manage deploy --enable-r2");
     expect(output).not.toContain("deploy --local");
   });
@@ -30,7 +32,9 @@ describe("media storage unavailable guidance", () => {
     expect(output).toContain(
       "npx @microfeed/cli manage deploy --local --enable-r2",
     );
-    expect(output).not.toContain("Activate R2 in Cloudflare");
+    expect(output).not.toContain(
+      "Cloudflare で R2 を有効化し、Cloudflare から求められた場合は請求情報の設定を完了してください。",
+    );
   });
 
   it("keeps disabled upload controls discoverable for modal guidance", () => {

@@ -20,27 +20,27 @@ export default function AdminCopyableUrl({label, url}: Props) {
   }
 
   return (
-    <div aria-label={`${label} address controls`} className="flex min-w-0" role="group">
+    <div aria-label={`${label} のアドレス操作`} className="flex min-w-0" role="group">
       <Input
-        aria-label={`${label} address`}
+        aria-label={`${label} のアドレス`}
         className="rounded-r-none font-mono text-xs disabled:text-foreground disabled:opacity-100"
         disabled
         type="url"
         value={url}
       />
       <Button
-        aria-label={copied ? `Copied ${label} address` : `Copy ${label} address`}
+        aria-label={copied ? `${label} のアドレスをコピーしました` : `${label} のアドレスをコピー`}
         className="-ml-px rounded-none"
         onClick={() => void copyUrl()}
         size="icon"
-        title={`Copy ${label} address`}
+        title={`${label} のアドレスをコピー`}
         type="button"
         variant="outline"
       >
         {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
       </Button>
       <a
-        aria-label={`Open ${label} in a new tab`}
+        aria-label={`${label} を新しいタブで開く`}
         className={cn(
           buttonVariants({size: "icon", variant: "outline"}),
           "-ml-px rounded-l-none",
@@ -48,7 +48,7 @@ export default function AdminCopyableUrl({label, url}: Props) {
         href={url}
         rel="noopener noreferrer"
         target="_blank"
-        title={`Open ${label} in a new tab`}
+        title={`${label} を新しいタブで開く`}
       >
         <ExternalLinkIcon aria-hidden="true" />
       </a>

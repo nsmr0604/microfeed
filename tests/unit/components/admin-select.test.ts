@@ -78,9 +78,9 @@ describe("AdminSelect", () => {
       }),
     );
 
-    expect(output).toContain('aria-label="Remove Technology"');
-    expect(output).toContain('aria-label="Clear Categories"');
-    expect(output).toContain('aria-label="Open Categories"');
+    expect(output).toContain('aria-label="Technology を削除"');
+    expect(output).toContain('aria-label="Categories をクリア"');
+    expect(output).toContain('aria-label="Categories を開く"');
     expect(output).toContain("rounded-md");
     expect(output).toContain("bg-muted");
     expect(output).not.toContain("focus:caret-foreground");

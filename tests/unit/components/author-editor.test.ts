@@ -78,7 +78,7 @@ describe("author modal", () => {
       apply(next);
       autosave.markChanged();
     });
-    control.button("Add author").onClick({currentTarget: {}});
+    control.button("著者を追加").onClick({currentTarget: {}});
     control.input("name").onChange({target: {value: "  New writer  "}});
     control.input("url").onChange({target: {value: "https://example.com/profile/"}});
     await vi.advanceTimersByTimeAsync(30_000);
@@ -97,7 +97,7 @@ describe("author modal", () => {
 
   it("validates before closing and discards cancelled drafts", () => {
     const control = editor();
-    control.button("Add author").onClick({currentTarget: {}});
+    control.button("著者を追加").onClick({currentTarget: {}});
     control.form().onSubmit(submit());
     expect(control.dialog().open).toBe(true);
     expect(control.input("name")["aria-invalid"]).toBe(true);
@@ -109,7 +109,7 @@ describe("author modal", () => {
     // Cancel, Escape, outside click, and the close button use this same handler.
     control.dialog().onOpenChange(false);
     expect(control.dialog().open).toBe(false);
-    control.button("Add author").onClick({currentTarget: {}});
+    control.button("著者を追加").onClick({currentTarget: {}});
     expect(control.input("name").value).toBe("");
     expect(control.input("url").value).toBe("");
     expect(control.onChange).not.toHaveBeenCalled();
@@ -118,12 +118,12 @@ describe("author modal", () => {
   it("edits a copy, preserves cancelled changes, and applies a valid edit only on save", () => {
     const original: Identity[] = [{name: "Original", url: "https://example.com/"}];
     const control = editor(original);
-    control.button("Edit").onClick({currentTarget: {}});
+    control.button("編集").onClick({currentTarget: {}});
     control.input("name").onChange({target: {value: "Discarded"}});
     control.dialog().onOpenChange(false);
     expect(original[0]!.name).toBe("Original");
     expect(control.onChange).not.toHaveBeenCalled();
-    control.button("Edit").onClick({currentTarget: {}});
+    control.button("編集").onClick({currentTarget: {}});
     control.input("name").onChange({target: {value: "Updated"}});
     control.input("url").onChange({target: {value: ""}});
     control.form().onSubmit(submit());
@@ -132,7 +132,7 @@ describe("author modal", () => {
 
   it("prevents Enter during composition from submitting the modal or outer editor", () => {
     const control = editor();
-    control.button("Add author").onClick({currentTarget: {}});
+    control.button("著者を追加").onClick({currentTarget: {}});
     const event = {key: "Enter", nativeEvent: {isComposing: true}, preventDefault: vi.fn()};
     control.form().onKeyDown(event);
     expect(event.preventDefault).toHaveBeenCalled();

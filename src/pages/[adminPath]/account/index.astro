@@ -15,7 +15,7 @@ import {listOAuthApplicationAccess} from "@/server/auth/oauth-admin";
 const {authSession, authUser, feedContent, onboardingResult} = Astro.locals;
 const accessIdentity = cloudflareAccessIdentity(Astro.request);
 if (!authUser && !accessIdentity.detected) {
-  return new Response("Not found", {status: 404});
+  return new Response("見つかりません", {status: 404});
 }
 if (!feedContent || !onboardingResult) {
   throw new Error("Admin feed context was not initialized.");
@@ -33,10 +33,10 @@ const [passkeys, sessions, applications, apiSettings] = authUser
 <AdminShell
   accountNavigation
   activeNavItem={null}
-  documentTitle="Account settings | microfeed.org"
+  documentTitle="アカウント設定 | microfeed.org"
   {feedContent}
   {onboardingResult}
-  pageTitle="Account settings"
+  pageTitle="アカウント設定"
 >
   <AccountSettingsApp
     client:only="react"

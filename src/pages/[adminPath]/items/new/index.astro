@@ -11,10 +11,10 @@ if (!feedContent || !onboardingResult) {
 
 <AdminShell
   activeNavItem={null}
-  documentTitle="New item | microfeed.org"
+  documentTitle="新しい項目 | microfeed.org"
   {feedContent}
   {onboardingResult}
-  pageTitle="Add new item"
+  pageTitle="項目を追加"
 >
   <EditItemApp client:only="react" {feedContent} {onboardingResult}>
     <AdminPageFallback slot="fallback" kind="form" />

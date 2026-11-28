@@ -50,10 +50,10 @@ function EmptyImage({fileTypes, socialImage}: any) {
       <CloudUploadIcon className="w-8" />
     </div>
     <div className="font-semibold">
-      {socialImage ? "Upload social image" : "Click or drag here to upload image"}
+      {socialImage ? "SNS 用画像をアップロード" : "ここをクリックまたはドラッグして画像をアップロード"}
     </div>
     <div className="mt-2">
-      {socialImage ? `Click or drag · ${fileTypes.join(', ')}` : fileTypes.join(',')}
+      {socialImage ? `クリックまたはドラッグ · ${fileTypes.join(', ')}` : fileTypes.join(',')}
     </div>
   </div>);
 }
@@ -61,7 +61,7 @@ function EmptyImage({fileTypes, socialImage}: any) {
 function PreviewImage({url}: {url: string}) {
   return (<div className="relative flex h-full w-full justify-center overflow-hidden rounded-md">
     <img
-      alt="Uploaded image"
+      alt="アップロードされた画像"
       src={url}
       className="h-full w-full object-cover"
     />
@@ -191,13 +191,13 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
         deleting: false,
         showDeleteConfirm: false,
         showPreview: false,
-      }, () => showToast('Image deleted.', 'success'));
+      }, () => showToast('画像を削除しました。', 'success'));
     } catch (error: any) {
       this.setState({deleting: false}, () => {
         if (!error.response) {
-          showToast('Network error. Please refresh the page and try again.', 'error');
+          showToast('ネットワークエラーです。ページを更新して再度お試しください。', 'error');
         } else {
-          showToast('Failed to delete this image. Please try again.', 'error');
+          showToast('この画像を削除できませんでした。再度お試しください。', 'error');
         }
       });
     }
@@ -253,7 +253,7 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
       const blob = this.props.socialImage ? await encodeSocialCrop(canvas)
         : await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) {
-        showToast('Failed to prepare this image. Please try another file.', 'error');
+        showToast('この画像を準備できませんでした。別のファイルをお試しください。', 'error');
         this.setState({uploadStatus: null});
         return;
       }
@@ -285,23 +285,23 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
           ),
         });
       }, () => {
-        showToast('Failed to upload. Please refresh this page and try again.', 'error', 2000);
+        showToast('アップロードに失敗しました。このページを更新して再度お試しください。', 'error', 2000);
         cropper.enable();
         this.setState({uploadStatus: null});
       }, (error: any) => {
         cropper.enable();
         this.setState({uploadStatus: null}, () => {
           if (!error.response) {
-            showToast('Network error. Please refresh the page and try again.', 'error');
+            showToast('ネットワークエラーです。ページを更新して再度お試しください。', 'error');
           } else {
-            showToast('Failed. Please try again.', 'error');
+            showToast('失敗しました。再度お試しください。', 'error');
           }
         });
       });
     } catch (error) {
       cropper.enable();
       this.setState({uploadStatus: null});
-      showToast(error instanceof Error ? error.message : "Could not prepare this image.", "error");
+      showToast(error instanceof Error ? error.message : "この画像を準備できませんでした。", "error");
     }
   }
 
@@ -324,8 +324,8 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
     const imageSizeNotOkay = imageSizeNotOkayFunc ? imageSizeNotOkayFunc(imageWidth, imageHeight) :
       imageWidth < 1400 || imageHeight < 1400;
     const imageSizeNotOkayMsg = imageSizeNotOkayMsgFunc ? imageSizeNotOkayMsgFunc(imageWidth, imageHeight) :
-      `Image too small: ${parseInt(imageWidth)} x ${parseInt(imageHeight)} pixels. ` +
-      "If it's for a podcast image, Apple Podcasts requires the image to have 1400 x 1400 to 3000 x 3000 pixels.";
+      `画像が小さすぎます: ${parseInt(imageWidth)} x ${parseInt(imageHeight)} ピクセル。` +
+      "ポッドキャスト用の画像の場合、Apple Podcasts では 1400 x 1400 から 3000 x 3000 ピクセルが要求されます。";
     return (<div className={cn("lh-upload-wrapper", this.props.socialImage && "is-social-image")}>
       {absoluteImageUrl ? <>
         <input
@@ -348,7 +348,7 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
           <DropdownMenuTrigger
             render={(
               <button
-                aria-label="Manage uploaded image"
+                aria-label="アップロードされた画像を管理"
                 className={cn(imageSizeClass, "relative overflow-hidden rounded-md border-2 border-dashed border-brand-light outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:ring-offset-2")}
                 disabled={uploading || deleting}
                 type="button"
@@ -360,11 +360,11 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
           <DropdownMenuContent align="end" className="w-48">
             <DropdownMenuItem onClick={this.onFileUploadClick}>
               <RefreshCwIcon aria-hidden="true" />
-              Replace
+              差し替え
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => this.setState({showPreview: true})}>
               <ExternalLinkIcon aria-hidden="true" />
-              Preview
+              プレビュー
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -373,7 +373,7 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
               variant="destructive"
             >
               <Trash2Icon aria-hidden="true" />
-              {deleting ? 'Deleting...' : 'Delete'}
+              {deleting ? '削除中...' : '削除'}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -392,21 +392,21 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
         >
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete this image?</AlertDialogTitle>
+              <AlertDialogTitle>この画像を削除しますか？</AlertDialogTitle>
               <AlertDialogDescription>
-                {this.props.deferredRemoval ? "Remove this social image override and restore the inherited image when saved."
-                  : "This removes the image from this page. Uploaded files still referenced elsewhere are retained."}
+                {this.props.deferredRemoval ? "保存時にこの SNS 用画像の上書きを解除し、継承された画像に戻します。"
+                  : "このページから画像を削除します。他の場所で参照されているアップロード済みファイルは保持されます。"}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel disabled={deleting}>キャンセル</AlertDialogCancel>
               <AlertDialogAction
                 disabled={deleting}
                 onClick={this.onDeleteImage}
                 type="button"
                 variant="destructive"
               >
-                {deleting ? 'Deleting...' : 'Delete image'}
+                {deleting ? '削除中...' : '画像を削除'}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -434,7 +434,7 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
         state={this.props.mediaStorage?.mediaStorageState}
       />
       <AdminDialog
-        title="Crop image"
+        title="画像を切り抜く"
         open={showModal}
         onOpenChange={(open) => this.setState({showModal: open})}
         closeDisabled={uploading}
@@ -473,12 +473,12 @@ export default class AdminImageUploaderApp extends React.Component<any, any> {
             onClick={this.onFileUploadToR2}
             disabled={uploading || !mediaStorageReady}
           >
-            {uploading ? `Uploading... ${progressText}` : 'Upload'}
+            {uploading ? `アップロード中... ${progressText}` : 'アップロード'}
           </Button>
         </div>
         {imageWidth > 0 && imageHeight > 0 && <div className={clsx("mt-2 text-xs text-center", imageSizeNotOkay ? 'text-red-500' : 'text-green-500')}>
           {imageSizeNotOkay ? <div>{imageSizeNotOkayMsg}</div> :
-            <div>Image ok: {parseInt(imageWidth)} x {parseInt(imageHeight)} pixels.</div>}
+            <div>画像のサイズは適切です: {parseInt(imageWidth)} x {parseInt(imageHeight)} ピクセル。</div>}
         </div>}
       </AdminDialog>
     </div>);

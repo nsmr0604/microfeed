@@ -15,6 +15,6 @@ const file = Astro.params.siteFileId
 if (!file) Astro.response.status = 404;
 ---
 
-<AdminShell activeNavItem={NAV_ITEMS.SITE_FILES} documentTitle={file ? `Edit /${file.filename} | microfeed.org` : "Site File not found | microfeed.org"} {feedContent} {onboardingResult} pageTitle={file ? `Edit /${file.filename}` : "Site File not found"} breadcrumb={{kind: "back", name: NAV_ITEMS_DICT[NAV_ITEMS.SITE_FILES].name, url: adminUrl("site-files", Astro.params.adminPath)}}>
-  {file ? <SiteFileEditorApp client:load file={file} /> : <section class="rounded-[14px] border bg-card p-5 shadow-xs"><h1 class="font-semibold">Site File not found</h1></section>}
+<AdminShell activeNavItem={NAV_ITEMS.SITE_FILES} documentTitle={file ? `サイトファイル /${file.filename} を編集 | microfeed.org` : "サイトファイルが見つかりません | microfeed.org"} {feedContent} {onboardingResult} pageTitle={file ? `サイトファイル /${file.filename} を編集` : "サイトファイルが見つかりません"} breadcrumb={{kind: "back", name: NAV_ITEMS_DICT[NAV_ITEMS.SITE_FILES].name, url: adminUrl("site-files", Astro.params.adminPath)}}>
+  {file ? <SiteFileEditorApp client:load file={file} /> : <section class="rounded-[14px] border bg-card p-5 shadow-xs"><h1 class="font-semibold">サイトファイルが見つかりません</h1></section>}
 </AdminShell>

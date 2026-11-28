@@ -71,19 +71,19 @@ export default function AdminSelect<Option extends AdminSelectOption>(
   const {
     ariaLabel,
     disabled = false,
-    emptyText = "No options found.",
+    emptyText = "該当する項目がありません。",
     isOptionDisabled = () => false,
     label,
     labelComponent = null,
     options,
-    placeholder = "Select...",
+    placeholder = "選択してください...",
     searchPlaceholder = placeholder,
   } = props;
   const anchorRef = useRef<HTMLDivElement>(null);
   const [singleInputValue, setSingleInputValue] = useState("");
   const [singleOpen, setSingleOpen] = useState(false);
   const accessibleLabel = ariaLabel ??
-    (typeof label === "string" ? label : "Select an option");
+    (typeof label === "string" ? label : "項目を選択");
   const visibleOptions = props.multiple
     ? options.filter((option) => !props.value.some(
       (selected) => selected.value === option.value,
@@ -140,7 +140,7 @@ export default function AdminSelect<Option extends AdminSelectOption>(
                       >
                         {option.label}
                         <ComboboxChipRemove
-                          aria-label={`Remove ${optionText(option)}`}
+                          aria-label={`${optionText(option)} を削除`}
                           className="text-foreground hover:bg-destructive/15 hover:text-destructive focus-visible:ring-1 focus-visible:ring-ring"
                         />
                       </ComboboxChip>
@@ -159,13 +159,13 @@ export default function AdminSelect<Option extends AdminSelectOption>(
             <div className={ADMIN_SELECT_INDICATORS_CLASS}>
               {props.value.length > 0 && (
                 <ComboboxClear
-                  aria-label={`Clear ${accessibleLabel}`}
+                  aria-label={`${accessibleLabel} をクリア`}
                   disabled={disabled}
                   className="size-8 rounded-none hover:bg-transparent hover:text-destructive focus-visible:ring-0"
                 />
               )}
               <ComboboxTrigger
-                aria-label={`Open ${accessibleLabel}`}
+                aria-label={`${accessibleLabel} を開く`}
                 className={ADMIN_SELECT_TRIGGER_CLASS}
                 disabled={disabled}
               />
@@ -239,7 +239,7 @@ export default function AdminSelect<Option extends AdminSelectOption>(
             </div>
             <div className={cn(ADMIN_SELECT_INDICATORS_CLASS, props.compact && "my-0")}>
               <ComboboxTrigger
-                aria-label={`Open ${accessibleLabel}`}
+                aria-label={`${accessibleLabel} を開く`}
                 className={ADMIN_SELECT_TRIGGER_CLASS}
                 disabled={disabled}
               />

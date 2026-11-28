@@ -8,6 +8,6 @@ import AdminLoginShell from "../../../layouts/AdminLoginShell.astro";
 const adminPath = normalizeAdminPath(env.MICROFEED_ADMIN_PATH);
 ---
 
-<AdminLoginShell title="Dashboard login | microfeed" {adminPath}>
+<AdminLoginShell title="管理画面へのログイン | microfeed" {adminPath}>
   <AdminLoginApp client:load />
 </AdminLoginShell>

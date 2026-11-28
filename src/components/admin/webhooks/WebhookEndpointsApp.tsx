@@ -51,7 +51,7 @@ async function requestJson(path: string, init?: RequestInit): Promise<any> {
     headers: {"content-type": "application/json", ...init?.headers},
   });
   const payload = await response.json().catch(() => ({})) as {error?: string};
-  if (!response.ok) throw new Error(payload.error ?? "The webhook request failed.");
+  if (!response.ok) throw new Error(payload.error ?? "Webhook リクエストに失敗しました。");
   return payload;
 }
 
@@ -75,7 +75,7 @@ export default function WebhookEndpointsApp({
   const [secretValue, setSecretValue] = useState<string>();
   const [secretVisible, setSecretVisible] = useState(false);
 
-  const slotDescription = `${endpoints.length} of ${WEBHOOK_LIMITS.endpointCount} endpoint slots are in use. Disabled and auto-paused endpoints count until deleted.`;
+  const slotDescription = `${WEBHOOK_LIMITS.endpointCount} 件中 ${endpoints.length} 件のエンドポイント枠を使用中です。無効および自動一時停止のエンドポイントも、削除するまで枠に含まれます。`;
   const closeForm = () => {
     setFormOpen(false);
     setEditingId(undefined);
@@ -118,7 +118,7 @@ export default function WebhookEndpointsApp({
         {body: JSON.stringify(form), method: editingId ? "PUT" : "POST"},
       );
       await refresh();
-      showToast(editingId ? "Webhook endpoint updated." : "Webhook endpoint created.", "success");
+      showToast(editingId ? "Webhook エンドポイントを更新しました。" : "Webhook エンドポイントを作成しました。", "success");
       closeForm();
       if (result.secret && result.endpoint) {
         openSecret(result.endpoint, result.secret);
@@ -130,7 +130,7 @@ export default function WebhookEndpointsApp({
     }
   };
   const action = async (endpoint: WebhookEndpointSummary, actionName: string) => {
-    if (actionName === "delete" && !window.confirm(`Delete ${endpoint.name}? Pending deliveries will be canceled.`)) return;
+    if (actionName === "delete" && !window.confirm(`${endpoint.name} を削除しますか？ 保留中の配信はキャンセルされます。`)) return;
     setBusy(true);
     try {
       const method = actionName === "delete" ? "DELETE" : "POST";
@@ -139,7 +139,7 @@ export default function WebhookEndpointsApp({
         {body: method === "POST" ? "{}" : undefined, method},
       );
       await refresh();
-      showToast(actionName === "test" ? "Test delivery queued." : `Endpoint ${actionName} complete.`, "success");
+      showToast(actionName === "test" ? "テスト配信をキューに追加しました。" : `エンドポイントの ${actionName} 処理が完了しました。`, "success");
     } catch (error) {
       showToast(error instanceof Error ? error.message : String(error), "error");
     } finally {
@@ -157,7 +157,7 @@ export default function WebhookEndpointsApp({
         method: "PUT",
       });
       await refresh();
-      showToast(active ? "Endpoint enabled." : "Endpoint disabled.", "success");
+      showToast(active ? "エンドポイントを有効化しました。" : "エンドポイントを無効化しました。", "success");
     } catch (error) {
       showToast(error instanceof Error ? error.message : String(error), "error");
     } finally {
@@ -199,11 +199,11 @@ export default function WebhookEndpointsApp({
   const copySecret = async () => {
     if (!secretValue) return;
     await navigator.clipboard.writeText(secretValue);
-    showToast("Signing secret copied.", "success");
+    showToast("署名シークレットをコピーしました。", "success");
   };
   const rotateSecret = async () => {
     if (!secretEndpoint || !window.confirm(
-      `Rotate the signing secret for “${secretEndpoint.name}”? The current secret will remain valid for 24 hours so you can update the receiver.`,
+      `「${secretEndpoint.name}」の署名シークレットをローテーションしますか？ 現在のシークレットはレシーバーを更新できるよう 24 時間有効なままです。`,
     )) return;
     setSecretBusy(true);
     try {
@@ -212,14 +212,14 @@ export default function WebhookEndpointsApp({
         {body: "{}", method: "POST"},
       );
       if (!result.secret || !result.endpoint) {
-        throw new Error("The rotated signing secret was not returned.");
+        throw new Error("ローテーション後の署名シークレットが返されませんでした。");
       }
       setSecretEndpoint(result.endpoint);
       setSecretValue(result.secret);
       setSecretVisible(true);
       await refresh();
       showToast(
-        "Signing secret rotated. The previous secret remains valid for 24 hours.",
+        "署名シークレットをローテーションしました。以前のシークレットは 24 時間有効です。",
         "success",
       );
     } catch (error) {
@@ -241,11 +241,10 @@ export default function WebhookEndpointsApp({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <LockKeyholeIcon aria-hidden="true" className="size-4" />
-              Signing secret
+              署名シークレット
             </DialogTitle>
             <DialogDescription>
-              Use this endpoint-specific secret to verify that webhook events
-              come from microfeed. You can reveal or rotate it here.
+              このエンドポイント固有のシークレットを使用して、Webhook イベントが microfeed からのものであることを検証します。ここで表示またはローテーションできます。
             </DialogDescription>
           </DialogHeader>
           <div className="flex min-w-0 items-center gap-1 rounded-lg bg-muted p-2">
@@ -255,22 +254,22 @@ export default function WebhookEndpointsApp({
                 : `whsec_${"•".repeat(24)}`}
             </code>
             <Button
-              aria-label={secretVisible ? "Hide signing secret" : "Reveal signing secret"}
+              aria-label={secretVisible ? "署名シークレットを非表示" : "署名シークレットを表示"}
               disabled={secretBusy}
               onClick={() => void toggleSecret()}
               size="icon-sm"
-              title={secretVisible ? "Hide signing secret" : "Reveal signing secret"}
+              title={secretVisible ? "署名シークレットを非表示" : "署名シークレットを表示"}
               type="button"
               variant="ghost"
             >
               {secretVisible ? <EyeOffIcon aria-hidden="true" /> : <EyeIcon aria-hidden="true" />}
             </Button>
             <Button
-              aria-label="Copy signing secret"
+              aria-label="署名シークレットをコピー"
               disabled={secretBusy || !secretValue}
               onClick={() => void copySecret()}
               size="icon-sm"
-              title="Copy signing secret"
+              title="署名シークレットをコピー"
               type="button"
               variant="ghost"
             >
@@ -278,14 +277,10 @@ export default function WebhookEndpointsApp({
             </Button>
           </div>
           <p className="text-sm leading-6 text-muted-foreground">
-            Store it in <code>MICROFEED_WEBHOOK_SECRET</code>, never in source
-            code or the endpoint URL. The signature is the authentication;
-            no separate passcode or bearer token is needed.
+            <code>MICROFEED_WEBHOOK_SECRET</code> に保存し、ソースコードやエンドポイント URL には絶対に含めないでください。署名自体が認証手段であり、別のパスコードや Bearer トークンは不要です。
           </p>
           <div className="rounded-lg border border-amber-500/40 bg-amber-500/8 p-3 text-sm leading-6">
-            Rotating creates a new secret immediately. The previous secret
-            remains valid for 24 hours so you can update the receiver without
-            interrupting deliveries.
+            ローテーションすると新しいシークレットが即時に作成されます。以前のシークレットは配信を中断せずにレシーバーを更新できるよう 24 時間有効です。
           </div>
           <DialogFooter>
             <Button
@@ -295,14 +290,14 @@ export default function WebhookEndpointsApp({
               variant="outline"
             >
               <RefreshCwIcon aria-hidden="true" />
-              Rotate signing secret
+              署名シークレットをローテーション
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
       {endpoints.length === 0 && (
-        <AdminSectionCard description={slotDescription} title="Add endpoint">
+        <AdminSectionCard description={slotDescription} title="エンドポイントを追加">
           <EndpointForm
             busy={busy}
             editing={false}
@@ -326,7 +321,7 @@ export default function WebhookEndpointsApp({
         >
           <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-2xl lg:max-w-3xl">
             <DialogHeader>
-              <DialogTitle>{editingId ? "Edit endpoint" : "Add endpoint"}</DialogTitle>
+              <DialogTitle>{editingId ? "エンドポイントを編集" : "エンドポイントを追加"}</DialogTitle>
               <DialogDescription>{slotDescription}</DialogDescription>
             </DialogHeader>
             <EndpointForm
@@ -351,16 +346,16 @@ export default function WebhookEndpointsApp({
             size="sm"
             type="button"
           >
-            Add endpoint
+            エンドポイントを追加
           </Button>
         ) : undefined}
         description={endpoints.length > 0
-          ? <>{slotDescription} Tests and redeliveries count toward the daily delivery budget.</>
-          : "Tests and redeliveries count toward the daily delivery budget."}
-        title="Configured endpoints"
+          ? <>{slotDescription} テストと再配信は 1 日あたりの配信予算に含まれます。</>
+          : "テストと再配信は 1 日あたりの配信予算に含まれます。"}
+        title="設定済みのエンドポイント"
       >
         {endpoints.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No webhook endpoints have been created.</p>
+          <p className="text-sm text-muted-foreground">Webhook エンドポイントはまだ作成されていません。</p>
         ) : (
           <ul className="grid gap-4">
             {endpoints.map((endpoint) => (
@@ -371,7 +366,7 @@ export default function WebhookEndpointsApp({
                       <h3 className="font-semibold">{endpoint.name}</h3>
                       <div className="flex items-center gap-2">
                         <Switch
-                          aria-label={`${endpoint.name} endpoint status`}
+                          aria-label={`${endpoint.name} のエンドポイント状態`}
                           checked={endpoint.status === "active"}
                           disabled={busy || endpoint.status === "auto_paused"}
                           id={`webhook-endpoint-status-${endpoint.id}`}
@@ -386,27 +381,27 @@ export default function WebhookEndpointsApp({
                           htmlFor={`webhook-endpoint-status-${endpoint.id}`}
                         >
                           {endpoint.status === "auto_paused"
-                            ? "Auto-paused"
+                            ? "自動一時停止"
                             : endpoint.status === "active"
-                            ? "Active"
-                            : "Disabled"}
+                            ? "有効"
+                            : "無効"}
                         </Label>
                       </div>
                     </div>
                     <p className="mt-1 break-all text-sm text-muted-foreground">{endpoint.url}</p>
-                    <p className="mt-2 text-xs text-muted-foreground">{endpoint.events.join(", ")} · {endpoint.consecutiveTerminalFailures} consecutive terminal failures</p>
+                    <p className="mt-2 text-xs text-muted-foreground">{endpoint.events.join(", ")} · {endpoint.consecutiveTerminalFailures} 回連続の最終失敗</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <Button disabled={busy} onClick={() => openEdit(endpoint)} size="sm" type="button" variant="outline">Edit</Button>
-                    <Button disabled={busy || endpoint.status === "disabled"} onClick={() => openTest(endpoint)} size="sm" type="button" variant="outline">Test</Button>
-                    <Button disabled={busy} onClick={() => openSecret(endpoint)} size="sm" type="button" variant="outline">Signing secret</Button>
+                    <Button disabled={busy} onClick={() => openEdit(endpoint)} size="sm" type="button" variant="outline">編集</Button>
+                    <Button disabled={busy || endpoint.status === "disabled"} onClick={() => openTest(endpoint)} size="sm" type="button" variant="outline">テスト</Button>
+                    <Button disabled={busy} onClick={() => openSecret(endpoint)} size="sm" type="button" variant="outline">署名シークレット</Button>
                     {endpoint.status === "auto_paused" ? (
-                      <Button disabled={busy || !endpoint.resumeTestedAt} onClick={() => action(endpoint, "resume")} size="sm" type="button">Resume</Button>
+                      <Button disabled={busy || !endpoint.resumeTestedAt} onClick={() => action(endpoint, "resume")} size="sm" type="button">再開</Button>
                     ) : null}
-                    <Button disabled={busy} onClick={() => action(endpoint, "delete")} size="sm" type="button" variant="destructive">Delete</Button>
+                    <Button disabled={busy} onClick={() => action(endpoint, "delete")} size="sm" type="button" variant="destructive">削除</Button>
                   </div>
                 </div>
-                {endpoint.status === "auto_paused" && <p className="mt-3 rounded-lg bg-amber-500/10 p-3 text-sm">This endpoint was paused after 10 consecutive terminal failures. Send a successful test, then explicitly resume it.</p>}
+                {endpoint.status === "auto_paused" && <p className="mt-3 rounded-lg bg-amber-500/10 p-3 text-sm">このエンドポイントは 10 回連続で最終失敗したため一時停止しました。テストを成功させた後、明示的に再開してください。</p>}
               </li>
             ))}
           </ul>
@@ -438,30 +433,26 @@ function EndpointForm({
   return (
     <form className="grid gap-5" onSubmit={onSubmit}>
       <div className="grid gap-2">
-        <Label htmlFor="webhook-name">Name</Label>
+        <Label htmlFor="webhook-name">名前</Label>
         <Input id="webhook-name" maxLength={80} onChange={(event) => onChange({...form, name: event.target.value})} required value={form.name} />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="webhook-url">Endpoint URL</Label>
+        <Label htmlFor="webhook-url">エンドポイント URL</Label>
         <Input id="webhook-url" onChange={(event) => onChange({...form, url: event.target.value})} placeholder="https://automation.example.com/webhook" required type="url" value={form.url} />
-        <p className="text-xs text-muted-foreground">HTTPS is required when deployed. Local development permits http://127.0.0.1:&lt;port&gt;/webhook.</p>
+        <p className="text-xs text-muted-foreground">デプロイ時は HTTPS が必要です。ローカル開発では http://127.0.0.1:&lt;port&gt;/webhook が許可されます。</p>
       </div>
       {!editing && (
         <div className="rounded-xl bg-muted p-4 text-sm leading-6">
-          <p className="font-medium">Authentication</p>
+          <p className="font-medium">認証</p>
           <p className="mt-1 text-muted-foreground">
-            microfeed generates one unique Standard Webhooks signing secret
-            for this endpoint. Your receiver verifies the
-            exact raw body, delivery ID, timestamp, and signature with that
-            secret. You can reveal or rotate it later from the endpoint's
-            <strong> Signing secret</strong> dialog. Put it in
-            <code> MICROFEED_WEBHOOK_SECRET</code>; do not add a passcode,
-            bearer token, URL credential, or custom authentication header.
+            microfeed はこのエンドポイントに対して固有の Standard Webhooks 署名シークレットを 1 つ生成します。レシーバーはそのシークレットを使用して、生のリクエスト本体、配信 ID、タイムスタンプ、署名を検証します。後でエンドポイントの
+            <strong>署名シークレット</strong> ダイアログで表示またはローテーションできます。
+            <code>MICROFEED_WEBHOOK_SECRET</code> に設定してください。パスコード、Bearer トークン、URL の認証情報、カスタム認証ヘッダーは追加しないでください。
           </p>
         </div>
       )}
       <fieldset>
-        <legend className="text-sm font-medium">Subscribed events</legend>
+        <legend className="text-sm font-medium">購読イベント</legend>
         <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
           {selectableEvents.map((eventType) => (
             <label className="flex min-h-10 items-center gap-2 rounded-lg border px-3 py-2 text-sm" key={eventType}>
@@ -476,8 +467,8 @@ function EndpointForm({
         </div>
       </fieldset>
       <div className="flex flex-wrap gap-2">
-        <Button disabled={busy || !enabled || endpointCount >= WEBHOOK_LIMITS.endpointCount && !editing} type="submit">{editing ? "Save endpoint" : "Create endpoint"}</Button>
-        {onCancel && <Button disabled={busy} onClick={onCancel} type="button" variant="outline">Cancel</Button>}
+        <Button disabled={busy || !enabled || endpointCount >= WEBHOOK_LIMITS.endpointCount && !editing} type="submit">{editing ? "エンドポイントを保存" : "エンドポイントを作成"}</Button>
+        {onCancel && <Button disabled={busy} onClick={onCancel} type="button" variant="outline">キャンセル</Button>}
       </div>
     </form>
   );

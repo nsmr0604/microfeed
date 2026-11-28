@@ -73,22 +73,22 @@ describe("admin items list", () => {
   it("renders the requested filters and six-column layout", () => {
     const output = renderItemsList();
 
-    expect(output.indexOf(">All items</a>")).toBeLessThan(
-      output.indexOf(">Published</a>"),
+    expect(output.indexOf(">すべてのアイテム</a>")).toBeLessThan(
+      output.indexOf(">公開済み</a>"),
     );
-    expect(output.indexOf(">Published</a>")).toBeLessThan(
-      output.indexOf(">Unlisted</a>"),
+    expect(output.indexOf(">公開済み</a>")).toBeLessThan(
+      output.indexOf(">限定公開</a>"),
     );
-    expect(output.indexOf(">Unlisted</a>")).toBeLessThan(
-      output.indexOf(">Unpublished</a>"),
+    expect(output.indexOf(">限定公開</a>")).toBeLessThan(
+      output.indexOf(">未公開</a>"),
     );
     expect(output.match(/<th\b/gu)).toHaveLength(6);
-    expect(output).toContain(">Title</th>");
-    expect(output).toContain("Published at");
-    expect(output).toContain("Created at");
-    expect(output).toContain("Updated at");
-    expect(output).toContain(">Media</th>");
-    expect(output).toContain(">Actions</th>");
+    expect(output).toContain(">タイトル</th>");
+    expect(output).toContain("公開日時");
+    expect(output).toContain("作成日時");
+    expect(output).toContain("更新日時");
+    expect(output).toContain(">メディア</th>");
+    expect(output).toContain(">操作</th>");
   });
 
   it("exposes exactly one active status filter", () => {
@@ -97,7 +97,7 @@ describe("admin items list", () => {
     );
 
     expect(output).toMatch(
-      /aria-current="page"[^>]*>Unlisted<\/a>/u,
+      /aria-current="page"[^>]*>限定公開<\/a>/u,
     );
     expect(output.match(/aria-current="page"/gu)).toHaveLength(1);
   });
@@ -113,9 +113,9 @@ describe("admin items list", () => {
     expect(output).toContain('data-item-image="placeholder"');
     expect(output).toContain("Audio");
     expect(output).toContain("00:01:05");
-    expect(output).toContain("Edit this item");
-    expect(output).toContain("Public page");
-    expect(output.match(/Public page/gu)).toHaveLength(2);
+    expect(output).toContain("このアイテムを編集");
+    expect(output).toContain("公開ページ");
+    expect(output.match(/公開ページ/gu)).toHaveLength(2);
   });
 
   it("shows dates with accessible full timestamp tooltips", () => {

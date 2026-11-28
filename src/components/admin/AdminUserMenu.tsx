@@ -42,12 +42,12 @@ export function displayedAdminIdentities(
 ): Array<{label: string; value: string}> {
   const identities: Array<{label: string; value: string}> = [];
   if (identity.builtInEmail) {
-    identities.push({label: "Built-in login", value: identity.builtInEmail});
+    identities.push({label: "組み込みログイン", value: identity.builtInEmail});
   }
   if (identity.cloudflareAccessDetected) {
     identities.push({
       label: "Cloudflare Access",
-      value: identity.cloudflareAccessEmail || "Protected by Cloudflare Access",
+      value: identity.cloudflareAccessEmail || "Cloudflare Access で保護されています",
     });
   }
   return identities;
@@ -78,7 +78,7 @@ export default function AdminUserMenu({
         const {authClient} = await import("@/client/auth-client");
         const result = await authClient.signOut();
         if (result.error) {
-          throw new Error(result.error.message || "Sign out failed");
+          throw new Error(result.error.message || "ログアウトに失敗しました");
         }
       }
       window.location.assign(adminLogoutDestination(
@@ -87,7 +87,7 @@ export default function AdminUserMenu({
       ));
     } catch {
       setSigningOut(false);
-      setError("Unable to sign out right now. Please try again.");
+      setError("現在ログアウトできません。もう一度お試しください。");
       setOpen(true);
     }
   }
@@ -97,7 +97,7 @@ export default function AdminUserMenu({
       <DropdownMenuTrigger
         render={
           <Button
-            aria-label="Open account menu"
+            aria-label="アカウントメニューを開く"
             className="gap-1 rounded-full pl-2"
             variant="ghost"
           />
@@ -126,7 +126,7 @@ export default function AdminUserMenu({
               render={<a href={adminAccountSettingsDestination(adminPath)} />}
             >
               <SettingsIcon aria-hidden="true" />
-              Account settings
+              アカウント設定
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             {error && (
@@ -142,16 +142,16 @@ export default function AdminUserMenu({
               }}
             >
               <LogOutIcon aria-hidden="true" />
-              {signingOut ? "Signing out…" : "Sign out"}
+              {signingOut ? "ログアウト中…" : "ログアウト"}
             </DropdownMenuItem>
           </>
         ) : (
           <div className="m-1 flex gap-2 rounded-lg border border-warning-color/25 bg-warning-color/10 p-3 text-sm">
             <ShieldAlertIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning-color" />
             <span>
-              <strong className="block text-foreground">No authentication</strong>
+              <strong className="block text-foreground">認証が有効ではありません</strong>
               <span className="mt-0.5 block text-xs text-muted-foreground">
-                Anyone who knows this dashboard address can open it.
+                このダッシュボードのアドレスを知っていれば、誰でも開くことができます。
               </span>
             </span>
           </div>

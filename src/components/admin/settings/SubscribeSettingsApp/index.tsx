@@ -109,11 +109,11 @@ function MethodRow({
   >
     <div className="mr-3 flex flex-none items-center justify-start">
       <Button
-        aria-label={`Drag to change the order of ${name}`}
-        aria-roledescription="sortable item"
+        aria-label={`${name} の並び順をドラッグして変更`}
+        aria-roledescription="並べ替え可能な項目"
         className="cursor-grab touch-none text-muted-foreground active:cursor-grabbing"
         size="icon-sm"
-        title="Drag to change the order. Use Arrow Up or Arrow Down with the keyboard."
+        title="ドラッグして並び順を変更します。キーボードでは上矢印または下矢印キーを使用します。"
         type="button"
         variant="ghost"
         onKeyDown={(event: React.KeyboardEvent) => {
@@ -167,7 +167,7 @@ function MethodRow({
       <div className="mt-2 flex items-center">
         <div className="">
           <AdminSwitch
-            label="Visible"
+            label="表示"
             labelClassName={clsx('text-xs', enabled ? 'text-foreground' : 'text-muted-foreground')}
             checked={enabled}
             onCheckedChange={(checked) => updateMethodByAttr(id, 'enabled', checked)}
@@ -183,9 +183,9 @@ function MethodRow({
                 updateMethodByAttr(id, 'deleted', true);
               }}>
               <Trash2Icon className="w-4"/>
-              Delete
+              削除
             </Button></div> : <div className="flex items-center gap-1 text-xs text-muted-foreground">
-              <span>Deleted.</span>
+              <span>削除済み。</span>
               <Button
                 className="h-auto px-0 text-xs text-brand-light"
                 size="xs"
@@ -193,7 +193,7 @@ function MethodRow({
                 variant="link"
                 onClick={() => updateMethodByAttr(id, 'deleted', false)}
               >
-                Undo
+                元に戻す
               </Button>
             </div>}
           </div>}
@@ -253,10 +253,10 @@ function AddNewMethod({isOpenNewMethod, setIsOpenNewMethod, addNewMethod}: any) 
         }}
       >
         <CirclePlusIcon aria-hidden="true" className="size-4 shrink-0" />
-        <span>Add new subscribe method</span>
+        <span>購読方法を追加</span>
       </Button>
     </div>
-    <div className="mt-1 text-xs text-muted-color text-center">e.g., Apple Podcasts, Spotify, Listen Notes...</div>
+    <div className="mt-1 text-xs text-muted-color text-center">例: Apple Podcasts、Spotify、Listen Notes...</div>
     <NewSubscribeDialog
       isOpen={isOpenNewMethod}
       setIsOpen={setIsOpenNewMethod}

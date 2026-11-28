@@ -57,16 +57,16 @@ describe("admin home section order", () => {
   it("shows the setup checklist first while tasks remain", () => {
     const output = renderHome(false);
 
-    expect(output.indexOf(">Setup checklist</div>")).toBeLessThan(
-      output.indexOf(">Public access</h2>"),
+    expect(output.indexOf(">セットアップ チェックリスト</div>")).toBeLessThan(
+      output.indexOf(">公開アクセス</h2>"),
     );
   });
 
   it("moves the completed setup checklist below Public access", () => {
     const output = renderHome(true);
 
-    expect(output.indexOf(">Public access</h2>")).toBeLessThan(
-      output.indexOf(">Setup checklist</div>"),
+    expect(output.indexOf(">公開アクセス</h2>")).toBeLessThan(
+      output.indexOf(">セットアップ チェックリスト</div>"),
     );
   });
 

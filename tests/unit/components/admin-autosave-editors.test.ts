@@ -103,7 +103,7 @@ function itemStatusControl(app: EditItemApp) {
 function itemPublishButton(app: EditItemApp) {
   return findElement(
     app.render(),
-    (element) => element.type === Button && element.props.children === "Publish",
+    (element) => element.type === Button && element.props.children === "公開",
   );
 }
 
@@ -274,8 +274,8 @@ describe("admin editor autosave", () => {
       }),
     );
     expect(clean).toContain('aria-live="polite"');
-    expect(clean).toContain("All changes saved");
-    expect(clean).toContain("Save now");
+    expect(clean).toContain("すべての変更を保存しました");
+    expect(clean).toContain("今すぐ保存");
     expect(clean).toContain('disabled=""');
 
     const failed = renderToStaticMarkup(
@@ -284,8 +284,8 @@ describe("admin editor autosave", () => {
         phase: "error",
       }),
     );
-    expect(failed).toContain("Your changes are still on this page");
-    expect(failed).toContain("Retry save");
+    expect(failed).toContain("変更内容はこのページに残っています");
+    expect(failed).toContain("保存を再試行");
     expect(failed).not.toContain('disabled=""');
 
     const channel = renderToStaticMarkup(
@@ -296,7 +296,7 @@ describe("admin editor autosave", () => {
         phase: "pending",
       }),
     );
-    expect(channel).toContain("Unsaved changes");
+    expect(channel).toContain("未保存の変更があります");
     expect(channel).toContain("Save changes");
   });
 
@@ -338,7 +338,7 @@ describe("admin editor autosave", () => {
       "",
       `/admin/items/${itemId}/`,
     );
-    expect(showToast).toHaveBeenLastCalledWith("Item added.", "success");
+    expect(showToast).toHaveBeenLastCalledWith("アイテムを追加しました。", "success");
 
     app.onUpdateItemMeta({description: "More details"});
     await vi.advanceTimersByTimeAsync(5000);
@@ -347,7 +347,7 @@ describe("admin editor autosave", () => {
       item: expect.objectContaining({id: itemId}),
     }));
     expect(window.history.replaceState).toHaveBeenCalledOnce();
-    expect(showToast).toHaveBeenLastCalledWith("Item saved.", "success");
+    expect(showToast).toHaveBeenLastCalledWith("アイテムを保存しました。", "success");
     expect(showToast).toHaveBeenCalledTimes(2);
   });
 
@@ -375,7 +375,7 @@ describe("admin editor autosave", () => {
       }),
     );
     await vi.waitFor(() => {
-      expect(showToast).toHaveBeenLastCalledWith("Item added.", "success");
+      expect(showToast).toHaveBeenLastCalledWith("アイテムを追加しました。", "success");
     });
   });
 
@@ -389,7 +389,7 @@ describe("admin editor autosave", () => {
       "publish-item-description",
     );
     expect(renderToStaticMarkup(create.render())).toContain(
-      "Save and change status to published",
+      "保存してステータスを公開に変更します",
     );
 
     const publishedAt = Date.now();
@@ -408,7 +408,7 @@ describe("admin editor autosave", () => {
     await vi.waitFor(() => {
       expect(create.state.autosaveState).toEqual({dirty: false, phase: "saved"});
     });
-    expect(showToast).toHaveBeenLastCalledWith("Item published", "success");
+    expect(showToast).toHaveBeenLastCalledWith("アイテムを公開しました", "success");
 
     vi.mocked(Requests.axiosPost).mockClear();
     vi.mocked(showToast).mockClear();
@@ -436,7 +436,7 @@ describe("admin editor autosave", () => {
     await vi.waitFor(() => {
       expect(edit.state.autosaveState).toEqual({dirty: false, phase: "saved"});
     });
-    expect(showToast).toHaveBeenLastCalledWith("Item published", "success");
+    expect(showToast).toHaveBeenLastCalledWith("アイテムを公開しました", "success");
 
     const published = mount(new EditItemApp({
       ...props({
@@ -626,7 +626,7 @@ describe("admin editor autosave", () => {
       channel: expect.objectContaining({title: "Manually saved title"}),
     }));
     await vi.waitFor(() => {
-      expect(showToast).toHaveBeenLastCalledWith("Channel saved.", "success");
+      expect(showToast).toHaveBeenLastCalledWith("チャンネルを保存しました。", "success");
       expect(showToast).toHaveBeenCalledTimes(3);
     });
   });

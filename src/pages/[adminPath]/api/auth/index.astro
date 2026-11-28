@@ -21,10 +21,10 @@ const [initialApiKeys, initialSettings] = await Promise.all([
   activeNavItem={NAV_ITEMS.API}
   apiActivePage="authentication"
   apiNavigation
-  documentTitle="API Authentication | microfeed.org"
+  documentTitle="API 認証 | microfeed.org"
   {feedContent}
   {onboardingResult}
-  pageTitle="API Authentication"
+  pageTitle="API 認証"
 >
   <div class="mx-auto max-w-6xl">
     <ApiAuthenticationApp client:only="react" {initialApiKeys} {initialSettings}>

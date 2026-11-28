@@ -25,11 +25,11 @@ describe("admin settings sidebar", () => {
       }),
     );
 
-    expect(output).toContain('aria-label="Go to Home"');
+    expect(output).toContain('aria-label="ホームに戻る"');
     expect(output).toContain('href="/admin/"');
-    expect(output).toContain("Home");
+    expect(output).toContain("ホーム");
     expect(output).not.toContain("history.back");
-    expect(output).toContain('placeholder="Search settings..."');
+    expect(output).toContain('placeholder="設定を検索..."');
     expect(output).toContain('href="/admin/settings/#custom-code"');
     expect(output).toContain("Website appearance &amp; code");
     expect(output).toContain('href="/admin/settings/#tracking-urls"');

@@ -15,18 +15,18 @@ type PreviewViewport = "mobile" | "desktop";
 type PreviewDataSource = "fixture" | "site";
 
 const VIEW_LABELS: Record<PreviewView, string> = {
-  feed: "Feed",
-  item: "Item",
-  page: "Page",
-  search: "Search",
+  feed: "フィード",
+  item: "項目",
+  page: "ページ",
+  search: "検索",
   rss: "RSS",
-  tag: "Tag page",
-  tags: "All tags",
+  tag: "タグページ",
+  tags: "すべてのタグ",
 };
 
 const VIEWPORT_LABELS: Record<PreviewViewport, string> = {
-  desktop: "Desktop",
-  mobile: "Mobile",
+  desktop: "デスクトップ",
+  mobile: "モバイル",
 };
 
 interface Props {
@@ -80,21 +80,21 @@ export default function ThemePreviewDialog({
         className="inset-0 top-0 left-0 flex h-dvh w-dvw max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 bg-background p-0 ring-0 sm:max-w-none"
         showCloseButton={false}
       >
-        <DialogTitle className="sr-only">Isolated preview</DialogTitle>
+        <DialogTitle className="sr-only">独立プレビュー</DialogTitle>
         <DialogDescription className="sr-only">
-          Preview {label} without changing the active public theme.
+          公開中のテーマを変更せずに {label} をプレビューします。
         </DialogDescription>
         <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b bg-card px-4 py-3">
           <div className="min-w-0">
             <h2 className="font-heading text-lg font-semibold">
-              Isolated preview
+              独立プレビュー
             </h2>
             <p className="truncate text-xs text-muted-foreground">
               {label}{description ? ` · ${description}` : ""}
             </p>
             {view === "search" && supportsPagesAndSearch && (
               <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">
-                Live search is unavailable in preview. Showing preview results instead.
+                プレビューではライブ検索は利用できません。代わりにプレビュー用の結果を表示しています。
               </p>
             )}
           </div>
@@ -111,8 +111,8 @@ export default function ThemePreviewDialog({
             ))}
             <span aria-hidden="true" className="mx-1 h-6 border-l" />
             {hasPreviewFixture && ([
-              ["fixture", "Demo content"],
-              ["site", "Current site"],
+              ["fixture", "デモコンテンツ"],
+              ["site", "現在のサイト"],
             ] as const).map(([candidate, candidateLabel]) => (
               <Button
                 key={candidate}
@@ -148,11 +148,11 @@ export default function ThemePreviewDialog({
               variant="outline"
             >
               <ExternalLinkIcon aria-hidden="true" />
-              Open
+              開く
             </Button>
             <DialogClose render={<Button size="sm" variant="outline" />}>
               <XIcon aria-hidden="true" />
-              Close
+              閉じる
             </DialogClose>
           </div>
         </header>
@@ -172,7 +172,7 @@ export default function ThemePreviewDialog({
                   aria-hidden="true"
                   className="size-5 animate-spin text-primary"
                 />
-                <span>Theme is loading…</span>
+                <span>テーマを読み込み中…</span>
               </div>
             )}
             <iframe
@@ -181,7 +181,7 @@ export default function ThemePreviewDialog({
               onLoad={() => setLoadedFrameKey(frameKey)}
               sandbox="allow-scripts"
               src={renderedUrl}
-              title={`${view} theme preview`}
+              title={`${view} テーマのプレビュー`}
             />
           </div>
         </div>

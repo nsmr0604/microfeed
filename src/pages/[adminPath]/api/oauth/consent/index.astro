@@ -14,7 +14,7 @@ const client = clientId
   ? await getOAuthClientSummary(env.FEED_DB, clientId)
   : null;
 if (!client || requestedScopes.some((scope) => !client.scopes.includes(scope))) {
-  return new Response("Invalid application authorization request.", {
+  return new Response("無効なアプリケーション認証リクエストです。", {
     headers: {"content-type": "text/plain; charset=utf-8"},
     status: 400,
   });
@@ -27,7 +27,7 @@ const connection = await oauthConnectionHandoff(
 );
 ---
 
-<AdminLoginShell title={`Authorize ${client.name} | microfeed`} {adminPath}>
+<AdminLoginShell title={`${client.name} を承認 | microfeed`} {adminPath}>
   <OAuthConsentApp
     client:load
     {client}

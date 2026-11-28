@@ -23,142 +23,140 @@ export const CHANNEL_CONTROLS = {
 
 export const CONTROLS_TEXTS_DICT = {
   [CHANNEL_CONTROLS.TITLE]: {
-    linkName: 'Title',
-    modalTitle: 'Channel / Title',
-    text: "A channel's name. <br>" +
-      "If this channel is a podcast, then it would be a podcast name, e.g., The Joe Rogan Experience, The Daily...<br>" +
-      "If this is a blog, then it's the blog site's name, e.g., TechCrunch, Daring Fireball...",
+    linkName: 'タイトル',
+    modalTitle: 'チャンネル / タイトル',
+    text: "チャンネルの名前です。<br>" +
+      "このチャンネルがポッドキャストの場合は、ポッドキャスト名になります（例: The Joe Rogan Experience、The Daily など）。<br>" +
+      "ブログの場合は、ブログサイトの名前になります（例: TechCrunch、Daring Fireball など）。",
     rss: '<channel><title>Title Here</title></channel>',
     json: '{ "title": "Title Here" }',
   },
   [CHANNEL_CONTROLS.IMAGE]: {
-    linkName: 'Channel image',
-    modalTitle: 'Channel / Image',
-    text: "A channel's image.<br>" +
-      "If it's a podcast, then the image must be a minimum size of 1400 x 1400 pixels and a maximum size of 3000 x 3000 pixels, " +
-      "in JPEG or PNG format, 72 dpi, with appropriate file extensions (.jpg, .png), and in the RGB colorspace - " +
-      "this is the requirement of Apple Podcasts.",
+    linkName: 'チャンネル画像',
+    modalTitle: 'チャンネル / 画像',
+    text: "チャンネルの画像です。<br>" +
+      "ポッドキャストの場合、画像は最小 1400 x 1400 ピクセル、最大 3000 x 3000 ピクセルで、JPEG または PNG 形式、72 dpi、適切な拡張子（.jpg、.png）を持ち、RGB カラースペースである必要があります。これは Apple Podcasts の要件です。",
     rss: '<channel><itunes:image href="https://cdn-site.com/img.jpg" /><image><url>https://cdn-site.com/img.jpg</url></image></channel>',
     json: '{ "icon": "https://cdn-site.com/img.jpg" }',
   },
   [CHANNEL_CONTROLS.PUBLISHER]: {
-    linkName: 'Publisher',
-    modalTitle: 'Channel / Publisher',
-    text: "A channel's author / publisher. <br>" +
-      "If this channel is a podcast, then it would be the publisher's name, e.g., Gimlet Media, New York Times, Joe Rogan...",
+    linkName: '発行者',
+    modalTitle: 'チャンネル / 発行者',
+    text: "チャンネルの著者 / 発行者です。<br>" +
+      "このチャンネルがポッドキャストの場合は、発行者の名前になります（例: Gimlet Media、New York Times、Joe Rogan など）。",
     rss: '<channel><itunes:author>Publisher Here</itunes:author></channel>',
     json: '{ "authors": [{"name": "Publisher Here"}] }',
   },
   [CHANNEL_CONTROLS.WEBSITE]: {
-    linkName: 'Website',
-    modalTitle: 'Channel / Website',
-    text: "A channel's website. By default, it's the url of this website. " +
-      "But you can set it to fit your use case, e.g., your homepage on your university's website.",
+    linkName: 'ウェブサイト',
+    modalTitle: 'チャンネル / ウェブサイト',
+    text: "チャンネルのウェブサイトです。デフォルトではこのウェブサイトの URL が使用されます。" +
+      "ただし、用途に合わせて設定できます。例: 大学のウェブサイト上のホームページなど。",
     rss: '<channel><link>Website Here</link></channel>',
     json: '{ "home_page_url": "Website Here" }',
   },
   [CHANNEL_CONTROLS.CATEGORIES]: {
-    linkName: 'Categories',
-    modalTitle: 'Channel / Categories',
-    text: "A channel's categories. All available categories are from <a href='https://podcasters.apple.com/support/1691-apple-podcasts-categories'>Apple Podcasts</a>.<br>" +
-      "If this is a podcast, although you can specify more than one category, Apple Podcasts only recognizes the first category and subcategory.",
+    linkName: 'カテゴリ',
+    modalTitle: 'チャンネル / カテゴリ',
+    text: "チャンネルのカテゴリです。使用できるカテゴリはすべて <a href='https://podcasters.apple.com/support/1691-apple-podcasts-categories'>Apple Podcasts</a> のものです。<br>" +
+      "ポッドキャストの場合、複数のカテゴリを指定できますが、Apple Podcasts が認識するのは最初のカテゴリとサブカテゴリだけです。",
     rss: '<channel><itunes:category text="Arts" /></channel>',
     json: '{ "_microfeed": {"categories": [{"name": "Arts"}]} }',
   },
   [CHANNEL_CONTROLS.LANGUAGE]: {
-    linkName: 'Language',
-    modalTitle: 'Channel / Language',
-    text: "A channel's language.<br>The primary language for the feed in the format specified in RFC 5646. " +
-      "The value is usually a 2-letter language tag from ISO 639-1, optionally followed by a region tag. " +
-      "(Examples: en or en-US.)",
+    linkName: '言語',
+    modalTitle: 'チャンネル / 言語',
+    text: "チャンネルの言語です。<br>RFC 5646 で指定された形式のフィードの主要言語です。" +
+      "通常は ISO 639-1 の 2 文字の言語タグで、必要に応じて地域タグが続きます。" +
+      "（例: en または en-US。）",
     rss: '<channel><language>en-us</language></channel>',
     json: '{ "language": "en-us" }',
   },
   [CHANNEL_CONTROLS.DESCRIPTION]: {
-    linkName: 'Description',
-    modalTitle: 'Channel / Description',
-    text: "A channel's description.<br>" +
-      "If this channel is a podcast, the maximum amount of text allowed for the description is 4000 characters - this is a requirement of Apple Podcasts.<br>" +
-      "If this is a blog, then you can write as many words as you want for the description.",
+    linkName: '説明',
+    modalTitle: 'チャンネル / 説明',
+    text: "チャンネルの説明です。<br>" +
+      "このチャンネルがポッドキャストの場合、説明に使用できるテキストは最大 4000 文字です。これは Apple Podcasts の要件です。<br>" +
+      "ブログの場合は、説明に好きなだけ文字を書くことができます。",
     rss: '<channel><description><![CDATA[ <p>some html here</p> ]]></description></channel>',
     json: '{ "description": "<p>some html here</p>" }',
   },
   [CHANNEL_CONTROLS.ITUNES_TYPE]: {
     linkName: '<itunes:type>',
-    modalTitle: 'Channel / <itunes:type>',
-    text: "The type of show.<br>" +
-      "If your show is Serial you must use this tag.<br>" +
-      "Its values can be one of the following:<br>" +
-      "<b>Episodic</b> (default). Specify episodic when episodes are intended to be consumed without any specific order. Apple Podcasts will present newest episodes first and display the publish date (required) of each episode. If organized into seasons, the newest season will be presented first - otherwise, episodes will be grouped by year published, newest first.<br>" +
-      "For new subscribers, Apple Podcasts adds the newest, most recent episode in their Library.<br>" +
-      "<b>Serial</b>. Specify serial when episodes are intended to be consumed in sequential order. Apple Podcasts will present the oldest episodes first and display the episode numbers (required) of each episode. If organized into seasons, the newest season will be presented first and itunes:episode numbers must be given for each episode.",
+    modalTitle: 'チャンネル / <itunes:type>',
+    text: "番組の種類です。<br>" +
+      "番組がシリアル形式の場合は、このタグを使用する必要があります。<br>" +
+      "値は次のいずれかです。<br>" +
+      "<b>Episodic</b>（デフォルト）。エピソードを特定の順序なしで視聴してもらう場合に指定します。Apple Podcasts は新しいエピソードを先に表示し、各エピソードの公開日（必須）を表示します。シーズンに分けている場合は最新のシーズンが先に表示され、それ以外の場合は公開年ごとに新しいものから順にグループ化されます。<br>" +
+      "新しい購読者には、Apple Podcasts がライブラリに最新のエピソードを追加します。<br>" +
+      "<b>Serial</b>。エピソードを順番に視聴してもらう場合に指定します。Apple Podcasts は古いエピソードを先に表示し、各エピソードのエピソード番号（必須）を表示します。シーズンに分けている場合は最新のシーズンが先に表示され、各エピソードに itunes:episode 番号を指定する必要があります。",
     rss: '<channel><itunes:type>episodic</itunes:type></channel>',
     json: '{ "_microfeed": {"itunes:type": "episodic"} }',
   },
   [CHANNEL_CONTROLS.ITUNES_EMAIL]: {
     linkName: '<itunes:email>',
-    modalTitle: 'Channel / <itunes:email>',
-    text: "The podcast owner's contact email. It'll be public in the rss feed. Many podcast platforms require this email to validate your podcast ownership.",
+    modalTitle: 'チャンネル / <itunes:email>',
+    text: "ポッドキャスト所有者の連絡先メールアドレスです。RSS フィードで公開されます。多くのポッドキャストプラットフォームでは、ポッドキャストの所有権を確認するためにこのメールアドレスを必要とします。",
     rss: '<channel><itunes:owner><itunes:email>myname@mycompany.com</itunes:email></itunes:owner></channel>',
     json: '{ "_microfeed": {"itunes:email": "myname@mycompany.com"} }',
   },
   [CHANNEL_CONTROLS.COPYRIGHT]: {
-    linkName: 'Copyright',
-    modalTitle: 'Channel / Copyright',
-    text: "The show copyright details.<br>" +
-      "Use <code>{{current_year}}</code> to keep the year current automatically. " +
-      "microfeed saves the variable as typed and replaces it with the current UTC year in public pages and feeds.<br>" +
-      "For example, <code>© {{current_year}} Publisher</code> currently publishes as " +
-      `<em>© ${currentYear} Publisher</em>. Only <code>{{current_year}}</code> is supported here.`,
+    linkName: '著作権',
+    modalTitle: 'チャンネル / 著作権',
+    text: "番組の著作権情報です。<br>" +
+      "年を自動的に最新に保つには <code>{{current_year}}</code> を使用します。" +
+      "microfeed は入力された変数をそのまま保存し、公開ページやフィードで現在の UTC の年に置き換えます。<br>" +
+      "たとえば、<code>© {{current_year}} Publisher</code> は現在 " +
+      `<em>© ${currentYear} Publisher</em> と表示されます。ここで使用できるのは <code>{{current_year}}</code> だけです。`,
     rss: `<channel><copyright>© ${currentYear} Publisher</copyright></channel>`,
     json: `{ "_microfeed": {"copyright": "© ${currentYear} Publisher"} }`,
   },
   [CHANNEL_CONTROLS.ITUNES_TITLE]: {
     linkName: '<itunes:title>',
-    modalTitle: 'Channel / <itunes:title>',
-    text: "The show title specific for Apple Podcasts.<br>" +
-      "itunes:title is a string containing a clear concise name of your show on Apple Podcasts.",
+    modalTitle: 'チャンネル / <itunes:title>',
+    text: "Apple Podcasts 用の番組タイトルです。<br>" +
+      "itunes:title は、Apple Podcasts での番組名を明確かつ簡潔に表す文字列です。",
     rss: '<channel><itunes:title>a title here</itunes:title></channel>',
     json: '{ "_microfeed": {"itunes:title": "a title here"} }',
   },
   [CHANNEL_CONTROLS.ITUNES_EXPLICIT]: {
     linkName: '<itunes:explicit>',
-    modalTitle: 'Channel / <itunes:explicit>',
-    text: "The podcast parental advisory information.<br>" +
-      "If you specify yes, indicating the presence of explicit content, Apple Podcasts displays an Explicit parental advisory graphic for your podcast.<br>" +
-      "Podcasts containing explicit material aren’t available in some Apple Podcasts territories.<br>" +
-      "If you specify no, indicating that your podcast doesn’t contain explicit language or adult content, Apple Podcasts displays a Clean parental advisory graphic for your podcast.",
+    modalTitle: 'チャンネル / <itunes:explicit>',
+    text: "ポッドキャストの親向け注意情報です。<br>" +
+      "yes を指定すると露骨な内容を含むことを示し、Apple Podcasts はポッドキャストに「Explicit」の注意アイコンを表示します。<br>" +
+      "露骨な内容を含むポッドキャストは、一部の Apple Podcasts の地域では利用できません。<br>" +
+      "no を指定すると露骨な言葉や成人向け内容を含まないことを示し、Apple Podcasts は「Clean」の注意アイコンを表示します。",
     rss: '<channel><itunes:explicit>true</itunes:explicit></channel>',
     json: '{ "_microfeed": {"itunes:explicit": true} }',
   },
   [CHANNEL_CONTROLS.ITUNES_BLOCK]: {
     linkName: '<itunes:block>',
-    modalTitle: 'Channel / <itunes:block>',
-    text: "The podcast show or hide status in Apple Podcasts.<br>" +
-      "If you want your show removed from the Apple directory, select 'yes'.<br>" +
-      "Specifying the itunes:block tag with a 'yes' value, prevents the entire podcast from appearing in Apple Podcasts.<br>" +
-      "Specifying any value other than 'yes' has no effect.",
+    modalTitle: 'チャンネル / <itunes:block>',
+    text: "Apple Podcasts でのポッドキャストの表示 / 非表示の状態です。<br>" +
+      "番組を Apple のディレクトリから削除したい場合は 'yes' を選択します。<br>" +
+      "itunes:block タグに 'yes' を指定すると、ポッドキャスト全体が Apple Podcasts に表示されなくなります。<br>" +
+      "'yes' 以外の値を指定しても効果はありません。",
     rss: '<channel><itunes:block>Yes</itunes:block></channel>',
     json: '{ "_microfeed": {"itunes:block": true} }',
   },
   [CHANNEL_CONTROLS.ITUNES_COMPLETE]: {
     linkName: '<itunes:complete>',
-    modalTitle: 'Channel / <itunes:complete>',
-    text: "The podcast update status.<br>" +
-      "If you will never publish another episode to your show, select 'yes'.<br>" +
-      "Specifying the itunes:complete tag with a 'yes' value indicates that a podcast is complete and you will not post any more episodes in the future.<br>" +
-      "Specifying any value other than 'yes' has no effect.",
+    modalTitle: 'チャンネル / <itunes:complete>',
+    text: "ポッドキャストの更新状況です。<br>" +
+      "今後この番組でエピソードを公開しない場合は 'yes' を選択します。<br>" +
+      "itunes:complete タグに 'yes' を指定すると、ポッドキャストが完結しており、今後エピソードを投稿しないことを示します。<br>" +
+      "'yes' 以外の値を指定しても効果はありません。",
     rss: '<channel><itunes:complete>Yes</itunes:complete></channel>',
     json: '{ "_microfeed": {"itunes:complete": true} }',
   },
   [CHANNEL_CONTROLS.ITUNES_NEW_RSS_URL]: {
     linkName: '<itunes:new-rss-url>',
-    modalTitle: 'Channel / <itunes:new-rss-url>',
-    text: "The new podcast RSS Feed URL.<br>" +
-      "If you change the URL of your podcast feed, you should use this tag in your new feed.<br>" +
-      "Use the itunes:new-feed-url tag to manually change the URL where your podcast is located.<br>" +
-      "You should maintain your old feed until you have migrated your existing subscribers. Learn how to update your podcast RSS feed URL.<br>" +
-      "Note: The itunes:new-feed-url tag reports new feed URLs to Apple Podcasts and isn’t displayed in Apple Podcasts.",
+    modalTitle: 'チャンネル / <itunes:new-rss-url>',
+    text: "新しいポッドキャストの RSS フィード URL です。<br>" +
+      "ポッドキャストのフィード URL を変更した場合は、新しいフィードでこのタグを使用してください。<br>" +
+      "itunes:new-feed-url タグを使用すると、ポッドキャストが配置されている URL を手動で変更できます。<br>" +
+      "既存の購読者が移行するまで、古いフィードは維持してください。ポッドキャストの RSS フィード URL の更新方法を確認してください。<br>" +
+      "注: itunes:new-feed-url タグは新しいフィード URL を Apple Podcasts に通知します。Apple Podcasts には表示されません。",
     rss: '<channel><itunes:new-rss-url>https://a-new-rss-url.com/feed</itunes:new-rss-url></channel>',
     json: '{ "_microfeed": {"itunes:new-rss-url": "https://a-new-rss-url.com/feed"} }',
   },

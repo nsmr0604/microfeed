@@ -141,7 +141,7 @@ export default class EditChannelApp extends React.Component<Props, any> {
       }), resolve);
     });
     this.setState({seoError: undefined, podcastError: undefined});
-    showToast('Channel saved.', 'success');
+    showToast('チャンネルを保存しました。', 'success');
   }
 
   showSaveError(error: any) {
@@ -149,9 +149,9 @@ export default class EditChannelApp extends React.Component<Props, any> {
       [String(error.response.data.error).startsWith("podcast.") ? "podcastError" : "seoError"]: error.response.data.error,
     });
     if (!error?.response) {
-      showToast('Network error. Your changes are still on this page.', 'error');
+      showToast('ネットワークエラーです。変更内容はこのページに残っています。', 'error');
     } else {
-      showToast('Couldn’t save. Your changes are still on this page.', 'error');
+      showToast('保存できませんでした。変更内容はこのページに残っています。', 'error');
     }
   }
 
@@ -227,7 +227,7 @@ export default class EditChannelApp extends React.Component<Props, any> {
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <AdminSelect
                     value={categories.map((c: any) => ((CATEGORIES_DICT as any)[c]))}
-                    ariaLabel="Categories"
+                    ariaLabel="カテゴリ"
                     labelComponent={<AdminHelpLabel help={CONTROLS_TEXTS_DICT[CHANNEL_CONTROLS.CATEGORIES]}/>}
                     options={CATEGORIES_SELECT_OPTIONS}
                     onChange={(selectedOptions: any) => {
@@ -241,7 +241,7 @@ export default class EditChannelApp extends React.Component<Props, any> {
                   />
                   <AdminLanguageSelect
                     value={channel.language}
-                    ariaLabel="Language"
+                    ariaLabel="言語"
                     labelComponent={<AdminHelpLabel help={CONTROLS_TEXTS_DICT[CHANNEL_CONTROLS.LANGUAGE]}/>}
                     onChange={(language) => {
                       this.onUpdateChannelMeta('language', language);
@@ -268,7 +268,7 @@ export default class EditChannelApp extends React.Component<Props, any> {
           <details className="rounded-[14px] border bg-card p-5 text-card-foreground shadow-xs"
             onToggle={scrollExpandedAdminSectionIntoView}>
             <summary className="m-page-summary">
-              Podcast-specific fields
+              ポッドキャスト固有の項目
             </summary>
             <div className="mt-8 grid grid-cols-1 gap-8">
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -277,10 +277,10 @@ export default class EditChannelApp extends React.Component<Props, any> {
                   name="lh-explicit"
                   value={channel['itunes:explicit'] ? 'yes' : 'no'}
                   options={[{
-                    label: 'yes',
+                    label: 'はい',
                     value: 'yes',
                   }, {
-                    label: 'no',
+                    label: 'いいえ',
                     value: 'no',
                   }]}
                   onValueChange={(value) => this.onUpdateChannelMeta('itunes:explicit', value === 'yes')}
@@ -302,10 +302,10 @@ export default class EditChannelApp extends React.Component<Props, any> {
                   name="feed-itunes-type"
                   value={channel['itunes:type']}
                   options={[{
-                    label: 'episodic',
+                    label: 'エピソード形式',
                     value: 'episodic',
                   }, {
-                    label: 'serial',
+                    label: 'シリアル形式',
                     value: 'serial',
                   }]}
                   onValueChange={(value) => this.onUpdateChannelMeta('itunes:type', value)}
@@ -329,10 +329,10 @@ export default class EditChannelApp extends React.Component<Props, any> {
                   name="feed-itunes-block"
                   value={channel['itunes:block'] ? 'yes' : 'no'}
                   options={[{
-                    label: 'yes',
+                    label: 'はい',
                     value: 'yes',
                   }, {
-                    label: 'no',
+                    label: 'いいえ',
                     value: 'no',
                   }]}
                   onValueChange={(value) => this.onUpdateChannelMeta('itunes:block', value === 'yes')}
@@ -342,10 +342,10 @@ export default class EditChannelApp extends React.Component<Props, any> {
                   name="feed-itunes-complete"
                   value={channel['itunes:complete'] ? 'yes' : 'no'}
                   options={[{
-                    label: 'yes',
+                    label: 'はい',
                     value: 'yes',
                   }, {
-                    label: 'no',
+                    label: 'いいえ',
                     value: 'no',
                   }]}
                   onValueChange={(value) => this.onUpdateChannelMeta('itunes:complete', value === 'yes')}
@@ -367,8 +367,8 @@ export default class EditChannelApp extends React.Component<Props, any> {
           <div className="grid gap-4 xl:sticky xl:top-4">
             <AdminSaveAction
               {...autosaveState}
-              buttonLabel="Save changes"
-              idleMessage="Make changes, then select Save changes."
+              buttonLabel="変更を保存"
+              idleMessage="変更を行い、「変更を保存」を選択してください。"
             />
             <AdminSideQuickLinks />
           </div>

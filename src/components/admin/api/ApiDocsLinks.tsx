@@ -2,7 +2,7 @@ import {cn} from "@/lib/utils";
 import {API_BASE_PATH} from "@/shared/ApiVersion";
 
 export const API_DOC_LINKS = [
-  {href: API_BASE_PATH, label: "Interactive API docs"},
+  {href: API_BASE_PATH, label: "対話型 API ドキュメント"},
   {href: `${API_BASE_PATH}openapi.json`, label: "OpenAPI JSON"},
   {href: `${API_BASE_PATH}openapi.yaml`, label: "OpenAPI YAML"},
   {href: `${API_BASE_PATH}llms.txt`, label: "llms.txt"},
@@ -12,7 +12,7 @@ export const API_DOC_LINKS = [
 export default function ApiDocsLinks({className}: {className?: string}) {
   return (
     <ul
-      aria-label="Public API docs formats"
+      aria-label="公開 API ドキュメントの形式"
       className={cn("flex flex-wrap gap-x-4 gap-y-1 text-xs", className)}
     >
       {API_DOC_LINKS.map((docsLink) => (

@@ -31,13 +31,13 @@ function FromUrl({url, onChange, onInsert}: any) {
       <AdminInput
         value={url}
         type="url"
-        placeholder="e.g., https://example.com/something.jpg"
+        placeholder="例: https://example.com/something.jpg"
         onChange={onChange}
       />
     </div>
     <div className="py-4 flex justify-center">
       <Button type="submit" disabled={disabled} onClick={onInsert}>
-        Insert
+        挿入
       </Button>
     </div>
   </form>);
@@ -48,10 +48,11 @@ function UploadNewFile(
 ) {
   const {fileTypes} = (mediaType === 'image' ? ENCLOSURE_CATEGORIES_DICT[ENCLOSURE_CATEGORIES.IMAGE] :
     ENCLOSURE_CATEGORIES_DICT[ENCLOSURE_CATEGORIES.VIDEO] as any);
+  const mediaTypeLabel = mediaType === 'video' ? '動画' : '画像';
   return (<div className="lh-upload-wrapper w-full">
     {!mediaStorageReady && <div className="mb-3 rounded-sm border p-3 text-sm text-helper-color">
-      File uploads are unavailable until R2 media storage is enabled. Use
-      <strong> From URL</strong> instead.
+      R2 メディアストレージが有効になるまでファイルアップロードは利用できません。代わりに
+      <strong> URL から</strong> を使用してください。
     </div>}
     <FileUploader
       handleChange={onFileUpload}
@@ -62,12 +63,12 @@ function UploadNewFile(
     >
       <div className="w-full h-24 lh-upload-box p-4 flex items-center justify-center">
         {uploading ? <div className="text-helper-color">
-          <div className="font-semibold">Uploading...</div>
+          <div className="font-semibold">アップロード中...</div>
           <div className="text-sm">{progressText}</div>
         </div> : <div className="text-brand-light">
           <div className="flex items-center">
             <div className="mr-1"><CloudUploadIcon className="w-8"/></div>
-            <div className="font-semibold">Click or drag here to upload {mediaType}</div>
+            <div className="font-semibold">ここをクリックまたはドラッグして{mediaTypeLabel}をアップロード</div>
           </div>
           <div className="text-sm">{fileTypes.join(', ')}</div>
         </div>}
@@ -93,7 +94,7 @@ export default class RichEditorMediaDialog extends React.Component<any, any> {
 
   onFileUpload(file: any) {
     if (this.props.extra?.mediaStorageReady === false) {
-      showToast("Enable R2 media storage before uploading files.", "error");
+      showToast("ファイルをアップロードする前に R2 メディアストレージを有効にしてください。", "error");
       return;
     }
     const {mediaType, setIsOpen} = this.props;
@@ -119,7 +120,7 @@ export default class RichEditorMediaDialog extends React.Component<any, any> {
       const url = urlJoinWithRelative(publicBucketUrl, cdnUrl);
       this.setState({
         url,
-        progressText: 'Done!',
+        progressText: '完了！',
         uploadStatus: null,
       }, () => {
         this.insertMedia();
@@ -128,15 +129,15 @@ export default class RichEditorMediaDialog extends React.Component<any, any> {
     }, () => {
       this.setState({uploadStatus: null, progressText: null}, () => {
         setIsOpen(false);
-        showToast('Failed. Please try again.', 'error');
+        showToast('失敗しました。再度お試しください。', 'error');
       });
     }, (error: any) => {
       this.setState({uploadStatus: null, progressText: null}, () => {
         setIsOpen(false);
         if (!error.response) {
-          showToast('Network error. Please refresh the page and try again.', 'error');
+          showToast('ネットワークエラーです。ページを更新して再度お試しください。', 'error');
         } else {
-          showToast('Failed. Please try again.', 'error');
+          showToast('失敗しました。再度お試しください。', 'error');
         }
       });
     });
@@ -179,24 +180,24 @@ export default class RichEditorMediaDialog extends React.Component<any, any> {
     const uploading = uploadStatus === UPLOAD_STATUS__START;
     return (
       <AdminDialog
-        title={`Insert ${mediaType}`}
+        title={`${mediaType === 'video' ? '動画' : '画像'}を挿入`}
         open={isOpen}
         onOpenChange={setIsOpen}
       >
         <div className="pt-4 pb-8">
           <AdminRadioGroup
-            ariaLabel="Media source"
+            ariaLabel="メディアのソース"
             name="media-insert"
             className="text-sm font-semibold"
             value={mode}
             options={[
               {
-                label: 'Upload a new file',
+                label: '新しいファイルをアップロード',
                 value: 'upload',
                 disabled: !mediaStorageReady,
               },
               {
-                label: 'From URL',
+                label: 'URL から',
                 value: 'url',
               },
             ]}

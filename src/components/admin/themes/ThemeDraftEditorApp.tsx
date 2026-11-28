@@ -34,32 +34,32 @@ type ThemeManifestUpdates = Partial<Record<ThemeFieldKey, string>> & {
 
 const THEME_FIELD_HELP: Record<ThemeFieldKey, {description: string; label: string}> = {
   author: {
-    description: "Credits the person or organization responsible for this version. Keep upstream attribution when appropriate, or name the owner of a locally derived design.",
-    label: "Author",
+    description: "このバージョンの作成者である個人または組織を記載します。適切な場合は上流のクレジットを維持し、ローカルで派生させたデザインの場合は所有者名を記載してください。",
+    label: "作成者",
   },
   description: {
-    description: "A concise summary of what this theme is best for and the main content or website features it supports. It appears in the installed theme list.",
-    label: "Short description",
+    description: "このテーマがどのような用途に適しているか、対応する主要なコンテンツやウェブサイト機能を簡潔に説明します。インストール済みテーマ一覧に表示されます。",
+    label: "短い説明",
   },
   license: {
-    description: "States the terms under which this theme may be used, modified, and shared. Prefer a standard SPDX identifier such as AGPL-3.0 or MIT.",
-    label: "License",
+    description: "このテーマの使用、変更、共有が可能な条件を示します。AGPL-3.0 や MIT などの標準的な SPDX 識別子を使用してください。",
+    label: "ライセンス",
   },
   microfeed: {
-    description: "An npm-style semantic-version range describing compatible microfeed releases. Installation and activation reject a version that is incompatible with the running site.",
-    label: "microfeed compatibility",
+    description: "互換性のある microfeed リリースを npm 形式のセマンティックバージョン範囲で指定します。インストールと有効化では、稼働中のサイトと互換性のないバージョンは拒否されます。",
+    label: "microfeed 互換性",
   },
   name: {
-    description: "The human-readable theme name shown in Admin. It is required and may be changed independently of the stable package ID.",
-    label: "Name",
+    description: "管理画面に表示される、人が読みやすいテーマ名です。必須項目で、安定したパッケージ ID とは独立して変更できます。",
+    label: "名前",
   },
   packageId: {
-    description: "The stable machine-readable identity shared by versions in the same lineage. It is read-only in an Admin-derived draft so installing the draft creates a new version instead of a different package.",
-    label: "Package ID",
+    description: "同じ系統のバージョン間で共有される、機械可読の安定した識別子です。管理画面から作成した下書きでは読み取り専用のため、下書きをインストールすると別のパッケージではなく新しいバージョンが作成されます。",
+    label: "パッケージ ID",
   },
   version: {
-    description: "The required semantic version in MAJOR.MINOR.PATCH form. A package ID and version identify one immutable installation, so choose a version that has not already been installed.",
-    label: "Version",
+    description: "必須のセマンティックバージョンで、MAJOR.MINOR.PATCH の形式で指定します。パッケージ ID とバージョンで 1 つの不変なインストールを識別するため、まだインストールされていないバージョンを選択してください。",
+    label: "バージョン",
   },
 };
 
@@ -86,7 +86,7 @@ function ThemeFieldLabel({
 
 async function responseJson(response: Response): Promise<any> {
   const data = await response.json().catch(() => ({})) as Record<string, any>;
-  if (!response.ok) throw new Error(data.error ?? "Draft operation failed.");
+  if (!response.ok) throw new Error(data.error ?? "下書きの操作に失敗しました。");
   return data;
 }
 
@@ -108,14 +108,14 @@ export default function ThemeDraftEditorApp({
     setChanged(true);
   };
   const validateRequiredMetadata = () => {
-    if (!draft.manifest.name.trim()) throw new Error("Theme name is required.");
-    if (!draft.manifest.version.trim()) throw new Error("Theme version is required.");
+    if (!draft.manifest.name.trim()) throw new Error("テーマ名は必須です。");
+    if (!draft.manifest.version.trim()) throw new Error("テーマのバージョンは必須です。");
     if (
       (draft.manifest.description?.length ?? 0) >
         THEME_DESCRIPTION_MAX_LENGTH
     ) {
       throw new Error(
-        `Short description is limited to ${THEME_DESCRIPTION_MAX_LENGTH} characters.`,
+        `短い説明は ${THEME_DESCRIPTION_MAX_LENGTH} 文字以内で入力してください。`,
       );
     }
   };
@@ -132,14 +132,14 @@ export default function ThemeDraftEditorApp({
       setDraft(saved);
       setChanged(false);
       setPreviewKey((value) => value + 1);
-      if (notify) showToast("Draft saved.", "success");
+      if (notify) showToast("下書きを保存しました。", "success");
       return saved;
     } finally {
       setBusy(false);
     }
   };
   const run = async (operation: () => Promise<void>) => {
-    try { await operation(); } catch (error) { showToast(error instanceof Error ? error.message : "Draft operation failed.", "error"); }
+    try { await operation(); } catch (error) { showToast(error instanceof Error ? error.message : "下書きの操作に失敗しました。", "error"); }
   };
   const preview = () => run(async () => {
     if (changed) await save({notify: false});
@@ -155,13 +155,13 @@ export default function ThemeDraftEditorApp({
         headers: {"content-type": "application/json"},
         method: "POST",
       }));
-      showToast(`Installed ${theme.packageId}@${theme.version} as inactive.`, "success");
+      showToast(`${theme.packageId}@${theme.version} を非アクティブでインストールしました。`, "success");
       window.location.assign(ADMIN_URLS.themesSettings());
     } finally { setBusy(false); }
   });
   const discard = () => run(async () => {
     if (!window.confirm(
-      `Discard draft "${draft.name}" (${draft.version})? This cannot be undone.`,
+      `下書き「${draft.name}」（${draft.version}）を破棄しますか？この操作は取り消せません。`,
     )) return;
     await responseJson(await fetch(ADMIN_URLS.ajaxThemeDraft(draft.id), {method: "DELETE"}));
     setChanged(false);
@@ -181,9 +181,9 @@ export default function ThemeDraftEditorApp({
         </div>
       </div>
       <details className="mt-5 border-t pt-4">
-        <summary className="cursor-pointer text-sm font-medium">Theme details</summary>
+        <summary className="cursor-pointer text-sm font-medium">テーマの詳細</summary>
         <p className="mt-2 text-sm text-muted-foreground">
-          Attribution, package identity, and compatibility metadata travel with the installed version.
+          クレジット、パッケージの識別情報、互換性のメタデータはインストール済みバージョンに含まれます。
         </p>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <div className="md:col-span-2">
@@ -199,7 +199,7 @@ export default function ThemeDraftEditorApp({
             />
             <div className="mt-1 flex items-start justify-between gap-3 text-xs text-muted-foreground">
               <p id="theme-description-help">
-                Describe what the theme is good for and its most useful features.
+                テーマの用途と主な機能を説明してください。
               </p>
               <p className="shrink-0 tabular-nums" id="theme-description-count">
                 {(draft.manifest.description ?? "").length}/{THEME_DESCRIPTION_MAX_LENGTH}
@@ -225,13 +225,13 @@ export default function ThemeDraftEditorApp({
         </div>
         {draft.manifest.formatVersion === 2 && (
           <div className="mt-5 border-t pt-4">
-            <h3 className="text-sm font-semibold">Search result links</h3>
+            <h3 className="text-sm font-semibold">検索結果のリンク先</h3>
             <p className="mt-1 mb-4 text-sm text-muted-foreground">
-              Choose where item results open in both the search popup and the dedicated Search page. If the selected field is empty, the result opens the local item page. Pages continue opening on this site.
+              検索ポップアップと専用の検索ページの両方で、項目の検索結果をどこで開くかを選択します。選択したフィールドが空の場合、結果はローカルの項目ページを開きます。ページは引き続きこのサイトで開きます。
             </p>
             <AdminRadioGroup
               alignment="start"
-              ariaLabel="Item search result destination"
+              ariaLabel="項目の検索結果のリンク先"
               name="search-item-destination"
               value={draft.manifest.searchItemDestination ?? DEFAULT_THEME_SEARCH_ITEM_DESTINATION}
               onValueChange={(value) => updateManifest({
@@ -241,23 +241,23 @@ export default function ThemeDraftEditorApp({
               options={[
                 {
                   description: <>
-                    Open the local page generated by microfeed. JSON Feed: <code>items[]._microfeed.web_url</code>. RSS: the fallback <code>{"<item><link>"}</code> when Item URL is empty.
+                    microfeed が生成したローカルのページを開きます。JSON Feed: <code>items[]._microfeed.web_url</code>。RSS: 項目 URL が空の場合のフォールバック <code>{"<item><link>"}</code>。
                   </>,
-                  label: "microfeed item page",
+                  label: "microfeed の項目ページ",
                   value: "web",
                 },
                 {
                   description: <>
-                    Open the custom item URL. JSON Feed: <code>items[].url</code>. RSS: <code>{"<item><link>"}</code>.
+                    カスタムの項目 URL を開きます。JSON Feed: <code>items[].url</code>。RSS: <code>{"<item><link>"}</code>。
                   </>,
-                  label: "Item URL",
+                  label: "項目 URL",
                   value: "url",
                 },
                 {
                   description: <>
-                    Open the item’s media attachment. JSON Feed: <code>items[].attachments[0].url</code>. RSS: <code>{"<item><enclosure url=\"…\">"}</code>.
+                    項目のメディア添付ファイルを開きます。JSON Feed: <code>items[].attachments[0].url</code>。RSS: <code>{"<item><enclosure url=\"…\">"}</code>。
                   </>,
-                  label: "Media attachment",
+                  label: "メディア添付ファイル",
                   value: "attachment",
                 },
               ]}
@@ -269,7 +269,7 @@ export default function ThemeDraftEditorApp({
     <section className="min-w-0 rounded-[14px] border bg-card p-5 shadow-xs"><ThemeBundleEditor bundle={draft.bundle} links={themeEditorLinks} onChange={(bundle) => {setDraft({...draft, bundle, manifest: manifestWithTagTemplates(draft.manifest, bundle, savedManifest.current)}); setChanged(true);}} /></section>
     <div className="sticky bottom-4 mx-4 flex flex-wrap items-center justify-between gap-2 rounded-[14px] border bg-card/95 p-4 shadow-lg backdrop-blur">
       <Button disabled={busy} variant="destructive" onClick={discard}>
-        Discard draft
+        下書きを破棄
       </Button>
       <div className="flex flex-wrap justify-end gap-2">
         <Button
@@ -277,7 +277,7 @@ export default function ThemeDraftEditorApp({
           variant="outline"
           onClick={() => run(async () => {await save();})}
         >
-          {busy ? "Saving…" : "Save draft"}
+          {busy ? "保存中…" : "下書きを保存"}
         </Button>
         <Button
           className="theme-preview-button"
@@ -285,10 +285,10 @@ export default function ThemeDraftEditorApp({
           onClick={preview}
           variant="outline"
         >
-          Preview
+          プレビュー
         </Button>
         <Button disabled={busy} onClick={install}>
-          {busy ? "Installing…" : "Install"}
+          {busy ? "インストール中…" : "インストール"}
         </Button>
       </div>
     </div>
@@ -305,12 +305,12 @@ export default function ThemeDraftEditorApp({
     <AdminDialog
       onOpenChange={(open) => {if (!open) setHelpField(null);}}
       open={helpField !== null}
-      title={helpField ? THEME_FIELD_HELP[helpField].label : "Theme field"}
+      title={helpField ? THEME_FIELD_HELP[helpField].label : "テーマの項目"}
     >
       {helpField && <div className="grid gap-4 py-2 text-sm leading-relaxed text-muted-foreground">
         <p>{THEME_FIELD_HELP[helpField].description}</p>
-        {helpField === "microfeed" && <p>For example, <code className="rounded bg-muted px-1 py-0.5">^1.0.0</code> accepts compatible 1.x releases.</p>}
-        <a className="font-medium text-primary hover:underline" href="https://docs.microfeed.org/dashboard/themes/" rel="noopener noreferrer" target="_blank">Read the theme guide</a>
+        {helpField === "microfeed" && <p>たとえば <code className="rounded bg-muted px-1 py-0.5">^1.0.0</code> は互換性のある 1.x リリースを受け入れます。</p>}
+        <a className="font-medium text-primary hover:underline" href="https://docs.microfeed.org/dashboard/themes/" rel="noopener noreferrer" target="_blank">テーマガイドを読む</a>
       </div>}
     </AdminDialog>
   </div>;

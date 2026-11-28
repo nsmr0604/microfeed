@@ -18,10 +18,10 @@ export function SiteFilesList({files}: {files: AdminSiteFileSummary[]}) {
     <div className="grid gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          Root-level text files use Mustache templates and are published without a theme. You can customize built-in files or add your own.
+          ルートレベルのテキスト ファイルは Mustache テンプレートを使用し、テーマなしで公開されます。組み込みファイルをカスタマイズしたり、独自のファイルを追加したりできます。
         </p>
         <a className={cn(buttonVariants(), "!text-white hover:!text-white")} href={ADMIN_URLS.newSiteFile()}>
-          <PlusIcon aria-hidden="true" /> Add Site File
+          <PlusIcon aria-hidden="true" /> サイト ファイルを追加
         </a>
       </div>
       <div className="grid gap-3">
@@ -42,7 +42,7 @@ export function SiteFilesList({files}: {files: AdminSiteFileSummary[]}) {
                   file.enabled
                     ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300"
                     : "bg-muted text-muted-foreground",
-                )}>{file.enabled ? "Published" : "Draft"}</span>
+                )}>{file.enabled ? "公開済み" : "下書き"}</span>
               </div>
             </div>
           </a>
@@ -56,12 +56,12 @@ export default function SiteFilesApp() {
   const {data, error, loading, retry} =
     useAdminCollection<AdminSiteFileListResponse>(
       ADMIN_URLS.ajaxSiteFiles(),
-      "Could not load Site Files.",
+      "サイト ファイルを読み込めませんでした。",
     );
   if (!data) {
     return error
       ? <AdminCollectionError message={error} retry={retry} />
-      : <AdminCollectionLoading label="Loading Site Files" />;
+      : <AdminCollectionLoading label="サイト ファイルを読み込み中" />;
   }
   return (
     <div>

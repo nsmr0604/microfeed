@@ -29,14 +29,14 @@ const siteUrl = new URL(Astro.request.url).origin;
 
 <AdminShell
   activeNavItem={NAV_ITEMS.SETTINGS}
-  documentTitle="Themes | microfeed.org"
+  documentTitle="テーマ | microfeed.org"
   {feedContent}
   {onboardingResult}
-  pageTitle="Themes"
+  pageTitle="テーマ"
   settingsActiveSection="custom-code"
   settingsNavigation
   breadcrumb={{
-    name: "Settings",
+    name: "設定",
     url: adminUrl("settings", Astro.params.adminPath),
     childName: "Themes",
   }}
