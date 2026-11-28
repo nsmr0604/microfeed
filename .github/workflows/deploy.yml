@@ -1,16 +1,9 @@
 name: Deploy microfeed (remote build)
 
+# Runs the official microfeed deployment engine on a hosted runner.
+# No local Node.js, Git checkout, or build is needed.
 on:
   workflow_dispatch:
-    inputs:
-      operation:
-        description: 'create a new instance or update the existing one'
-        required: true
-        default: update
-        type: choice
-        options:
-          - create
-          - update
 
 permissions:
   contents: read
@@ -26,8 +19,6 @@ jobs:
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       MICROFEED_WORKER_NAME: ${{ secrets.MICROFEED_WORKER_NAME }}
-      MICROFEED_ADMINISTRATOR_EMAIL: ${{ secrets.MICROFEED_ADMINISTRATOR_EMAIL }}
-      MICROFEED_ADMIN_PASSWORD: ${{ secrets.MICROFEED_ADMIN_PASSWORD }}
       MICROFEED_STATE_DIRECTORY: /tmp/microfeed-state
       XDG_CONFIG_HOME: /tmp/wrangler-config
       WRANGLER_SEND_METRICS: "false"
@@ -50,34 +41,19 @@ jobs:
         shell: bash
         run: install -d -m 700 "$MICROFEED_STATE_DIRECTORY" "$XDG_CONFIG_HOME"
 
-      - name: Create or update the instance
+      - name: Connect and deploy
         shell: bash
         run: |
           set -euo pipefail
-          op="${{ inputs.operation }}"
-          prefix="${MICROFEED_WORKER_NAME,,}"
-          if [[ "$op" == "create" ]]; then
-            yarn manage init \
-              --device \
-              --account-id "$CLOUDFLARE_ACCOUNT_ID" \
-              --project-name "$MICROFEED_WORKER_NAME" \
-              --d1-name "${prefix}-db" \
-              --r2-name "${prefix}-media" \
-              --admin-path admin \
-              --owner-email "$MICROFEED_ADMINISTRATOR_EMAIL" \
-              --admin-password "$MICROFEED_ADMIN_PASSWORD" \
-              --yes --no-open
-          else
-            yarn manage connect \
-              --device \
-              --account-id "$CLOUDFLARE_ACCOUNT_ID" \
-              --worker "$MICROFEED_WORKER_NAME" \
-              --yes
-            yarn manage deploy \
-              --device \
-              --account-id "$CLOUDFLARE_ACCOUNT_ID" \
-              --yes
-          fi
+          yarn manage connect \
+            --device \
+            --account-id "$CLOUDFLARE_ACCOUNT_ID" \
+            --worker "$MICROFEED_WORKER_NAME" \
+            --yes
+          yarn manage deploy \
+            --device \
+            --account-id "$CLOUDFLARE_ACCOUNT_ID" \
+            --yes
 
       - name: Verify
         if: always()
