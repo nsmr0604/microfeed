@@ -28,8 +28,8 @@ jobs:
       MICROFEED_WORKER_NAME: ${{ secrets.MICROFEED_WORKER_NAME }}
       MICROFEED_ADMINISTRATOR_EMAIL: ${{ secrets.MICROFEED_ADMINISTRATOR_EMAIL }}
       MICROFEED_ADMIN_PASSWORD: ${{ secrets.MICROFEED_ADMIN_PASSWORD }}
-      MICROFEED_STATE_DIRECTORY: ${{ runner.temp }}/microfeed-state
-      XDG_CONFIG_HOME: ${{ runner.temp }}/wrangler-config
+      MICROFEED_STATE_DIRECTORY: /tmp/microfeed-state
+      XDG_CONFIG_HOME: /tmp/wrangler-config
       WRANGLER_SEND_METRICS: "false"
     steps:
       - name: Check out the selected branch
