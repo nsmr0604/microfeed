@@ -62,7 +62,7 @@ export default function AdminLoginApp() {
         rememberMe: true,
       });
       if (result.error) {
-        setError("The email or password is incorrect.");
+        setError("メールアドレスまたはパスワードが正しくありません。");
         return;
       }
       const response = result.data as {url?: unknown} | null;
@@ -70,7 +70,7 @@ export default function AdminLoginApp() {
         safeAuthorizationRedirect(response?.url) ?? safeRedirect(),
       );
     } catch {
-      setError("Unable to sign in right now. Please try again.");
+      setError("現在サインインできません。もう一度お試しください。");
     } finally {
       setSubmitting(false);
     }
@@ -82,7 +82,7 @@ export default function AdminLoginApp() {
     try {
       const result = await authClient.signIn.passkey();
       if (result.error) {
-        setError(result.error.message || "Passkey sign-in failed.");
+        setError(result.error.message || "パスキーでのサインインに失敗しました。");
         return;
       }
       const response = result.data as {url?: unknown} | null;
@@ -90,7 +90,7 @@ export default function AdminLoginApp() {
         safeAuthorizationRedirect(response?.url) ?? safeRedirect(),
       );
     } catch {
-      setError("Unable to sign in with a passkey right now.");
+      setError("現在パスキーでサインインできません。");
     } finally {
       setPasskeySubmitting(false);
     }
@@ -113,7 +113,7 @@ export default function AdminLoginApp() {
           <CardHeader className="gap-0 px-7 pt-7 pb-6 sm:px-9 sm:pt-9">
             <CardTitle>
               <h1 className="text-2xl leading-tight font-semibold tracking-[-0.025em] sm:text-[1.75rem]">
-                Sign in to the admin dashboard
+                管理画面にサインイン
               </h1>
             </CardTitle>
           </CardHeader>
@@ -123,7 +123,7 @@ export default function AdminLoginApp() {
               <FieldGroup className="gap-5">
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="microfeed-login-email">
-                    Email
+                    メールアドレス
                   </FieldLabel>
                   <Input
                     aria-invalid={Boolean(error)}
@@ -141,7 +141,7 @@ export default function AdminLoginApp() {
 
                 <Field data-invalid={Boolean(error)}>
                   <FieldLabel htmlFor="microfeed-login-password">
-                    Password
+                    パスワード
                   </FieldLabel>
                   <Input
                     aria-invalid={Boolean(error)}
@@ -151,7 +151,7 @@ export default function AdminLoginApp() {
                     maxLength={128}
                     minLength={12}
                     onChange={(event) => setPassword(event.target.value)}
-                    placeholder="Enter your password"
+                    placeholder="パスワードを入力"
                     required
                     type="password"
                     value={password}
@@ -180,11 +180,11 @@ export default function AdminLoginApp() {
                       data-icon="inline-start"
                     />
                   )}
-                  {submitting ? "Signing in…" : "Sign in"}
+                  {submitting ? "サインイン中…" : "サインイン"}
                 </Button>
 
                 <div className="flex items-center gap-3 text-xs text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
-                  or
+                  または
                 </div>
                 <Button
                   className="h-11 w-full text-base font-medium"
@@ -197,7 +197,7 @@ export default function AdminLoginApp() {
                   {passkeySubmitting && (
                     <LoaderCircleIcon aria-hidden="true" className="animate-spin" />
                   )}
-                  {passkeySubmitting ? "Waiting for passkey…" : "Sign in with a passkey"}
+                  {passkeySubmitting ? "パスキーを待機中…" : "パスキーでサインイン"}
                 </Button>
               </FieldGroup>
             </form>

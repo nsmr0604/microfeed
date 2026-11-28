@@ -190,33 +190,33 @@ export const NAV_ITEMS = {
 } as const;
 
 export const NAV_ITEMS_DICT = {
-  [NAV_ITEMS.TAGS]: {name: 'Tags'},
+  [NAV_ITEMS.TAGS]: {name: 'タグ'},
   [NAV_ITEMS.ADMIN_HOME]: {
-    name: 'Home',
+    name: 'ホーム',
   },
   [NAV_ITEMS.EDIT_CHANNEL]: {
-    name: 'Edit channel',
+    name: 'チャンネルを編集',
   },
   [NAV_ITEMS.ALL_ITEMS]: {
-    name: 'See all items',
+    name: 'すべての記事',
   },
   [NAV_ITEMS.PAGES]: {
-    name: 'Pages',
+    name: 'ページ',
   },
   [NAV_ITEMS.SITE_FILES]: {
-    name: 'Site files',
+    name: 'サイトファイル',
   },
   [NAV_ITEMS.API]: {
     name: 'API',
   },
   [NAV_ITEMS.MCP]: {
-    name: 'MCP Server',
+    name: 'MCP サーバー',
   },
   [NAV_ITEMS.WEBHOOKS]: {
-    name: 'Webhooks',
+    name: 'Webhook',
   },
   [NAV_ITEMS.SETTINGS]: {
-    name: 'Settings',
+    name: '設定',
   },
 };
 
@@ -230,19 +230,19 @@ export const CHANNEL_STATUSES = {
 export const CHANNEL_STATUSES_DICT = {
   [CHANNEL_STATUSES.PUBLIC]: {
     name: 'Public',
-    description: 'Make the entire site publicly accessible, including all non-Admin web pages, rss feed and json feed.',
+    description: '管理画面以外のすべてのウェブページ、RSS フィード、JSON フィードを公開します。',
   },
   [CHANNEL_STATUSES.HEADLESS]: {
     name: 'Headless',
-    description: 'Keep RSS, JSON Feed, APIs, and media available, but return 404 for the website home page, item pages, and sitemap.xml.',
+    description: 'RSS、JSON Feed、API、メディアは利用可能に保ちつつ、ウェブサイトのホームページ、記事ページ、sitemap.xml は 404 を返します。',
   },
   [CHANNEL_STATUSES.OFFLINE]: {
     name: 'Offline',
-    description: 'Make the entire site offline. All non-Admin web pages, rss feed and json feed will be 404-ed.',
+    description: 'サイト全体をオフラインにします。管理画面以外のすべてのウェブページ、RSS フィード、JSON フィードは 404 になります。',
   },
   [CHANNEL_STATUSES.PASSCODE]: {
     name: 'Passcode',
-    description: 'Protect all pages with a passcode.',
+    description: 'すべてのページをパスコードで保護します。',
   },
 };
 
@@ -262,18 +262,18 @@ export const ITEM_STATUSES_STRINGS_DICT = {
 export const ITEM_STATUSES_DICT = {
   [STATUSES.PUBLISHED]: {
     name: 'published',
-    description: '<b>listed</b> on the web/rss/json feed, and <b>visible</b> via the direct web link.',
+    description: 'ウェブ / RSS / JSON フィードに<b>掲載</b>され、直接リンクからも<b>表示</b>されます。',
   },
   [STATUSES.UNPUBLISHED]: {
     name: 'unpublished',
     get description() {
-      return '<b>not listed</b> on the web/rss/json feed, and <b>not visible</b> via the direct web link. ' +
-        `An admin can still find it and edit on the <a href="${adminUrl("items/list", browserAdminPath())}">See all items</a> page.</li>`;
+      return 'ウェブ / RSS / JSON フィードに<b>掲載されず</b>、直接リンクからも<b>表示されません</b>。 ' +
+        `管理者は <a href="${adminUrl("items/list", browserAdminPath())}">すべての記事</a> ページから探して編集できます。</li>`;
     },
   },
   [STATUSES.UNLISTED]: {
     name: 'unlisted',
-    description: '<b>not listed</b> on the web/rss/json feed, but <b>visible</b> via the direct web link.'
+    description: 'ウェブ / RSS / JSON フィードには<b>掲載されません</b>が、直接リンクからは<b>表示</b>されます。'
   },
 };
 
